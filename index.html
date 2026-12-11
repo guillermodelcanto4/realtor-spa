@@ -5,235 +5,71 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Realtor SpA</title>
   <style>
-    :root {
-      --azul: #0b2545;
-      --azul-claro: #134074;
-      --dorado: #c6973f;
-      --texto: #1e293b;
-      --suave: #64748b;
-      --borde: #e2e8f0;
-      --fondo: #ffffff;
-      --gris-suave: #f8fafc;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--fondo);
-      color: var(--texto);
-      line-height: 1.5;
-    }
-    .wrap { max-width: 980px; margin: 0 auto; padding: 0 18px; }
-    header {
-      background: #fff;
-      border-bottom: 1px solid var(--borde);
-      padding: 16px 0 12px;
-      text-align: center;
-    }
-    .logo-img {
-      height: 82px;
-      width: auto;
-      max-width: 260px;
-      object-fit: contain;
-      margin: 0 auto 10px;
-      display: block;
-    }
-    nav {
-      display: flex;
-      justify-content: center;
-      gap: 20px;
-      flex-wrap: wrap;
-      font-size: 0.88rem;
-    }
-    nav a {
-      color: var(--suave);
-      text-decoration: none;
-      font-weight: 500;
-    }
-    nav a:hover { color: var(--azul); }
-
-    .bloque { padding: 42px 0; border-bottom: 1px solid #f1f5f9; }
-    .centro { text-align: center; }
-    h1, h2 { color: var(--azul); font-weight: 700; }
-    h1 { font-size: clamp(1.7rem, 4vw, 2.25rem); margin-bottom: 6px; }
-    h2 { font-size: clamp(1.35rem, 3vw, 1.8rem); margin-bottom: 6px; }
-    .sub { color: var(--suave); font-size: 0.92rem; margin-bottom: 22px; }
-
-    .op-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(140px, 230px));
-      gap: 12px;
-      justify-content: center;
-      margin-bottom: 16px;
-    }
-    .op-btn {
-      background: #fff;
-      border: 1px solid var(--borde);
-      border-radius: 10px;
-      padding: 14px 12px;
-      cursor: pointer;
-      font-weight: 700;
-      color: var(--azul);
-      font-size: 0.82rem;
-      letter-spacing: 0.03em;
-      transition: 0.2s;
-    }
-    .op-btn:hover, .op-btn.activo {
-      border-color: var(--azul);
-      background: #f0f6ff;
-    }
-    .op-btn span { display: block; font-size: 1.2rem; margin-bottom: 4px; }
-
-    .cat-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-      max-width: 760px;
-      margin: 0 auto 14px;
-    }
-    .cat-btn {
-      background: #fff;
-      border: 1px solid var(--borde);
-      border-radius: 8px;
-      padding: 10px 8px;
-      font-size: 0.84rem;
-      color: var(--texto);
-      cursor: pointer;
-      font-weight: 500;
-      transition: 0.2s;
-    }
-    .cat-btn:hover, .cat-btn.activo {
-      border-color: var(--dorado);
-      background: #fffbeb;
-      color: var(--azul);
-      font-weight: 600;
-    }
-
-    .destacadas-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-      margin-top: 18px;
-      text-align: left;
-    }
-    .prop-card {
-      border: 1px solid var(--borde);
-      border-radius: 12px;
-      overflow: hidden;
-      background: #fff;
-      box-shadow: 0 2px 8px rgba(11, 37, 69, 0.04);
-      transition: 0.2s;
-    }
-    .prop-card:hover { transform: translateY(-2px); border-color: #cbd5e1; }
-    .prop-img-wrap { position: relative; height: 140px; background: #e2e8f0; }
-    .prop-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .prop-badge {
-      position: absolute;
-      top: 8px;
-      left: 8px;
-      background: rgba(255, 255, 255, 0.95);
-      color: var(--azul);
-      font-size: 0.68rem;
-      font-weight: 800;
-      padding: 3px 8px;
-      border-radius: 5px;
-      text-transform: uppercase;
-    }
-    .prop-body { padding: 12px; }
-    .prop-precio { font-weight: 800; color: var(--azul); font-size: 0.98rem; margin-bottom: 2px; }
-    .prop-titulo { font-weight: 700; color: var(--texto); font-size: 0.9rem; margin-bottom: 3px; }
-    .prop-meta { font-size: 0.78rem; color: var(--suave); }
-
-    .captacion-box { max-width: 660px; margin: 0 auto; text-align: center; }
-    .kicker {
-      font-size: 0.7rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--dorado);
-      margin-bottom: 6px;
-    }
-    .form-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 14px;
-      text-align: left;
-    }
-    input, select {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid var(--borde);
-      border-radius: 7px;
-      font-size: 0.9rem;
-      background: #fff;
-    }
-    .btn-azul {
-      background: var(--azul);
-      color: #fff;
-      border: none;
-      padding: 11px 22px;
-      border-radius: 7px;
-      font-weight: 600;
-      font-size: 0.88rem;
-      cursor: pointer;
-      text-decoration: none;
-      display: inline-block;
-    }
-    .btn-azul:hover { background: var(--azul-claro); }
-
-    .dos-col {
-      display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
-      gap: 28px;
-      align-items: center;
-    }
-    .lista-check { list-style: none; margin: 12px 0 18px; display: grid; gap: 7px; font-size: 0.88rem; color: var(--texto); }
-    .lista-check li::before { content: "✓ "; color: var(--dorado); font-weight: 700; }
-    .foto-servicio {
-      width: 100%;
-      height: 210px;
-      object-fit: cover;
-      border-radius: 12px;
-      border: 1px solid var(--borde);
-    }
-    .tarjetas-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-      margin-top: 18px;
-      text-align: left;
-    }
-    .card-mini {
-      border: 1px solid var(--borde);
-      border-radius: 10px;
-      padding: 16px;
-      background: #fff;
-    }
-    .card-mini strong { display: block; color: var(--azul); font-size: 0.92rem; margin-bottom: 4px; }
-    .card-mini span { font-size: 0.82rem; color: var(--suave); }
-    .mensaje-ok {
-      margin-top: 10px;
-      font-size: 0.88rem;
-      color: #15803d;
-      font-weight: 600;
-    }
-    footer {
-      text-align: center;
-      padding: 28px 18px;
-      font-size: 0.82rem;
-      color: var(--suave);
-      background: var(--gris-suave);
-    }
-    .footer-marca { font-weight: 800; color: var(--azul); letter-spacing: 0.05em; margin-bottom: 4px; }
-
-    @media (max-width: 760px) {
-      .destacadas-grid { grid-template-columns: 1fr; }
-    }
-    @media (max-width: 680px) {
-      .cat-grid { grid-template-columns: repeat(2, 1fr); }
-      .form-grid, .dos-col, .tarjetas-2 { grid-template-columns: 1fr; }
-    }
+    :root{--azul:#0b2545;--azul-claro:#134074;--dorado:#c6973f;--texto:#1e293b;--suave:#64748b;--borde:#e2e8f0;--fondo:#fff;--gris-suave:#f8fafc}
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--fondo);color:var(--texto);line-height:1.5}
+    .wrap{max-width:980px;margin:0 auto;padding:0 18px}
+    header{background:#fff;border-bottom:1px solid var(--borde);padding:18px 0 12px;text-align:center;box-shadow:0 2px 10px rgba(11,37,69,.05)}
+    .logo-img{height:clamp(150px,34vw,210px);width:auto;max-width:90%;object-fit:contain;margin:0 auto 10px;display:block}
+    nav{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;font-size:.88rem}
+    nav a{color:var(--texto);text-decoration:none;font-weight:500}
+    nav a:hover{color:var(--dorado)}
+    .bloque{padding:42px 0;border-bottom:1px solid #f1f5f9}
+    .centro{text-align:center}
+    h1,h2{color:var(--azul);font-weight:700}
+    h1{font-size:clamp(1.7rem,4vw,2.25rem);margin-bottom:6px}
+    h2{font-size:clamp(1.35rem,3vw,1.8rem);margin-bottom:6px}
+    .sub{color:var(--suave);font-size:.92rem;margin-bottom:22px}
+    .op-grid{display:grid;grid-template-columns:repeat(2,minmax(140px,230px));gap:12px;justify-content:center;margin-bottom:16px}
+    .op-btn{background:#fff;border:1px solid var(--borde);border-radius:10px;padding:14px 12px;cursor:pointer;font-weight:700;color:var(--azul);font-size:.82rem;letter-spacing:.03em;transition:.2s;box-shadow:0 2px 6px rgba(11,37,69,.05)}
+    .op-btn:hover,.op-btn.activo{border-color:var(--azul);background:#f0f6ff}
+    .op-btn span{display:block;font-size:1.2rem;margin-bottom:4px}
+    .cat-grid{display:none;grid-template-columns:repeat(4,1fr);gap:10px;max-width:760px;margin:0 auto 14px}
+    .cat-grid.visible{display:grid}
+    .cat-btn{background:#fff;border:1px solid var(--borde);border-radius:8px;padding:10px 8px;font-size:.84rem;color:var(--texto);cursor:pointer;font-weight:500;transition:.2s}
+    .cat-btn:hover,.cat-btn.activo{border-color:var(--dorado);background:#fffbeb;color:var(--azul);font-weight:600}
+    #destacadas{background:var(--gris-suave)}
+    .carrusel{position:relative;margin-top:18px}
+    .destacadas-grid{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;text-align:left;padding:4px 2px 10px;scrollbar-width:none}
+    .destacadas-grid::-webkit-scrollbar{display:none}
+    .prop-card{flex:0 0 calc((100% - 32px)/3);scroll-snap-align:start;border:1px solid var(--borde);border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 2px 8px rgba(11,37,69,.06);transition:.2s}
+    .prop-card:hover{transform:translateY(-2px);border-color:#cbd5e1}
+    .prop-img-wrap{position:relative;height:140px;background:#e2e8f0}
+    .prop-img-wrap img{width:100%;height:100%;object-fit:cover;display:block}
+    .prop-badge{position:absolute;top:8px;left:8px;background:rgba(255,255,255,.95);color:var(--azul);font-size:.68rem;font-weight:800;padding:3px 8px;border-radius:5px;text-transform:uppercase}
+    .prop-body{padding:12px}
+    .prop-precio{font-weight:800;color:var(--azul);font-size:.98rem;margin-bottom:2px}
+    .prop-titulo{font-weight:700;font-size:.9rem;margin-bottom:3px}
+    .prop-meta{font-size:.78rem;color:var(--suave)}
+    .flecha{position:absolute;top:42%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;border:1px solid var(--borde);background:#fff;color:var(--azul);font-size:1.2rem;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.12);z-index:2;line-height:1}
+    .flecha:hover{background:#f0f6ff}
+    .flecha.izq{left:-14px}.flecha.der{right:-14px}
+    .dots{display:flex;justify-content:center;gap:7px;margin-top:10px}
+    .dot{width:8px;height:8px;border-radius:50%;background:#cbd5e1;border:none;cursor:pointer;padding:0}
+    .dot.activo{background:var(--azul)}
+    .vacio{flex:1 0 100%;border:1px solid var(--borde);border-radius:12px;background:#fff;padding:18px;text-align:center}
+    .captacion-box{max-width:660px;margin:0 auto;text-align:center}
+    .kicker{font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--dorado);margin-bottom:6px}
+    .btn-wsp{background:var(--azul);color:#fff;border:none;padding:11px 22px;border-radius:7px;font-weight:600;font-size:.88rem;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+    .btn-wsp:hover{background:var(--azul-claro)}
+    .btn-wsp svg{width:16px;height:16px;fill:currentColor}
+    .dos-col{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:center}
+    .lista-check{list-style:none;margin:12px 0 18px;display:grid;gap:7px;font-size:.88rem}
+    .lista-check li::before{content:"✓ ";color:var(--dorado);font-weight:700}
+    .foto-servicio{width:100%;height:210px;object-fit:cover;border-radius:12px;border:1px solid var(--borde);box-shadow:0 4px 14px rgba(11,37,69,.1)}
+    .tarjetas-2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px;text-align:left}
+    .card-mini{border:1px solid var(--borde);border-radius:10px;padding:16px;background:#fff;box-shadow:0 2px 8px rgba(11,37,69,.04)}
+    .card-mini strong{display:block;color:var(--azul);font-size:.92rem;margin-bottom:4px}
+    .card-mini span{font-size:.82rem;color:var(--suave)}
+    footer{text-align:center;padding:28px 18px;font-size:.82rem;color:var(--suave);background:var(--gris-suave)}
+    .footer-marca{font-weight:800;color:var(--azul);letter-spacing:.05em;margin-bottom:4px}
+    .redes{display:flex;justify-content:center;gap:16px;margin:10px 0}
+    .redes a{color:var(--suave);display:inline-flex}
+    .redes a:hover{color:var(--dorado)}
+    .redes svg{width:20px;height:20px;fill:currentColor}
+    @media(max-width:760px){.prop-card{flex-basis:78%}.flecha.izq{left:-6px}.flecha.der{right:-6px}}
+    @media(max-width:680px){.cat-grid{grid-template-columns:repeat(2,1fr)}.dos-col,.tarjetas-2{grid-template-columns:1fr}}
   </style>
 </head>
 <body>
@@ -253,12 +89,10 @@
     <div class="wrap">
       <h1>¿Qué propiedad buscas?</h1>
       <p class="sub">Encuentra tu próximo hogar o inversión con Realtor SpA</p>
-
       <div class="op-grid">
         <button type="button" class="op-btn" data-op="venta"><span>🏠</span>PROPIEDADES EN VENTA</button>
         <button type="button" class="op-btn" data-op="arriendo"><span>🏢</span>PROPIEDADES EN ARRIENDO</button>
       </div>
-
       <div class="cat-grid" id="catGrid">
         <button type="button" class="cat-btn" data-cat="Casa">Casa</button>
         <button type="button" class="cat-btn" data-cat="Departamento">Departamento</button>
@@ -277,8 +111,12 @@
       <div class="kicker">Oportunidades Destacadas</div>
       <h2 id="tituloDestacadas">Propiedades Destacadas</h2>
       <p class="sub" id="subDestacadas">Selección inicial de propiedades en venta y arriendo</p>
-
-      <div class="destacadas-grid" id="gridDestacadas"></div>
+      <div class="carrusel">
+        <button type="button" class="flecha izq" id="prev" aria-label="Anterior">‹</button>
+        <div class="destacadas-grid" id="gridDestacadas"></div>
+        <button type="button" class="flecha der" id="next" aria-label="Siguiente">›</button>
+      </div>
+      <div class="dots" id="dots"></div>
     </div>
   </section>
 
@@ -287,31 +125,10 @@
       <div class="kicker">¿Necesitas vender o arrendar tu propiedad?</div>
       <h2>Confiamos en el valor de tu propiedad, nosotros nos encargamos</h2>
       <p class="sub">Te asesoramos en todo el proceso de comercialización y cierre de contrato</p>
-
-      <form id="formCaptacion">
-        <div class="form-grid">
-          <input type="text" placeholder="Nombre" required />
-          <input type="tel" placeholder="Teléfono / WhatsApp" required />
-          <select>
-            <option value="">Tipo de Propiedad</option>
-            <option>Casa</option>
-            <option>Departamento</option>
-            <option>Oficina</option>
-            <option>Comercial</option>
-            <option>Bodega</option>
-            <option>Estacionamiento</option>
-            <option>Parcela</option>
-            <option>Sitio</option>
-          </select>
-          <select>
-            <option value="">¿Venta o Arriendo?</option>
-            <option>Venta</option>
-            <option>Arriendo</option>
-          </select>
-        </div>
-        <button type="submit" class="btn-azul">Contactar para vender o arrendar</button>
-        <div class="mensaje-ok" id="msgOk"></div>
-      </form>
+      <a class="btn-wsp wsp" data-msg="Hola, quiero vender o arrendar mi propiedad con Realtor SpA." href="#">
+        <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.8 14.2c-.2.7-1.4 1.3-1.9 1.3-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5-4.5-.1-.2-1.2-1.6-1.2-3s.8-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.7 1.2 1.5 1.9 1 .9 1.9 1.2 2.2 1.3.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.3z"/></svg>
+        Contactar para vender o arrendar
+      </a>
     </div>
   </section>
 
@@ -320,117 +137,84 @@
       <div>
         <div class="kicker">Renta Corta</div>
         <h2>Administración de Renta Corta (Por Días)</h2>
-        <p class="sub" style="margin-bottom:10px;">Maximiza la rentabilidad de tu propiedad con ocupación temporal</p>
+        <p class="sub" style="margin-bottom:10px">Maximiza la rentabilidad de tu propiedad con ocupación temporal</p>
         <ul class="lista-check">
           <li>Gestión integral en plataformas (Airbnb, Booking y más)</li>
           <li>Coordinación completa de limpieza, lavandería y recepción de huéspedes</li>
           <li>Optimización de tarifas para maximizar los ingresos mensuales</li>
         </ul>
-        <a href="#captacion" class="btn-azul">Consultar Renta Corta</a>
+        <a class="btn-wsp wsp" data-msg="Hola, quiero consultar por la administración de renta corta." href="#">
+          <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.8 14.2c-.2.7-1.4 1.3-1.9 1.3-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5-4.5-.1-.2-1.2-1.6-1.2-3s.8-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.7 1.2 1.5 1.9 1 .9 1.9 1.2 2.2 1.3.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.3z"/></svg>
+          Consultar Renta Corta
+        </a>
       </div>
       <div>
-        <img
-          src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=900&q=80"
-          alt="Administración de Renta Corta"
-          class="foto-servicio"
-        />
+        <img src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=900&q=80" alt="Administración de Renta Corta" class="foto-servicio" />
       </div>
     </div>
   </section>
 
   <section class="bloque centro">
-    <div class="wrap" style="max-width:780px;">
+    <div class="wrap" style="max-width:780px">
       <div class="kicker">Gestión Integral</div>
       <h2>Gestión Integral · Puesta a Punto</h2>
       <p class="sub">Preparamos tu propiedad y resolvemos reparaciones con cargo a la garantía</p>
-
       <div class="tarjetas-2">
-        <div class="card-mini">
-          <strong>🏠 Preparación para Venta o Arriendo</strong>
-          <span>Home staging, pintura, reparaciones menores y puesta a punto para vender o arrendar más rápido.</span>
-        </div>
-        <div class="card-mini">
-          <strong>🛠️ Arreglos por Uso de Garantía</strong>
-          <span>Liquidación técnica, reparaciones inmediatas y mantención profesional para resguardar tu inversión.</span>
-        </div>
+        <div class="card-mini"><strong>🏠 Preparación para Venta o Arriendo</strong><span>Home staging, pintura, reparaciones menores y puesta a punto para vender o arrendar más rápido.</span></div>
+        <div class="card-mini"><strong>🛠️ Arreglos por Uso de Garantía</strong><span>Liquidación técnica, reparaciones inmediatas y mantención profesional para resguardar tu inversión.</span></div>
       </div>
     </div>
   </section>
 
   <footer>
     <div class="footer-marca">REALTOR SPA</div>
-    <div>Propiedades · Administración · Renta Corta · Gestión</div>
-    <div style="margin-top:6px;">© 2026 Realtor SpA. Todos los derechos reservados. Temuco, Chile</div>
+    <div>Propiedades · Administración · Renta Corta · Gestión Integral</div>
+    <div class="redes">
+      <a href="https://instagram.com/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm5 3.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9zm0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM17.5 6a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/></svg></a>
+      <a href="https://tiktok.com/" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M16.6 2h-3.2v13.2a2.9 2.9 0 1 1-2-2.76V9.2a6.1 6.1 0 1 0 5.2 6V8.6a7.3 7.3 0 0 0 4.2 1.3V6.7A4.3 4.3 0 0 1 16.6 2z"/></svg></a>
+      <a class="wsp" data-msg="Hola, quiero más información." href="#" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.8 14.2c-.2.7-1.4 1.3-1.9 1.3-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5-4.5-.1-.2-1.2-1.6-1.2-3s.8-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.7 1.2 1.5 1.9 1 .9 1.9 1.2 2.2 1.3.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.3z"/></svg></a>
+    </div>
+    <div>© 2026 Realtor SpA. Todos los derechos reservados. Temuco, Chile</div>
   </footer>
 
   <script>
+    // ⚠️ Cambia por tu número real de WhatsApp (código país + número, sin + ni espacios)
+    const WHATSAPP = "56900000000";
+
+    document.querySelectorAll(".wsp").forEach((a) => {
+      a.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(a.dataset.msg)}`;
+      a.target = "_blank"; a.rel = "noopener";
+    });
+
     const PROPIEDADES = [
-      {
-        titulo: "Casa Sector El Carmen",
-        op: "venta",
-        cat: "Casa",
-        precio: "4.200 UF",
-        meta: "3 Dorm. · 2 Baños · Temuco",
-        img: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80"
-      },
-      {
-        titulo: "Depto. Avenida Alemania",
-        op: "arriendo",
-        cat: "Departamento",
-        precio: "$450.000 / mes",
-        meta: "2 Dorm. · 2 Baños · Temuco",
-        img: "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=800&q=80"
-      },
-      {
-        titulo: "Casa Condominio Los Conquistadores",
-        op: "venta",
-        cat: "Casa",
-        precio: "5.150 UF",
-        meta: "3 Dorm. · 3 Baños · Temuco",
-        img: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80"
-      },
-      {
-        titulo: "Oficina Centro Comercial",
-        op: "arriendo",
-        cat: "Oficina",
-        precio: "$480.000 / mes",
-        meta: "45 m² · 1 Baño · Temuco",
-        img: "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80"
-      },
-      {
-        titulo: "Local Comercial Eje Principal",
-        op: "arriendo",
-        cat: "Comercial",
-        precio: "$950.000 / mes",
-        meta: "92 m² · 2 Baños · Temuco",
-        img: "https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=800&q=80"
-      },
-      {
-        titulo: "Parcela 5.000 m² con Rol Propio",
-        op: "venta",
-        cat: "Parcela",
-        precio: "2.350 UF",
-        meta: "5.000 m² · Acceso expedito · Temuco",
-        img: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=800&q=80"
-      }
+      { titulo:"Casa Sector El Carmen", op:"venta", cat:"Casa", precio:"4.200 UF", meta:"3 Dorm. · 2 Baños · Temuco", img:"https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80" },
+      { titulo:"Depto. Avenida Alemania", op:"arriendo", cat:"Departamento", precio:"$450.000 / mes", meta:"2 Dorm. · 2 Baños · Temuco", img:"https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=800&q=80" },
+      { titulo:"Casa Condominio Los Conquistadores", op:"venta", cat:"Casa", precio:"5.150 UF", meta:"3 Dorm. · 3 Baños · Temuco", img:"https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80" },
+      { titulo:"Oficina Centro Comercial", op:"arriendo", cat:"Oficina", precio:"$480.000 / mes", meta:"45 m² · 1 Baño · Temuco", img:"https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80" },
+      { titulo:"Local Comercial Eje Principal", op:"arriendo", cat:"Comercial", precio:"$950.000 / mes", meta:"92 m² · 2 Baños · Temuco", img:"https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=800&q=80" },
+      { titulo:"Parcela 5.000 m² con Rol Propio", op:"venta", cat:"Parcela", precio:"2.350 UF", meta:"5.000 m² · Acceso expedito · Temuco", img:"https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=800&q=80" }
     ];
 
-    let opActiva = "";
-    let catActiva = "";
+    let opActiva = "", catActiva = "";
+    const grid = document.getElementById("gridDestacadas");
+    const dots = document.getElementById("dots");
+
+    function paso() {
+      const c = grid.querySelector(".prop-card");
+      return c ? c.offsetWidth + 16 : grid.clientWidth;
+    }
+    function actualizarDots() {
+      const i = Math.round(grid.scrollLeft / paso());
+      dots.querySelectorAll(".dot").forEach((d, n) => d.classList.toggle("activo", n === i));
+    }
 
     function pintarDestacadas() {
-      const grid = document.getElementById("gridDestacadas");
       const titulo = document.getElementById("tituloDestacadas");
       const sub = document.getElementById("subDestacadas");
-
-      let lista = PROPIEDADES.filter((p) => {
-        const okOp = !opActiva || p.op === opActiva;
-        const okCat = !catActiva || p.cat === catActiva;
-        return okOp && okCat;
-      });
+      let lista = PROPIEDADES.filter((p) => (!opActiva || p.op === opActiva) && (!catActiva || p.cat === catActiva));
 
       if (!opActiva && !catActiva) {
-        lista = PROPIEDADES.slice(0, 3);
+        lista = PROPIEDADES.slice();
         titulo.textContent = "Propiedades Destacadas";
         sub.textContent = "Selección inicial de propiedades en venta y arriendo";
       } else {
@@ -438,35 +222,46 @@
         sub.textContent = `Mostrando ${lista.length} ${lista.length === 1 ? "resultado" : "resultados"}`;
       }
 
+      grid.scrollLeft = 0;
       if (lista.length === 0) {
-        grid.innerHTML = `<div class="prop-card" style="grid-column:1/-1;"><div class="prop-body"><div class="prop-titulo">No hay propiedades con ese filtro por ahora</div><div class="prop-meta">Toca nuevamente el botón activo para ver las destacadas.</div></div></div>`;
+        grid.innerHTML = `<div class="vacio"><div class="prop-titulo">No hay propiedades con ese filtro por ahora</div><div class="prop-meta">Toca nuevamente el botón activo para ver las destacadas.</div></div>`;
+        dots.innerHTML = "";
         return;
       }
+      grid.innerHTML = lista.map((p) => `
+        <article class="prop-card">
+          <div class="prop-img-wrap">
+            <img src="${p.img}" alt="${p.titulo}" loading="lazy" />
+            <span class="prop-badge">${p.op === "venta" ? "VENTA" : "ARRIENDO"}</span>
+          </div>
+          <div class="prop-body">
+            <div class="prop-precio">${p.precio}</div>
+            <div class="prop-titulo">${p.titulo}</div>
+            <div class="prop-meta">${p.meta}</div>
+          </div>
+        </article>`).join("");
 
-      grid.innerHTML = lista
-        .map(
-          (p) => `
-          <article class="prop-card">
-            <div class="prop-img-wrap">
-              <img src="${p.img}" alt="${p.titulo}" loading="lazy" />
-              <span class="prop-badge">${p.op === "venta" ? "VENTA" : "ARRIENDO"}</span>
-            </div>
-            <div class="prop-body">
-              <div class="prop-precio">${p.precio}</div>
-              <div class="prop-titulo">${p.titulo}</div>
-              <div class="prop-meta">${p.meta}</div>
-            </div>
-          </article>
-        `
-        )
-        .join("");
+      dots.innerHTML = lista.map((_, i) => `<button class="dot${i === 0 ? " activo" : ""}" data-i="${i}" aria-label="Ir a ${i + 1}"></button>`).join("");
     }
+
+    dots.addEventListener("click", (e) => {
+      const i = e.target.dataset.i;
+      if (i !== undefined) grid.scrollTo({ left: i * paso() });
+    });
+    document.getElementById("prev").addEventListener("click", () => grid.scrollBy({ left: -paso() }));
+    document.getElementById("next").addEventListener("click", () => grid.scrollBy({ left: paso() }));
+    grid.addEventListener("scroll", actualizarDots);
 
     document.querySelectorAll(".op-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         const val = btn.dataset.op;
         opActiva = opActiva === val ? "" : val;
         document.querySelectorAll(".op-btn").forEach((b) => b.classList.toggle("activo", b.dataset.op === opActiva));
+        document.getElementById("catGrid").classList.toggle("visible", !!opActiva);
+        if (!opActiva) {
+          catActiva = "";
+          document.querySelectorAll(".cat-btn").forEach((b) => b.classList.remove("activo"));
+        }
         pintarDestacadas();
       });
     });
@@ -478,12 +273,6 @@
         document.querySelectorAll(".cat-btn").forEach((b) => b.classList.toggle("activo", b.dataset.cat === catActiva));
         pintarDestacadas();
       });
-    });
-
-    document.getElementById("formCaptacion").addEventListener("submit", (e) => {
-      e.preventDefault();
-      document.getElementById("msgOk").textContent = "Listo, recibimos tu solicitud para Realtor SpA.";
-      e.target.reset();
     });
 
     pintarDestacadas();
