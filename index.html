@@ -41,9 +41,9 @@
     nav {
       display: flex;
       justify-content: center;
-      gap: 22px;
+      gap: 20px;
       flex-wrap: wrap;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
     }
     nav a {
       color: var(--suave);
@@ -52,42 +52,44 @@
     }
     nav a:hover { color: var(--azul); }
 
-    .bloque { padding: 44px 0; border-bottom: 1px solid #f1f5f9; }
+    .bloque { padding: 42px 0; border-bottom: 1px solid #f1f5f9; }
     .centro { text-align: center; }
     h1, h2 { color: var(--azul); font-weight: 700; }
-    h1 { font-size: clamp(1.7rem, 4vw, 2.3rem); margin-bottom: 6px; }
-    .sub { color: var(--suave); font-size: 0.95rem; margin-bottom: 24px; }
+    h1 { font-size: clamp(1.7rem, 4vw, 2.25rem); margin-bottom: 6px; }
+    h2 { font-size: clamp(1.35rem, 3vw, 1.8rem); margin-bottom: 6px; }
+    .sub { color: var(--suave); font-size: 0.92rem; margin-bottom: 22px; }
 
     .op-grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(140px, 240px));
-      gap: 14px;
+      grid-template-columns: repeat(2, minmax(140px, 230px));
+      gap: 12px;
       justify-content: center;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
     .op-btn {
       background: #fff;
-      border: 1.5px solid var(--borde);
+      border: 1px solid var(--borde);
       border-radius: 10px;
-      padding: 16px 12px;
+      padding: 14px 12px;
       cursor: pointer;
       font-weight: 700;
       color: var(--azul);
-      font-size: 0.92rem;
+      font-size: 0.82rem;
+      letter-spacing: 0.03em;
       transition: 0.2s;
     }
     .op-btn:hover, .op-btn.activo {
       border-color: var(--azul);
       background: #f0f6ff;
     }
-    .op-btn span { display: block; font-size: 1.25rem; margin-bottom: 4px; }
+    .op-btn span { display: block; font-size: 1.2rem; margin-bottom: 4px; }
 
     .cat-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 10px;
       max-width: 760px;
-      margin: 0 auto 22px;
+      margin: 0 auto 14px;
     }
     .cat-btn {
       background: #fff;
@@ -107,41 +109,44 @@
       font-weight: 600;
     }
 
-    .resultados {
+    .destacadas-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      grid-template-columns: repeat(3, 1fr);
       gap: 16px;
-      margin-top: 20px;
+      margin-top: 18px;
       text-align: left;
     }
-    .ficha {
+    .prop-card {
       border: 1px solid var(--borde);
-      border-radius: 10px;
-      padding: 16px;
-      background: var(--gris-suave);
+      border-radius: 12px;
+      overflow: hidden;
+      background: #fff;
+      box-shadow: 0 2px 8px rgba(11, 37, 69, 0.04);
+      transition: 0.2s;
     }
-    .ficha-tag {
-      display: inline-block;
-      font-size: 0.72rem;
-      font-weight: 700;
-      text-transform: uppercase;
+    .prop-card:hover { transform: translateY(-2px); border-color: #cbd5e1; }
+    .prop-img-wrap { position: relative; height: 140px; background: #e2e8f0; }
+    .prop-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .prop-badge {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: rgba(255, 255, 255, 0.95);
       color: var(--azul);
-      background: #e2e8f0;
+      font-size: 0.68rem;
+      font-weight: 800;
       padding: 3px 8px;
       border-radius: 5px;
-      margin-bottom: 8px;
+      text-transform: uppercase;
     }
-    .ficha h3 { font-size: 1.05rem; color: var(--azul); margin-bottom: 4px; }
-    .ficha p { font-size: 0.86rem; color: var(--suave); margin-bottom: 8px; }
-    .precio { font-weight: 700; color: var(--azul-claro); font-size: 1rem; }
+    .prop-body { padding: 12px; }
+    .prop-precio { font-weight: 800; color: var(--azul); font-size: 0.98rem; margin-bottom: 2px; }
+    .prop-titulo { font-weight: 700; color: var(--texto); font-size: 0.9rem; margin-bottom: 3px; }
+    .prop-meta { font-size: 0.78rem; color: var(--suave); }
 
-    .captacion-box {
-      max-width: 660px;
-      margin: 0 auto;
-      text-align: center;
-    }
+    .captacion-box { max-width: 660px; margin: 0 auto; text-align: center; }
     .kicker {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -170,8 +175,10 @@
       padding: 11px 22px;
       border-radius: 7px;
       font-weight: 600;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
     }
     .btn-azul:hover { background: var(--azul-claro); }
 
@@ -181,11 +188,11 @@
       gap: 28px;
       align-items: center;
     }
-    .lista-check { list-style: none; margin-top: 12px; display: grid; gap: 8px; font-size: 0.9rem; color: var(--texto); }
+    .lista-check { list-style: none; margin: 12px 0 18px; display: grid; gap: 7px; font-size: 0.88rem; color: var(--texto); }
     .lista-check li::before { content: "✓ "; color: var(--dorado); font-weight: 700; }
     .foto-servicio {
       width: 100%;
-      height: 220px;
+      height: 210px;
       object-fit: cover;
       border-radius: 12px;
       border: 1px solid var(--borde);
@@ -203,8 +210,8 @@
       padding: 16px;
       background: #fff;
     }
-    .card-mini strong { display: block; color: var(--azul); font-size: 0.95rem; margin-bottom: 4px; }
-    .card-mini span { font-size: 0.84rem; color: var(--suave); }
+    .card-mini strong { display: block; color: var(--azul); font-size: 0.92rem; margin-bottom: 4px; }
+    .card-mini span { font-size: 0.82rem; color: var(--suave); }
     .mensaje-ok {
       margin-top: 10px;
       font-size: 0.88rem;
@@ -213,12 +220,16 @@
     }
     footer {
       text-align: center;
-      padding: 26px 18px;
-      font-size: 0.84rem;
+      padding: 28px 18px;
+      font-size: 0.82rem;
       color: var(--suave);
       background: var(--gris-suave);
     }
+    .footer-marca { font-weight: 800; color: var(--azul); letter-spacing: 0.05em; margin-bottom: 4px; }
 
+    @media (max-width: 760px) {
+      .destacadas-grid { grid-template-columns: 1fr; }
+    }
     @media (max-width: 680px) {
       .cat-grid { grid-template-columns: repeat(2, 1fr); }
       .form-grid, .dos-col, .tarjetas-2 { grid-template-columns: 1fr; }
@@ -244,8 +255,8 @@
       <p class="sub">Encuentra tu próximo hogar o inversión con Realtor SpA</p>
 
       <div class="op-grid">
-        <button type="button" class="op-btn" data-op="venta"><span>🏠</span>VENTA</button>
-        <button type="button" class="op-btn" data-op="arriendo"><span>🏢</span>ARRIENDO</button>
+        <button type="button" class="op-btn" data-op="venta"><span>🏠</span>PROPIEDADES EN VENTA</button>
+        <button type="button" class="op-btn" data-op="arriendo"><span>🏢</span>PROPIEDADES EN ARRIENDO</button>
       </div>
 
       <div class="cat-grid" id="catGrid">
@@ -258,8 +269,16 @@
         <button type="button" class="cat-btn" data-cat="Parcela">Parcela</button>
         <button type="button" class="cat-btn" data-cat="Sitio">Sitio</button>
       </div>
+    </div>
+  </section>
 
-      <div class="resultados" id="resultados"></div>
+  <section class="bloque centro" id="destacadas">
+    <div class="wrap">
+      <div class="kicker">Oportunidades Destacadas</div>
+      <h2 id="tituloDestacadas">Propiedades Destacadas</h2>
+      <p class="sub" id="subDestacadas">Selección inicial de propiedades en venta y arriendo</p>
+
+      <div class="destacadas-grid" id="gridDestacadas"></div>
     </div>
   </section>
 
@@ -267,7 +286,7 @@
     <div class="wrap captacion-box">
       <div class="kicker">¿Necesitas vender o arrendar tu propiedad?</div>
       <h2>Confiamos en el valor de tu propiedad, nosotros nos encargamos</h2>
-      <p class="sub">Déjanos tus datos y te contactamos para revisar tu inmueble.</p>
+      <p class="sub">Te asesoramos en todo el proceso de comercialización y cierre de contrato</p>
 
       <form id="formCaptacion">
         <div class="form-grid">
@@ -290,7 +309,7 @@
             <option>Arriendo</option>
           </select>
         </div>
-        <button type="submit" class="btn-azul">Solicitar Asesoría Directa</button>
+        <button type="submit" class="btn-azul">Contactar para vender o arrendar</button>
         <div class="mensaje-ok" id="msgOk"></div>
       </form>
     </div>
@@ -301,12 +320,13 @@
       <div>
         <div class="kicker">Renta Corta</div>
         <h2>Administración de Renta Corta (Por Días)</h2>
-        <p class="sub" style="margin-bottom:10px;">Maximiza la rentabilidad de tu propiedad con ocupación temporal.</p>
+        <p class="sub" style="margin-bottom:10px;">Maximiza la rentabilidad de tu propiedad con ocupación temporal</p>
         <ul class="lista-check">
           <li>Gestión integral en plataformas (Airbnb, Booking y más)</li>
           <li>Coordinación completa de limpieza, lavandería y recepción de huéspedes</li>
           <li>Optimización de tarifas para maximizar los ingresos mensuales</li>
         </ul>
+        <a href="#captacion" class="btn-azul">Consultar Renta Corta</a>
       </div>
       <div>
         <img
@@ -322,7 +342,7 @@
     <div class="wrap" style="max-width:780px;">
       <div class="kicker">Gestión Integral</div>
       <h2>Gestión Integral · Puesta a Punto</h2>
-      <p class="sub">Preparamos tu propiedad y resolvemos reparaciones con cargo a la garantía.</p>
+      <p class="sub">Preparamos tu propiedad y resolvemos reparaciones con cargo a la garantía</p>
 
       <div class="tarjetas-2">
         <div class="card-mini">
@@ -338,51 +358,105 @@
   </section>
 
   <footer>
-    Realtor SpA · Propiedades, Administración, Renta Corta y Gestión
+    <div class="footer-marca">REALTOR SPA</div>
+    <div>Propiedades · Administración · Renta Corta · Gestión</div>
+    <div style="margin-top:6px;">© 2026 Realtor SpA. Todos los derechos reservados. Temuco, Chile</div>
   </footer>
 
   <script>
     const PROPIEDADES = [
-      { titulo: "Casa Residencial Sector Poniente", op: "venta", cat: "Casa", lugar: "Temuco", precio: "$138.000.000" },
-      { titulo: "Departamento Av. Alemania", op: "arriendo", cat: "Departamento", lugar: "Temuco", precio: "$620.000 / mes" },
-      { titulo: "Oficina Centro Comercial", op: "arriendo", cat: "Oficina", lugar: "Temuco", precio: "$480.000 / mes" },
-      { titulo: "Local Comercial Eje Principal", op: "arriendo", cat: "Comercial", lugar: "Temuco", precio: "$950.000 / mes" },
-      { titulo: "Bodega Logística Acceso Rápido", op: "arriendo", cat: "Bodega", lugar: "Padre Las Casas", precio: "$890.000 / mes" },
-      { titulo: "Estacionamiento Subterráneo", op: "venta", cat: "Estacionamiento", lugar: "Temuco", precio: "$14.500.000" },
-      { titulo: "Parcela 5.000 m² con Rol Propio", op: "venta", cat: "Parcela", lugar: "Camino a Villarrica", precio: "$69.000.000" },
-      { titulo: "Sitio Urbano Consolidado", op: "venta", cat: "Sitio", lugar: "Temuco", precio: "$85.000.000" }
+      {
+        titulo: "Casa Sector El Carmen",
+        op: "venta",
+        cat: "Casa",
+        precio: "4.200 UF",
+        meta: "3 Dorm. · 2 Baños · Temuco",
+        img: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        titulo: "Depto. Avenida Alemania",
+        op: "arriendo",
+        cat: "Departamento",
+        precio: "$450.000 / mes",
+        meta: "2 Dorm. · 2 Baños · Temuco",
+        img: "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        titulo: "Casa Condominio Los Conquistadores",
+        op: "venta",
+        cat: "Casa",
+        precio: "5.150 UF",
+        meta: "3 Dorm. · 3 Baños · Temuco",
+        img: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        titulo: "Oficina Centro Comercial",
+        op: "arriendo",
+        cat: "Oficina",
+        precio: "$480.000 / mes",
+        meta: "45 m² · 1 Baño · Temuco",
+        img: "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        titulo: "Local Comercial Eje Principal",
+        op: "arriendo",
+        cat: "Comercial",
+        precio: "$950.000 / mes",
+        meta: "92 m² · 2 Baños · Temuco",
+        img: "https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        titulo: "Parcela 5.000 m² con Rol Propio",
+        op: "venta",
+        cat: "Parcela",
+        precio: "2.350 UF",
+        meta: "5.000 m² · Acceso expedito · Temuco",
+        img: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=800&q=80"
+      }
     ];
 
     let opActiva = "";
     let catActiva = "";
 
-    function pintarPropiedades() {
-      const cont = document.getElementById("resultados");
-      const filtradas = PROPIEDADES.filter((p) => {
+    function pintarDestacadas() {
+      const grid = document.getElementById("gridDestacadas");
+      const titulo = document.getElementById("tituloDestacadas");
+      const sub = document.getElementById("subDestacadas");
+
+      let lista = PROPIEDADES.filter((p) => {
         const okOp = !opActiva || p.op === opActiva;
         const okCat = !catActiva || p.cat === catActiva;
         return okOp && okCat;
       });
 
       if (!opActiva && !catActiva) {
-        cont.innerHTML = "";
+        lista = PROPIEDADES.slice(0, 3);
+        titulo.textContent = "Propiedades Destacadas";
+        sub.textContent = "Selección inicial de propiedades en venta y arriendo";
+      } else {
+        titulo.textContent = "Propiedades Filtradas";
+        sub.textContent = `Mostrando ${lista.length} ${lista.length === 1 ? "resultado" : "resultados"}`;
+      }
+
+      if (lista.length === 0) {
+        grid.innerHTML = `<div class="prop-card" style="grid-column:1/-1;"><div class="prop-body"><div class="prop-titulo">No hay propiedades con ese filtro por ahora</div><div class="prop-meta">Toca nuevamente el botón activo para ver las destacadas.</div></div></div>`;
         return;
       }
 
-      if (filtradas.length === 0) {
-        cont.innerHTML = `<div class="ficha"><p>No hay fichas con esa combinación por ahora. Prueba otra categoría o operación.</p></div>`;
-        return;
-      }
-
-      cont.innerHTML = filtradas
+      grid.innerHTML = lista
         .map(
           (p) => `
-          <div class="ficha">
-            <span class="ficha-tag">${p.op.toUpperCase()} · ${p.cat}</span>
-            <h3>${p.titulo}</h3>
-            <p>${p.lugar}</p>
-            <div class="precio">${p.precio}</div>
-          </div>
+          <article class="prop-card">
+            <div class="prop-img-wrap">
+              <img src="${p.img}" alt="${p.titulo}" loading="lazy" />
+              <span class="prop-badge">${p.op === "venta" ? "VENTA" : "ARRIENDO"}</span>
+            </div>
+            <div class="prop-body">
+              <div class="prop-precio">${p.precio}</div>
+              <div class="prop-titulo">${p.titulo}</div>
+              <div class="prop-meta">${p.meta}</div>
+            </div>
+          </article>
         `
         )
         .join("");
@@ -393,7 +467,7 @@
         const val = btn.dataset.op;
         opActiva = opActiva === val ? "" : val;
         document.querySelectorAll(".op-btn").forEach((b) => b.classList.toggle("activo", b.dataset.op === opActiva));
-        pintarPropiedades();
+        pintarDestacadas();
       });
     });
 
@@ -402,15 +476,17 @@
         const val = btn.dataset.cat;
         catActiva = catActiva === val ? "" : val;
         document.querySelectorAll(".cat-btn").forEach((b) => b.classList.toggle("activo", b.dataset.cat === catActiva));
-        pintarPropiedades();
+        pintarDestacadas();
       });
     });
 
     document.getElementById("formCaptacion").addEventListener("submit", (e) => {
       e.preventDefault();
-      document.getElementById("msgOk").textContent = "Listo, recibimos tu solicitud de asesoría directa para Realtor SpA.";
+      document.getElementById("msgOk").textContent = "Listo, recibimos tu solicitud para Realtor SpA.";
       e.target.reset();
     });
+
+    pintarDestacadas();
   </script>
 </body>
 </html>
