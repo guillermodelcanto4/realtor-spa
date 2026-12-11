@@ -1,0 +1,1659 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Realtor SpA — Propiedades, Administración, Renta Corta y Gestión Integral</title>
+  <style>
+    :root {
+      --navy: #0f2342;
+      --navy-dark: #09162b;
+      --gold: #b88b28;
+      --gold-light: #f6eedc;
+      --bg: #ffffff;
+      --bg-soft: #f7f9fc;
+      --text: #1c2430;
+      --muted: #5c687a;
+      --border: #e3e8f0;
+      --radius: 14px;
+      --shadow: 0 8px 24px rgba(15, 35, 66, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* HEADER */
+    header {
+      border-bottom: 1px solid var(--border);
+      background: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 82px;
+      gap: 16px;
+      padding: 10px 0;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .brand-link img {
+      height: 60px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+    }
+
+    .brand-fallback {
+      display: none;
+      flex-direction: column;
+      border-left: 3px solid var(--gold);
+      padding-left: 10px;
+    }
+
+    .brand-fallback strong {
+      font-size: 1.25rem;
+      letter-spacing: 0.06em;
+      color: var(--navy);
+    }
+
+    .brand-fallback span {
+      font-size: 0.72rem;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .btn-primary {
+      background: var(--navy);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--navy-dark); }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--navy);
+      border-color: var(--border);
+    }
+    .btn-outline:hover {
+      border-color: var(--navy);
+      background: var(--bg-soft);
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: #fff;
+    }
+    .btn-gold:hover { filter: brightness(0.95); }
+
+    .btn-sm {
+      padding: 8px 13px;
+      font-size: 0.84rem;
+      border-radius: 8px;
+    }
+
+    /* SUB-NAV / BREADCRUMB */
+    .subnav {
+      background: var(--bg-soft);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 0;
+    }
+
+    .subnav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .breadcrumb {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .mode-switch {
+      display: inline-flex;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+    }
+
+    .mode-switch button {
+      border: none;
+      background: transparent;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .mode-switch button.active {
+      background: var(--navy);
+      color: #fff;
+    }
+
+    /* SECTIONS */
+    section { padding: 44px 0; }
+    section.alt-bg { background: var(--bg-soft); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+
+    .section-title {
+      font-size: clamp(1.45rem, 2.5vw, 2rem);
+      color: var(--navy);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .section-subtitle {
+      color: var(--muted);
+      font-size: 0.98rem;
+      margin-bottom: 24px;
+    }
+
+    /* HOME HERO */
+    .hero {
+      padding: 46px 0 36px;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.7rem, 3.4vw, 2.5rem);
+      color: var(--navy);
+      line-height: 1.2;
+      max-width: 760px;
+      margin: 0 auto 12px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 640px;
+      margin: 0 auto 24px;
+      font-size: 1.02rem;
+    }
+
+    .hero-cta {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .hero-cta .btn {
+      min-width: 210px;
+      padding: 14px 22px;
+      font-size: 1rem;
+    }
+
+    /* CAROUSEL */
+    .carousel-wrap {
+      position: relative;
+    }
+
+    .carousel-track {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: calc(33.333% - 14px);
+      gap: 20px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding-bottom: 10px;
+      scrollbar-width: thin;
+    }
+
+    @media (max-width: 900px) {
+      .carousel-track { grid-auto-columns: calc(50% - 10px); }
+    }
+    @media (max-width: 600px) {
+      .carousel-track { grid-auto-columns: 88%; }
+    }
+
+    .carousel-item { scroll-snap-align: start; }
+
+    /* PROPERTY CARD */
+    .prop-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .prop-media {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      background: #e9eef5;
+      overflow: hidden;
+    }
+
+    .prop-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .badges {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 4px 9px;
+      border-radius: 999px;
+    }
+
+    .badge-destacada { background: var(--gold-light); color: #7a5810; border: 1px solid #e6cb8e; }
+    .badge-op { background: var(--navy); color: #fff; }
+    .badge-drone { background: rgba(9, 22, 43, 0.85); color: #fff; }
+
+    .prop-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 6px;
+    }
+
+    .prop-price {
+      font-size: 1.22rem;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .prop-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .prop-loc {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .prop-specs {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .prop-footer {
+      margin-top: auto;
+      padding-top: 12px;
+    }
+
+    .prop-footer .btn { width: 100%; }
+
+    /* CATEGORIES GRID (8) */
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    @media (max-width: 860px) {
+      .cat-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .cat-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 14px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .cat-card:hover {
+      border-color: var(--gold);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow);
+    }
+
+    .cat-icon {
+      font-size: 1.5rem;
+      color: var(--navy);
+    }
+
+    .cat-name {
+      font-weight: 700;
+      color: var(--navy);
+      font-size: 0.95rem;
+    }
+
+    /* INFO BLOCKS ON HOME */
+    .info-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--gold);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: var(--shadow);
+    }
+
+    .info-box h3 {
+      color: var(--navy);
+      font-size: 1.3rem;
+      margin-bottom: 8px;
+    }
+
+    .info-box p {
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    @media (max-width: 860px) {
+      .grid-3 { grid-template-columns: 1fr; }
+    }
+
+    /* FILTERS */
+    .filters-bar {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+      align-items: end;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+
+    .field textarea { min-height: 85px; resize: vertical; }
+
+    /* DETAIL VIEW */
+    .detail-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .detail-price-box { text-align: right; }
+    @media (max-width: 700px) { .detail-price-box { text-align: left; } }
+
+    .detail-price {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .media-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .tab-btn {
+      padding: 9px 16px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+
+    .gallery-stage {
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #0d1624;
+      aspect-ratio: 16 / 9;
+      position: relative;
+      margin-bottom: 10px;
+    }
+
+    .gallery-stage img, .gallery-stage iframe {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border: none;
+      display: block;
+    }
+
+    .drone-poster {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      background: linear-gradient(135deg, #09162b, #1d3b6b);
+      padding: 20px;
+      text-align: center;
+      gap: 12px;
+    }
+
+    .thumbs-row {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 24px;
+    }
+
+    .thumb {
+      width: 84px;
+      height: 56px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 2px solid transparent;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .thumb.active { border-color: var(--gold); }
+    .thumb img { width: 100%; height: 100%; object-fit: cover; }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    @media (max-width: 860px) {
+      .detail-grid { grid-template-columns: 1fr; }
+    }
+
+    .specs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 10px;
+      margin: 14px 0 24px;
+    }
+
+    .spec-pill {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .spec-pill small { display: block; color: var(--muted); font-size: 0.75rem; }
+    .spec-pill strong { color: var(--navy); font-size: 0.95rem; }
+
+    .contact-card {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .map-box {
+      margin-top: 24px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: var(--bg-soft);
+    }
+
+    .map-box iframe {
+      width: 100%;
+      height: 280px;
+      border: 0;
+      display: block;
+    }
+
+    /* MODAL */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 22, 43, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: #fff;
+      border-radius: var(--radius);
+      max-width: 680px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .close-btn {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 30px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+      background: #fff;
+    }
+
+    .socials {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin: 10px 0;
+      font-weight: 600;
+      color: var(--navy);
+    }
+
+    .notice {
+      background: var(--gold-light);
+      border: 1px solid #e6cb8e;
+      color: #6b4d0e;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      margin-bottom: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="container header-inner">
+      <div class="brand-link" onclick="navigate('home')">
+        <img id="site-logo" src="logo.png" alt="Realtor SpA" onerror="handleLogoError()" />
+        <div id="site-logo-fallback" class="brand-fallback">
+          <strong>REALTOR SPA</strong>
+          <span>PROPIEDADES · ADMINISTRACIÓN · RENTA CORTA · GESTIÓN INTEGRAL</span>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button class="btn btn-outline btn-sm" onclick="openCaptacionModal()">Captar Propiedad</button>
+        <button class="btn btn-gold btn-sm" onclick="openAdminModal()">+ Subir / Editar Propiedad</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- SUBNAV (OCULTO EN HOME) -->
+  <div id="subnav" class="subnav" style="display: none;">
+    <div class="container subnav-inner">
+      <div>
+        <button id="back-btn" class="btn btn-outline btn-sm" onclick="goBack()">← Volver</button>
+        <div id="breadcrumb" class="breadcrumb"></div>
+      </div>
+      <div id="mode-switch" class="mode-switch">
+        <button id="switch-venta" onclick="switchOperacion('Venta')">Venta</button>
+        <button id="switch-arriendo" onclick="switchOperacion('Arriendo')">Arriendo</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTENIDO PRINCIPAL DINÁMICO -->
+  <main id="app"></main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <strong>REALTOR SPA</strong> · Temuco, Región de la Araucanía, Chile
+      <div class="socials">
+        <a id="link-ig" href="#" target="_blank" rel="noopener">Instagram</a>
+        <a id="link-tt" href="#" target="_blank" rel="noopener">TikTok</a>
+        <a id="link-wa" href="#" onclick="handleDirectWhatsApp(event)">WhatsApp</a>
+      </div>
+      <div>© <span id="year"></span> Realtor SpA. Todos los derechos reservados.</div>
+    </div>
+  </footer>
+
+  <!-- MODAL CAPTACIÓN PROPIETARIOS -->
+  <div id="captacion-modal" class="modal-backdrop" onclick="backdropClose(event, 'captacion-modal')">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 style="color: var(--navy);">Confiamos en el valor de tu propiedad</h3>
+        <button class="close-btn" onclick="closeModal('captacion-modal')">✕</button>
+      </div>
+      <p style="color: var(--muted); font-size: 0.92rem; margin-bottom: 14px;">
+        Déjanos los datos básicos de tu propiedad y te contactamos para evaluación, fotografía, dron y publicación.
+      </p>
+      <form onsubmit="submitCaptacion(event)">
+        <div class="grid-3" style="grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px;">
+          <div class="field">
+            <label>Tu nombre *</label>
+            <input type="text" id="cap-nombre" required placeholder="Ej. Felipe Soto" />
+          </div>
+          <div class="field">
+            <label>Teléfono / WhatsApp *</label>
+            <input type="text" id="cap-fono" required placeholder="+56 9..." />
+          </div>
+        </div>
+        <div class="grid-3" style="grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin-bottom: 12px;">
+          <div class="field">
+            <label>Operación</label>
+            <select id="cap-op">
+              <option>Venta</option>
+              <option>Arriendo</option>
+              <option>Renta Corta</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Tipo</label>
+            <select id="cap-cat">
+              <option>Casa</option>
+              <option>Departamento</option>
+              <option>Oficina</option>
+              <option>Comercial</option>
+              <option>Bodega</option>
+              <option>Estacionamiento</option>
+              <option>Parcela</option>
+              <option>Sitio</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Comuna / Sector</label>
+            <input type="text" id="cap-sector" placeholder="Ej. Temuco - Poniente" />
+          </div>
+        </div>
+        <div class="field" style="margin-bottom: 16px;">
+          <label>Detalles adicionales (opcional)</label>
+          <textarea id="cap-msg" placeholder="Metros aprox., estado, disponibilidad..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Enviar por WhatsApp</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL SUBIR / EDITAR PROPIEDAD (CAMPOS DINÁMICOS + WEBP) -->
+  <div id="admin-modal" class="modal-backdrop" onclick="backdropClose(event, 'admin-modal')">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 style="color: var(--navy);">Publicar Propiedad (Solo completa lo que tengas)</h3>
+        <button class="close-btn" onclick="closeModal('admin-modal')">✕</button>
+      </div>
+      <div class="notice">
+        Las fotos se comprimen automáticamente a <strong>WebP</strong> en tu navegador para mantener la web liviana. Los campos que dejes vacíos o en 0 <strong>no se mostrarán</strong> en la ficha.
+      </div>
+      <form onsubmit="saveNewProperty(event)">
+        <div class="grid-3" style="grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px;">
+          <div class="field">
+            <label>Título de la propiedad *</label>
+            <input type="text" id="p-titulo" required placeholder="Ej. Casa en Sector El Carmen" />
+          </div>
+          <div class="field">
+            <label>Precio visible *</label>
+            <input type="text" id="p-precio" required placeholder="Ej. 4.200 UF o $520.000 / mes" />
+          </div>
+        </div>
+
+        <div class="grid-3" style="grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin-bottom: 12px;">
+          <div class="field">
+            <label>Operación *</label>
+            <select id="p-op">
+              <option value="Venta">Venta</option>
+              <option value="Arriendo">Arriendo</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Categoría *</label>
+            <select id="p-cat">
+              <option>Casa</option>
+              <option>Departamento</option>
+              <option>Oficina</option>
+              <option>Comercial</option>
+              <option>Bodega</option>
+              <option>Estacionamiento</option>
+              <option>Parcela</option>
+              <option>Sitio</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>¿Destacada?</label>
+            <select id="p-dest">
+              <option value="false">No</option>
+              <option value="true">Sí, destacar</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid-3" style="grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px;">
+          <div class="field">
+            <label>Comuna *</label>
+            <input type="text" id="p-comuna" required placeholder="Ej. Temuco" />
+          </div>
+          <div class="field">
+            <label>Sector / Ubicación</label>
+            <input type="text" id="p-sector" placeholder="Ej. Av. Alemania" />
+          </div>
+        </div>
+
+        <div class="grid-3" style="grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 12px;">
+          <div class="field">
+            <label>Dormitorios</label>
+            <input type="number" id="p-dorm" min="0" placeholder="—" />
+          </div>
+          <div class="field">
+            <label>Baños</label>
+            <input type="number" id="p-banos" min="0" placeholder="—" />
+          </div>
+          <div class="field">
+            <label>m² Construidos</label>
+            <input type="number" id="p-m2c" min="0" placeholder="—" />
+          </div>
+          <div class="field">
+            <label>m² Terreno / Sitio</label>
+            <input type="number" id="p-m2t" min="0" placeholder="—" />
+          </div>
+        </div>
+
+        <div class="grid-3" style="grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px;">
+          <div class="field">
+            <label>Estacionamientos</label>
+            <input type="number" id="p-est" min="0" placeholder="—" />
+          </div>
+          <div class="field">
+            <label>Bodegas</label>
+            <input type="number" id="p-bod" min="0" placeholder="—" />
+          </div>
+        </div>
+
+        <div class="field" style="margin-bottom: 12px;">
+          <label>Link Video Dron · Entorno (YouTube o Vimeo, opcional)</label>
+          <input type="url" id="p-drone" placeholder="https://youtu.be/... o https://vimeo.com/..." />
+        </div>
+
+        <div class="field" style="margin-bottom: 12px;">
+          <label>Coordenadas o dirección para Mapa (Ej. -38.7359,-72.5904 o Temuco)</label>
+          <input type="text" id="p-map" placeholder="Ej. Avenida Alemania 890, Temuco" />
+        </div>
+
+        <div class="field" style="margin-bottom: 12px;">
+          <label>Subir Fotos (la primera será la foto exterior principal)</label>
+          <input type="file" id="p-fotos" accept="image/*" multiple onchange="previewCompressedPhotos(event)" />
+          <div id="p-fotos-status" style="font-size: 0.8rem; color: var(--muted); margin-top: 4px;"></div>
+        </div>
+
+        <div class="field" style="margin-bottom: 16px;">
+          <label>Descripción</label>
+          <textarea id="p-desc" placeholder="Describe la propiedad, entorno, accesos o plusvalía..."></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Guardar y Publicar</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // CONFIGURACIÓN CENTRALIZADA DE REALTOR SPA
+    // Cuando tengas el número de WhatsApp definitivo, cámbialo aquí (ej: "56912345678")
+    // =========================================================================
+    const CONFIG = {
+      whatsappNumber: "", // Déjalo vacío hasta fijar el número; si pones "569XXXXXXXX", activa envío directo
+      instagramUrl: "https://instagram.com",
+      tiktokUrl: "https://tiktok.com",
+      defaultPhoto: "https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=1200&q=80"
+    };
+
+    const CATEGORIAS = [
+      { name: "Casa", icon: "🏠" },
+      { name: "Departamento", icon: "🏢" },
+      { name: "Oficina", icon: "💼" },
+      { name: "Comercial", icon: "🏪" },
+      { name: "Bodega", icon: "📦" },
+      { name: "Estacionamiento", icon: "🅿️" },
+      { name: "Parcela", icon: "🌳" },
+      { name: "Sitio", icon: "📐" }
+    ];
+
+    const SEED_PROPIEDADES = [
+      {
+        id: "RS-101",
+        codigo: "RS-101",
+        titulo: "Casa en Sector El Carmen",
+        operacion: "Venta",
+        categoria: "Casa",
+        comuna: "Temuco",
+        sector: "El Carmen",
+        precio: "4.200 UF",
+        precioNum: 4200,
+        destacada: true,
+        dormitorios: 3,
+        banos: 2,
+        m2Construidos: 135,
+        m2Terreno: 320,
+        estacionamientos: 2,
+        bodegas: 0,
+        droneUrl: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+        ubicacionMapa: "El Carmen, Temuco",
+        descripcion: "Casa luminosa en sector residencial consolidado de Temuco, con buena conectividad y patio formado.",
+        fotos: [
+          "https://images.unsplash.com/photo-1570129477492-45c003edd2be?auto=format&fit=crop&w=1200&q=75",
+          "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=75"
+        ]
+      },
+      {
+        id: "RS-102",
+        codigo: "RS-102",
+        titulo: "Depto. Av. Alemania",
+        operacion: "Arriendo",
+        categoria: "Departamento",
+        comuna: "Temuco",
+        sector: "Avenida Alemania",
+        precio: "$480.000 / mes",
+        precioNum: 480000,
+        destacada: true,
+        dormitorios: 2,
+        banos: 2,
+        m2Construidos: 65,
+        m2Terreno: 0,
+        estacionamientos: 1,
+        bodegas: 1,
+        droneUrl: "",
+        ubicacionMapa: "Avenida Alemania, Temuco",
+        descripcion: "Departamento con excelente ubicación cerca de servicios, comercio y locomoción.",
+        fotos: [
+          "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=1200&q=75",
+          "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=1200&q=75"
+        ]
+      },
+      {
+        id: "RS-103",
+        codigo: "RS-103",
+        titulo: "Depto. Sector Poniente",
+        operacion: "Arriendo",
+        categoria: "Departamento",
+        comuna: "Temuco",
+        sector: "Poniente",
+        precio: "$560.000 / mes",
+        precioNum: 560000,
+        destacada: false,
+        dormitorios: 3,
+        banos: 2,
+        m2Construidos: 82,
+        m2Terreno: 0,
+        estacionamientos: 1,
+        bodegas: 0,
+        droneUrl: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+        ubicacionMapa: "Sector Poniente, Temuco",
+        descripcion: "Amplio departamento en edificio moderno con vista despejada.",
+        fotos: [
+          "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=1200&q=75"
+        ]
+      },
+      {
+        id: "RS-104",
+        codigo: "RS-104",
+        titulo: "Parcela con Entorno Nativo",
+        operacion: "Venta",
+        categoria: "Parcela",
+        comuna: "Padre Las Casas",
+        sector: "Camino Huichahue",
+        precio: "2.850 UF",
+        precioNum: 2850,
+        destacada: true,
+        dormitorios: 0,
+        banos: 0,
+        m2Construidos: 0,
+        m2Terreno: 5000,
+        estacionamientos: 0,
+        bodegas: 0,
+        droneUrl: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+        ubicacionMapa: "Padre Las Casas, Araucanía",
+        descripcion: "Parcela de 5.000 m² ideal para proyecto habitacional o descanso, con video aéreo de entorno y accesos.",
+        fotos: [
+          "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=75"
+        ]
+      }
+    ];
+
+    let propiedades = loadPropiedades();
+    let state = {
+      view: "home", // home | mode | category | detail
+      operacion: "Venta",
+      categoria: "",
+      selectedId: null,
+      history: [],
+      filters: {
+        comuna: "",
+        sector: "",
+        maxPrecio: "",
+        dormitorios: "",
+        banos: "",
+        estacionamiento: false,
+        sort: "destacadas"
+      },
+      activeMediaTab: "fotos", // fotos | drone
+      activePhotoIndex: 0,
+      droneLoaded: false,
+      uploadedPhotosBase64: []
+    };
+
+    function loadPropiedades() {
+      try {
+        const saved = localStorage.getItem("realtor_spa_props_v1");
+        if (saved) return JSON.parse(saved);
+      } catch (e) {}
+      return [...SEED_PROPIEDADES];
+    }
+
+    function persistPropiedades() {
+      try {
+        localStorage.setItem("realtor_spa_props_v1", JSON.stringify(propiedades));
+      } catch (e) {
+        alert("El almacenamiento local del navegador llegó al límite con fotos pesadas. Usa enlaces de video o menos fotos por prueba.");
+      }
+    }
+
+    function handleLogoError() {
+      document.getElementById("site-logo").style.display = "none";
+      document.getElementById("site-logo-fallback").style.display = "flex";
+    }
+
+    // NAVEGACIÓN
+    function navigate(view, opts = {}) {
+      if (state.view !== view || opts.push !== false) {
+        state.history.push({
+          view: state.view,
+          operacion: state.operacion,
+          categoria: state.categoria,
+          selectedId: state.selectedId
+        });
+      }
+      state.view = view;
+      if (opts.operacion) state.operacion = opts.operacion;
+      if (opts.categoria !== undefined) state.categoria = opts.categoria;
+      if (opts.selectedId) state.selectedId = opts.selectedId;
+
+      if (view === "category") {
+        state.filters = { comuna: "", sector: "", maxPrecio: "", dormitorios: "", banos: "", estacionamiento: false, sort: "destacadas" };
+      }
+      if (view === "detail") {
+        state.activeMediaTab = "fotos";
+        state.activePhotoIndex = 0;
+        state.droneLoaded = false;
+      }
+
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function goBack() {
+      const prev = state.history.pop();
+      if (!prev) {
+        navigate("home", { push: false });
+        return;
+      }
+      state.view = prev.view;
+      state.operacion = prev.operacion;
+      state.categoria = prev.categoria;
+      state.selectedId = prev.selectedId;
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function switchOperacion(op) {
+      state.operacion = op;
+      if (state.view === "detail") {
+        state.view = "mode";
+      } else if (state.view === "home") {
+        state.view = "mode";
+      }
+      render();
+    }
+
+    function render() {
+      const subnav = document.getElementById("subnav");
+      const app = document.getElementById("app");
+
+      document.getElementById("switch-venta").classList.toggle("active", state.operacion === "Venta");
+      document.getElementById("switch-arriendo").classList.toggle("active", state.operacion === "Arriendo");
+
+      if (state.view === "home") {
+        subnav.style.display = "none";
+        app.innerHTML = renderHome();
+      } else if (state.view === "mode") {
+        subnav.style.display = "block";
+        document.getElementById("back-btn").textContent = "← Volver al inicio";
+        document.getElementById("breadcrumb").textContent = `Inicio / Propiedades en ${state.operacion}`;
+        app.innerHTML = renderModeView(state.operacion);
+      } else if (state.view === "category") {
+        subnav.style.display = "block";
+        document.getElementById("back-btn").textContent = `← Volver a ${state.operacion}`;
+        document.getElementById("breadcrumb").textContent = `Inicio / ${state.operacion} / ${state.categoria}`;
+        app.innerHTML = renderCategoryView(state.operacion, state.categoria);
+      } else if (state.view === "detail") {
+        const prop = propiedades.find(p => p.id === state.selectedId);
+        if (!prop) { navigate("home"); return; }
+        subnav.style.display = "block";
+        document.getElementById("back-btn").textContent = `← Volver a ${prop.categoria} en ${prop.operacion}`;
+        document.getElementById("breadcrumb").textContent = `Inicio / ${prop.operacion} / ${prop.categoria} / ${prop.titulo}`;
+        app.innerHTML = renderDetailView(prop);
+      }
+    }
+
+    // TARJETA DE PROPIEDAD
+    function renderPropertyCard(p) {
+      const cover = (p.fotos && p.fotos[0]) ? p.fotos[0] : CONFIG.defaultPhoto;
+      const specsParts = [];
+      if (Number(p.dormitorios) > 0) specsParts.push(`${p.dormitorios} Dorm.`);
+      if (Number(p.banos) > 0) specsParts.push(`${p.banos} Baños`);
+      if (Number(p.m2Construidos) > 0) specsParts.push(`${p.m2Construidos} m² const.`);
+      else if (Number(p.m2Terreno) > 0) specsParts.push(`${p.m2Terreno} m² terr.`);
+
+      return `
+        <article class="prop-card">
+          <div class="prop-media">
+            <img src="${cover}" alt="${escapeHtml(p.titulo)}" loading="lazy" />
+            <div class="badges">
+              ${p.destacada ? `<span class="badge badge-destacada">Destacada</span>` : ""}
+              <span class="badge badge-op">${escapeHtml(p.operacion)}</span>
+              ${p.droneUrl ? `<span class="badge badge-drone">Dron</span>` : ""}
+            </div>
+          </div>
+          <div class="prop-body">
+            <div class="prop-price">${escapeHtml(p.precio)}</div>
+            <div class="prop-title">${escapeHtml(p.titulo)}</div>
+            <div class="prop-loc">${escapeHtml(p.comuna)}${p.sector ? ` · ${escapeHtml(p.sector)}` : ""}</div>
+            ${specsParts.length ? `<div class="prop-specs">${specsParts.join(" · ")}</div>` : ""}
+            <div class="prop-footer">
+              <button class="btn btn-outline btn-sm" onclick="navigate('detail', { selectedId: '${p.id}' })">Ver Propiedad</button>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    // 1. HOME
+    function renderHome() {
+      const destacadas = propiedades.filter(p => p.destacada);
+      return `
+        <section class="hero">
+          <div class="container">
+            <h1>Propiedades, Administración, Renta Corta y Gestión Integral</h1>
+            <p>Encuentra opciones en venta o arriendo, o confía la gestión de tu propiedad a Realtor SpA.</p>
+            <div class="hero-cta">
+              <button class="btn btn-primary" onclick="navigate('mode', { operacion: 'Venta' })">Propiedades en Venta</button>
+              <button class="btn btn-outline" onclick="navigate('mode', { operacion: 'Arriendo' })">Propiedades en Arriendo</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="alt-bg">
+          <div class="container">
+            <h2 class="section-title">Propiedades Destacadas</h2>
+            <p class="section-subtitle">Selección destacada de nuestro catálogo</p>
+            <div class="carousel-wrap">
+              <div class="carousel-track">
+                ${destacadas.map(p => `<div class="carousel-item">${renderPropertyCard(p)}</div>`).join("")}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <div class="container">
+            <div class="info-box">
+              <h3>Confiamos en el valor de tu propiedad</h3>
+              <p>Si quieres vender o arrendar, te acompañamos en todo el proceso comercial con respaldo, difusión y fotografía/video aéreo para destacar la ubicación.</p>
+              <button class="btn btn-primary" onclick="openCaptacionModal()">Quiero que evalúen mi propiedad</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="alt-bg">
+          <div class="container">
+            <div class="info-box">
+              <h3>Administración de Renta Corta</h3>
+              <p>Gestión enfocada en arriendos temporales para maximizar la ocupación y el cuidado de tu espacio.</p>
+              <button class="btn btn-outline" onclick="contactServicio('Administración de Renta Corta')">Consultar Renta Corta</button>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <div class="container">
+            <div class="info-box" style="border-left-color: var(--navy);">
+              <h3>Gestión Integral · Puesta a Punto</h3>
+              <p style="margin-bottom: 0;">Preparación, mantenciones y acondicionamiento de propiedades para dejarlas listas antes de publicar o entregar.</p>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    // 2. VISTA VENTA / ARRIENDO (SIN REPETIR BLOQUES DEL HOME)
+    function renderModeView(operacion) {
+      const destacadasModo = propiedades.filter(p => p.operacion === operacion && p.destacada);
+
+      return `
+        <section style="padding-top: 32px;">
+          <div class="container">
+            <h1 class="section-title">Propiedades en ${operacion}</h1>
+            <p class="section-subtitle">Selecciona una categoría para filtrar o revisa las destacadas en ${operacion.toLowerCase()}</p>
+
+            <div class="cat-grid" style="margin-bottom: 40px;">
+              ${CATEGORIAS.map(cat => `
+                <button class="cat-card" onclick="navigate('category', { operacion: '${operacion}', categoria: '${cat.name}' })">
+                  <span class="cat-icon">${cat.icon}</span>
+                  <span class="cat-name">${cat.name}</span>
+                </button>
+              `).join("")}
+            </div>
+
+            <h2 class="section-title">Destacadas en ${operacion}</h2>
+            <p class="section-subtitle">Oportunidades seleccionadas en ${operacion.toLowerCase()}</p>
+            <div class="grid-3">
+              ${destacadasModo.length
+                ? destacadasModo.map(renderPropertyCard).join("")
+                : `<p style="color: var(--muted);">Aún no hay propiedades destacadas en ${operacion.toLowerCase()}.</p>`}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    // 3. VISTA POR CATEGORÍA (SIN CARRUSEL DUPLICADO, DESTACADAS PRIMERO)
+    function renderCategoryView(operacion, categoria) {
+      const f = state.filters;
+      let list = propiedades.filter(p => p.operacion === operacion && p.categoria === categoria);
+
+      if (f.comuna) {
+        list = list.filter(p => p.comuna.toLowerCase().includes(f.comuna.toLowerCase()));
+      }
+      if (f.sector) {
+        list = list.filter(p => (p.sector || "").toLowerCase().includes(f.sector.toLowerCase()));
+      }
+      if (f.maxPrecio && !isNaN(Number(f.maxPrecio))) {
+        list = list.filter(p => Number(p.precioNum || 0) <= Number(f.maxPrecio));
+      }
+      if (f.dormitorios && !isNaN(Number(f.dormitorios))) {
+        list = list.filter(p => Number(p.dormitorios || 0) >= Number(f.dormitorios));
+      }
+      if (f.banos && !isNaN(Number(f.banos))) {
+        list = list.filter(p => Number(p.banos || 0) >= Number(f.banos));
+      }
+      if (f.estacionamiento) {
+        list = list.filter(p => Number(p.estacionamientos || 0) > 0);
+      }
+
+      if (f.sort === "destacadas") {
+        list.sort((a, b) => Number(b.destacada) - Number(a.destacada));
+      } else if (f.sort === "precio_asc") {
+        list.sort((a, b) => Number(a.precioNum || 0) - Number(b.precioNum || 0));
+      } else if (f.sort === "precio_desc") {
+        list.sort((a, b) => Number(b.precioNum || 0) - Number(a.precioNum || 0));
+      }
+
+      return `
+        <section style="padding-top: 32px;">
+          <div class="container">
+            <h1 class="section-title">${categoria} en ${operacion}</h1>
+            <p class="section-subtitle">${list.length} ${list.length === 1 ? "propiedad encontrada" : "propiedades encontradas"}</p>
+
+            <div class="filters-bar">
+              <div class="field">
+                <label>Comuna</label>
+                <input type="text" value="${escapeHtml(f.comuna)}" placeholder="Ej. Temuco" oninput="updateFilter('comuna', this.value)" />
+              </div>
+              <div class="field">
+                <label>Sector</label>
+                <input type="text" value="${escapeHtml(f.sector)}" placeholder="Ej. Poniente" oninput="updateFilter('sector', this.value)" />
+              </div>
+              <div class="field">
+                <label>Precio máx. (ref.)</label>
+                <input type="number" value="${escapeHtml(f.maxPrecio)}" placeholder="Ej. 600000 o 5000" oninput="updateFilter('maxPrecio', this.value)" />
+              </div>
+              <div class="field">
+                <label>Dormitorios mín.</label>
+                <select onchange="updateFilter('dormitorios', this.value)">
+                  <option value="">Cualquiera</option>
+                  <option value="1" ${f.dormitorios === "1" ? "selected" : ""}>1+</option>
+                  <option value="2" ${f.dormitorios === "2" ? "selected" : ""}>2+</option>
+                  <option value="3" ${f.dormitorios === "3" ? "selected" : ""}>3+</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Ordenar por</label>
+                <select onchange="updateFilter('sort', this.value)">
+                  <option value="destacadas" ${f.sort === "destacadas" ? "selected" : ""}>Destacadas primero</option>
+                  <option value="precio_asc" ${f.sort === "precio_asc" ? "selected" : ""}>Menor precio</option>
+                  <option value="precio_desc" ${f.sort === "precio_desc" ? "selected" : ""}>Mayor precio</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid-3">
+              ${list.length
+                ? list.map(renderPropertyCard).join("")
+                : `<p style="color: var(--muted);">No hay propiedades que coincidan con esos filtros.</p>`}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function updateFilter(key, val) {
+      state.filters[key] = val;
+      render();
+    }
+
+    // 4. FICHA DE PROPIEDAD (PESTAÑA DRON + CAMPOS DINÁMICOS CON DATO)
+    function renderDetailView(p) {
+      const fotos = (p.fotos && p.fotos.length) ? p.fotos : [CONFIG.defaultPhoto];
+      const hasDrone = Boolean(p.droneUrl && p.droneUrl.trim());
+
+      // Solo se renderizan campos que efectivamente tengan datos
+      const dynamicSpecs = [];
+      if (Number(p.dormitorios) > 0) dynamicSpecs.push({ label: "Dormitorios", val: p.dormitorios });
+      if (Number(p.banos) > 0) dynamicSpecs.push({ label: "Baños", val: p.banos });
+      if (Number(p.m2Construidos) > 0) dynamicSpecs.push({ label: "m² Construidos", val: `${p.m2Construidos} m²` });
+      if (Number(p.m2Terreno) > 0) dynamicSpecs.push({ label: "m² Terreno / Sitio", val: `${p.m2Terreno} m²` });
+      if (Number(p.estacionamientos) > 0) dynamicSpecs.push({ label: "Estacionamientos", val: p.estacionamientos });
+      if (Number(p.bodegas) > 0) dynamicSpecs.push({ label: "Bodegas", val: p.bodegas });
+
+      let stageContent = "";
+      if (state.activeMediaTab === "drone" && hasDrone) {
+        if (!state.droneLoaded) {
+          stageContent = `
+            <div class="drone-poster">
+              <div style="font-size: 0.85rem; opacity: 0.85;">Video Dron · Entorno y Ubicación</div>
+              <div style="font-size: 1.15rem; font-weight: 700;">Ver recorrido aéreo de ${escapeHtml(p.titulo)}</div>
+              <button class="btn btn-gold" onclick="loadDroneVideo()">▶ Reproducir Video Dron</button>
+            </div>
+          `;
+        } else {
+          const embedUrl = toEmbedUrl(p.droneUrl);
+          stageContent = `<iframe src="${embedUrl}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+        }
+      } else {
+        const currentPhoto = fotos[state.activePhotoIndex] || fotos[0];
+        stageContent = `<img src="${currentPhoto}" alt="${escapeHtml(p.titulo)}" />`;
+      }
+
+      const mapQuery = encodeURIComponent(p.ubicacionMapa || `${p.sector || ""} ${p.comuna}, Chile`);
+
+      return `
+        <section style="padding-top: 32px;">
+          <div class="container">
+            <div class="detail-header">
+              <div>
+                <div class="badges" style="position: static; margin-bottom: 8px;">
+                  ${p.destacada ? `<span class="badge badge-destacada">Destacada</span>` : ""}
+                  <span class="badge badge-op">${escapeHtml(p.operacion)}</span>
+                  <span class="badge" style="background: var(--bg-soft); color: var(--navy); border: 1px solid var(--border);">${escapeHtml(p.categoria)}</span>
+                </div>
+                <h1 class="section-title" style="margin-bottom: 4px;">${escapeHtml(p.titulo)}</h1>
+                <div class="prop-loc">${escapeHtml(p.comuna)}${p.sector ? ` · ${escapeHtml(p.sector)}` : ""} · Cód. ${escapeHtml(p.codigo || p.id)}</div>
+              </div>
+              <div class="detail-price-box">
+                <div class="detail-price">${escapeHtml(p.precio)}</div>
+              </div>
+            </div>
+
+            <div class="media-tabs">
+              <button class="tab-btn ${state.activeMediaTab === "fotos" ? "active" : ""}" onclick="setMediaTab('fotos')">Fotos (${fotos.length})</button>
+              ${hasDrone ? `
+                <button class="tab-btn ${state.activeMediaTab === "drone" ? "active" : ""}" onclick="setMediaTab('drone')">Video Dron · Entorno</button>
+              ` : ""}
+            </div>
+
+            <div class="gallery-stage">${stageContent}</div>
+
+            ${state.activeMediaTab === "fotos" && fotos.length > 1 ? `
+              <div class="thumbs-row">
+                ${fotos.map((src, idx) => `
+                  <div class="thumb ${idx === state.activePhotoIndex ? "active" : ""}" onclick="selectPhoto(${idx})">
+                    <img src="${src}" alt="Vista ${idx + 1}" />
+                  </div>
+                `).join("")}
+              </div>
+            ` : ""}
+
+            <div class="detail-grid">
+              <div>
+                ${dynamicSpecs.length ? `
+                  <h2 style="font-size: 1.15rem; color: var(--navy);">Características</h2>
+                  <div class="specs-grid">
+                    ${dynamicSpecs.map(s => `
+                      <div class="spec-pill">
+                        <small>${escapeHtml(s.label)}</small>
+                        <strong>${escapeHtml(String(s.val))}</strong>
+                      </div>
+                    `).join("")}
+                  </div>
+                ` : ""}
+
+                ${p.descripcion ? `
+                  <h2 style="font-size: 1.15rem; color: var(--navy); margin-bottom: 8px;">Descripción</h2>
+                  <p style="color: var(--muted); white-space: pre-line;">${escapeHtml(p.descripcion)}</p>
+                ` : ""}
+
+                <div class="map-box">
+                  <iframe loading="lazy" src="https://www.google.com/maps?q=${mapQuery}&output=embed"></iframe>
+                </div>
+              </div>
+
+              <aside class="contact-card">
+                <h3 style="color: var(--navy); font-size: 1.15rem;">Consultar por esta propiedad</h3>
+                <p style="font-size: 0.86rem; color: var(--muted);">Te enviamos información o coordinamos visita.</p>
+                <div class="field">
+                  <label>Tu nombre</label>
+                  <input type="text" id="inq-nombre" placeholder="Ej. Camila Rojas" />
+                </div>
+                <div class="field">
+                  <label>Tu teléfono</label>
+                  <input type="text" id="inq-fono" placeholder="+56 9..." />
+                </div>
+                <div class="field">
+                  <label>Mensaje</label>
+                  <textarea id="inq-msg">Hola, me interesa recibir información sobre ${escapeHtml(p.titulo)} (${escapeHtml(p.precio)}, Cód. ${escapeHtml(p.codigo || p.id)}).</textarea>
+                </div>
+                <button class="btn btn-primary" onclick="sendPropertyInquiry('${escapeHtml(p.titulo)}')">Consultar por WhatsApp</button>
+              </aside>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function setMediaTab(tab) {
+      state.activeMediaTab = tab;
+      render();
+    }
+
+    function selectPhoto(idx) {
+      state.activePhotoIndex = idx;
+      state.activeMediaTab = "fotos";
+      render();
+    }
+
+    function loadDroneVideo() {
+      state.droneLoaded = true;
+      render();
+    }
+
+    function toEmbedUrl(url) {
+      try {
+        if (url.includes("youtu.be/")) {
+          const id = url.split("youtu.be/")[1].split(/[?&]/)[0];
+          return `https://www.youtube.com/embed/${id}?autoplay=1`;
+        }
+        if (url.includes("youtube.com/watch")) {
+          const u = new URL(url);
+          const id = u.searchParams.get("v");
+          if (id) return `https://www.youtube.com/embed/${id}?autoplay=1`;
+        }
+        if (url.includes("vimeo.com/")) {
+          const id = url.split("vimeo.com/")[1].split(/[?&]/)[0];
+          return `https://player.vimeo.com/video/${id}?autoplay=1`;
+        }
+      } catch (e) {}
+      return url;
+    }
+
+    // COMPRESIÓN AUTOMÁTICA DE FOTOS A WEBP EN EL NAVEGADOR
+    async function previewCompressedPhotos(event) {
+      const files = Array.from(event.target.files || []);
+      const statusEl = document.getElementById("p-fotos-status");
+      state.uploadedPhotosBase64 = [];
+
+      if (!files.length) {
+        statusEl.textContent = "";
+        return;
+      }
+
+      statusEl.textContent = "Optimizando imágenes a WebP...";
+      for (const file of files) {
+        const compressed = await compressToWebP(file, 1400, 0.78);
+        state.uploadedPhotosBase64.push(compressed);
+      }
+      statusEl.textContent = `${state.uploadedPhotosBase64.length} foto(s) optimizada(s) y lista(s).`;
+    }
+
+    function compressToWebP(file, maxWidth, quality) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            const scale = img.width > maxWidth ? maxWidth / img.width : 1;
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL("image/webp", quality));
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function saveNewProperty(e) {
+      e.preventDefault();
+      const rawPrice = document.getElementById("p-precio").value.trim();
+      const numericMatch = rawPrice.replace(/\./g, "").match(/\d+/);
+      const precioNum = numericMatch ? Number(numericMatch[0]) : 0;
+
+      const idNum = propiedades.length + 101;
+      const newProp = {
+        id: `RS-${idNum}`,
+        codigo: `RS-${idNum}`,
+        titulo: document.getElementById("p-titulo").value.trim(),
+        operacion: document.getElementById("p-op").value,
+        categoria: document.getElementById("p-cat").value,
+        destacada: document.getElementById("p-dest").value === "true",
+        comuna: document.getElementById("p-comuna").value.trim(),
+        sector: document.getElementById("p-sector").value.trim(),
+        precio: rawPrice,
+        precioNum,
+        dormitorios: Number(document.getElementById("p-dorm").value || 0),
+        banos: Number(document.getElementById("p-banos").value || 0),
+        m2Construidos: Number(document.getElementById("p-m2c").value || 0),
+        m2Terreno: Number(document.getElementById("p-m2t").value || 0),
+        estacionamientos: Number(document.getElementById("p-est").value || 0),
+        bodegas: Number(document.getElementById("p-bod").value || 0),
+        droneUrl: document.getElementById("p-drone").value.trim(),
+        ubicacionMapa: document.getElementById("p-map").value.trim(),
+        descripcion: document.getElementById("p-desc").value.trim(),
+        fotos: state.uploadedPhotosBase64.length ? [...state.uploadedPhotosBase64] : [CONFIG.defaultPhoto]
+      };
+
+      propiedades.unshift(newProp);
+      persistPropiedades();
+      state.uploadedPhotosBase64 = [];
+      e.target.reset();
+      document.getElementById("p-fotos-status").textContent = "";
+      closeModal("admin-modal");
+      navigate("detail", { selectedId: newProp.id });
+    }
+
+    // WHATSAPP Y MODALES
+    function openCaptacionModal() {
+      document.getElementById("captacion-modal").classList.add("open");
+    }
+
+    function openAdminModal() {
+      document.getElementById("admin-modal").classList.add("open");
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    function backdropClose(e, id) {
+      if (e.target.id === id) closeModal(id);
+    }
+
+    function openWhatsAppWithText(text) {
+      if (!CONFIG.whatsappNumber) {
+        alert("El número de WhatsApp de Realtor SpA aún no está configurado en CONFIG.whatsappNumber.\n\nMensaje preparado:\n\n" + text);
+        return;
+      }
+      const url = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(text)}`;
+      window.open(url, "_blank", "noopener");
+    }
+
+    function handleDirectWhatsApp(e) {
+      e.preventDefault();
+      openWhatsAppWithText("Hola Realtor SpA, quisiera realizar una consulta.");
+    }
+
+    function contactServicio(servicio) {
+      openWhatsAppWithText(`Hola Realtor SpA, me gustaría consultar sobre ${servicio}.`);
+    }
+
+    function submitCaptacion(e) {
+      e.preventDefault();
+      const nombre = document.getElementById("cap-nombre").value.trim();
+      const fono = document.getElementById("cap-fono").value.trim();
+      const op = document.getElementById("cap-op").value;
+      const cat = document.getElementById("cap-cat").value;
+      const sector = document.getElementById("cap-sector").value.trim();
+      const msg = document.getElementById("cap-msg").value.trim();
+
+      const text = `Hola Realtor SpA, quiero evaluar mi propiedad:\n- Nombre: ${nombre}\n- Teléfono: ${fono}\n- Operación: ${op}\n- Tipo: ${cat}\n- Ubicación: ${sector || "No indicada"}\n- Detalles: ${msg || "Sin detalles adicionales"}`;
+      closeModal("captacion-modal");
+      openWhatsAppWithText(text);
+    }
+
+    function sendPropertyInquiry(titulo) {
+      const nombre = document.getElementById("inq-nombre").value.trim();
+      const fono = document.getElementById("inq-fono").value.trim();
+      const msg = document.getElementById("inq-msg").value.trim();
+      const text = `${msg}\n- Nombre: ${nombre || "No indicado"}\n- Teléfono: ${fono || "No indicado"}\n- Propiedad: ${titulo}`;
+      openWhatsAppWithText(text);
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // INIT
+    document.getElementById("year").textContent = new Date().getFullYear();
+    document.getElementById("link-ig").href = CONFIG.instagramUrl;
+    document.getElementById("link-tt").href = CONFIG.tiktokUrl;
+    render();
+  </script>
+</body>
+</html>
