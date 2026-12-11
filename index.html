@@ -3,1520 +3,414 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Realtor SpA | Propiedades, Administración, Renta Corta y Gestión</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <title>Realtor SpA</title>
   <style>
     :root {
-      --navy-950: #061224;
-      --navy-900: #0a1d37;
-      --navy-800: #102c52;
-      --gold-500: #c6973f;
-      --gold-400: #dfb45e;
-      --gold-100: #fbf3e1;
-      --bg-page: #f4f6f9;
-      --surface: #ffffff;
-      --surface-soft: #f8fafc;
-      --text-main: #0f172a;
-      --text-muted: #475569;
-      --border: #e2e8f0;
-      --radius-lg: 18px;
-      --radius-md: 12px;
-      --radius-sm: 8px;
-      --shadow-sm: 0 4px 14px rgba(6, 18, 36, 0.06);
-      --shadow-md: 0 12px 30px rgba(6, 18, 36, 0.12);
-      --transition: 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      --azul: #0b2545;
+      --azul-claro: #134074;
+      --dorado: #c6973f;
+      --texto: #1e293b;
+      --suave: #64748b;
+      --borde: #e2e8f0;
+      --fondo: #ffffff;
+      --gris-suave: #f8fafc;
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
-
     body {
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--bg-page);
-      color: var(--text-main);
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--fondo);
+      color: var(--texto);
+      line-height: 1.5;
     }
-
-    h1, h2, h3, .brand-serif {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      letter-spacing: 0.01em;
+    .wrap { max-width: 980px; margin: 0 auto; padding: 0 18px; }
+    header {
+      background: #fff;
+      border-bottom: 1px solid var(--borde);
+      padding: 16px 0 12px;
+      text-align: center;
     }
-
-    img, video { display: block; max-width: 100%; }
-    button, input, select, textarea { font-family: inherit; }
-    a { color: inherit; text-decoration: none; }
-
-    .container { width: 100%; max-width: 1240px; margin: 0 auto; padding: 0 20px; }
-
-    .site-header {
-      position: sticky;
-      top: 0;
-      z-index: 90;
-      background: rgba(6, 18, 36, 0.96);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(223, 180, 94, 0.22);
-      color: #fff;
+    .logo-img {
+      height: 82px;
+      width: auto;
+      max-width: 260px;
+      object-fit: contain;
+      margin: 0 auto 10px;
+      display: block;
     }
-
-    .header-inner {
+    nav {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      min-height: 76px;
-      gap: 16px;
+      justify-content: center;
+      gap: 22px;
+      flex-wrap: wrap;
+      font-size: 0.9rem;
+    }
+    nav a {
+      color: var(--suave);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    nav a:hover { color: var(--azul); }
+
+    .bloque { padding: 44px 0; border-bottom: 1px solid #f1f5f9; }
+    .centro { text-align: center; }
+    h1, h2 { color: var(--azul); font-weight: 700; }
+    h1 { font-size: clamp(1.7rem, 4vw, 2.3rem); margin-bottom: 6px; }
+    .sub { color: var(--suave); font-size: 0.95rem; margin-bottom: 24px; }
+
+    .op-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(140px, 240px));
+      gap: 14px;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+    .op-btn {
+      background: #fff;
+      border: 1.5px solid var(--borde);
+      border-radius: 10px;
+      padding: 16px 12px;
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--azul);
+      font-size: 0.92rem;
+      transition: 0.2s;
+    }
+    .op-btn:hover, .op-btn.activo {
+      border-color: var(--azul);
+      background: #f0f6ff;
+    }
+    .op-btn span { display: block; font-size: 1.25rem; margin-bottom: 4px; }
+
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      max-width: 760px;
+      margin: 0 auto 22px;
+    }
+    .cat-btn {
+      background: #fff;
+      border: 1px solid var(--borde);
+      border-radius: 8px;
+      padding: 10px 8px;
+      font-size: 0.84rem;
+      color: var(--texto);
+      cursor: pointer;
+      font-weight: 500;
+      transition: 0.2s;
+    }
+    .cat-btn:hover, .cat-btn.activo {
+      border-color: var(--dorado);
+      background: #fffbeb;
+      color: var(--azul);
+      font-weight: 600;
     }
 
-    .brand-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      cursor: pointer;
-      background: none;
-      border: none;
-      color: #fff;
+    .resultados {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 20px;
       text-align: left;
     }
-
-    .brand-logo-img {
-      height: 50px;
-      width: auto;
-      max-width: 190px;
-      object-fit: contain;
-      border-radius: 6px;
-      background: #ffffff;
-      padding: 4px 8px;
-    }
-
-    .brand-fallback {
-      display: none;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .brand-mark {
-      width: 42px;
-      height: 42px;
+    .ficha {
+      border: 1px solid var(--borde);
       border-radius: 10px;
-      background: linear-gradient(135deg, var(--gold-400), var(--gold-500));
-      color: var(--navy-950);
-      display: grid;
-      place-items: center;
-      font-weight: 800;
-      font-size: 1.2rem;
+      padding: 16px;
+      background: var(--gris-suave);
     }
-
-    .brand-text-wrap { display: flex; flex-direction: column; }
-    .brand-name { font-size: 1.35rem; font-weight: 700; color: #fff; line-height: 1.05; }
-    .brand-sub { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--gold-400); font-weight: 600; margin-top: 2px; }
-
-    .nav-menu { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-
-    .nav-btn {
-      background: transparent;
-      border: 1px solid transparent;
-      color: rgba(255, 255, 255, 0.86);
-      padding: 8px 13px;
-      border-radius: var(--radius-sm);
-      font-size: 0.88rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: var(--transition);
+    .ficha-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--azul);
+      background: #e2e8f0;
+      padding: 3px 8px;
+      border-radius: 5px;
+      margin-bottom: 8px;
     }
+    .ficha h3 { font-size: 1.05rem; color: var(--azul); margin-bottom: 4px; }
+    .ficha p { font-size: 0.86rem; color: var(--suave); margin-bottom: 8px; }
+    .precio { font-weight: 700; color: var(--azul-claro); font-size: 1rem; }
 
-    .nav-btn:hover, .nav-btn.active {
-      color: var(--gold-400);
-      background: rgba(255, 255, 255, 0.06);
-      border-color: rgba(223, 180, 94, 0.35);
+    .captacion-box {
+      max-width: 660px;
+      margin: 0 auto;
+      text-align: center;
     }
-
-    .nav-btn.cta-nav {
-      background: linear-gradient(135deg, var(--gold-400), var(--gold-500));
-      color: var(--navy-950);
-      border-color: transparent;
-    }
-
-    .nav-btn.cta-nav:hover { filter: brightness(1.06); color: var(--navy-950); }
-
-    .menu-toggle {
-      display: none;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      color: #fff;
-      width: 42px;
-      height: 42px;
-      border-radius: var(--radius-sm);
-      font-size: 1.25rem;
-      cursor: pointer;
-    }
-
-    .hero-banner {
-      background: radial-gradient(circle at 85% 20%, rgba(198, 151, 63, 0.22), transparent 45%),
-                  linear-gradient(135deg, var(--navy-950) 0%, var(--navy-900) 58%, var(--navy-800) 100%);
-      color: #fff;
-      padding: 58px 0 50px;
-      border-bottom: 3px solid var(--gold-500);
-    }
-
-    .hero-grid { display: grid; grid-template-columns: 1.35fr 0.85fr; gap: 32px; align-items: center; }
-
-    .hero-kicker {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(198, 151, 63, 0.16);
-      border: 1px solid rgba(223, 180, 94, 0.45);
-      color: var(--gold-400);
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 0.78rem;
+    .kicker {
+      font-size: 0.72rem;
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      margin-bottom: 16px;
+      color: var(--dorado);
+      margin-bottom: 6px;
     }
-
-    .hero-title { font-size: clamp(2.2rem, 4.4vw, 3.45rem); line-height: 1.08; font-weight: 700; margin-bottom: 14px; }
-    .hero-title span { color: var(--gold-400); }
-    .hero-desc { color: rgba(255, 255, 255, 0.84); font-size: 1rem; max-width: 620px; margin-bottom: 24px; }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
-
-    .btn-gold {
-      background: linear-gradient(135deg, var(--gold-400), var(--gold-500));
-      color: var(--navy-950);
-      border: none;
-      padding: 12px 22px;
-      border-radius: var(--radius-sm);
-      font-weight: 700;
-      font-size: 0.92rem;
-      cursor: pointer;
-      transition: var(--transition);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-    }
-
-    .btn-gold:hover { transform: translateY(-1px); box-shadow: 0 8px 20px rgba(198, 151, 63, 0.35); }
-
-    .btn-outline-light {
-      background: rgba(255, 255, 255, 0.06);
-      color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      padding: 12px 20px;
-      border-radius: var(--radius-sm);
-      font-weight: 600;
-      font-size: 0.92rem;
-      cursor: pointer;
-      transition: var(--transition);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-    }
-
-    .btn-outline-light:hover { border-color: var(--gold-400); color: var(--gold-400); }
-
-    .hero-card-panel {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(223, 180, 94, 0.28);
-      border-radius: var(--radius-lg);
-      padding: 24px;
-      backdrop-filter: blur(8px);
-    }
-
-    .hero-card-panel h2 { font-size: 1.55rem; color: var(--gold-400); margin-bottom: 10px; }
-    .hero-card-panel p { font-size: 0.88rem; color: rgba(255, 255, 255, 0.8); margin-bottom: 16px; }
-
-    .pillars-mini { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .pillar-chip { background: rgba(6, 18, 36, 0.65); border: 1px solid rgba(255, 255, 255, 0.12); border-radius: var(--radius-sm); padding: 10px 12px; font-size: 0.8rem; }
-    .pillar-chip strong { display: block; color: #fff; font-size: 0.84rem; }
-    .pillar-chip span { color: var(--gold-400); font-size: 0.74rem; }
-
-    .main-content { padding: 38px 0 68px; min-height: 60vh; }
-    .view-section { display: none; animation: fadeIn 0.28s ease; }
-    .view-section.active { display: block; }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .section-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 24px;
-    }
-
-    .section-head h2 { font-size: clamp(1.85rem, 3.2vw, 2.5rem); color: var(--navy-900); line-height: 1.1; }
-    .section-head p { color: var(--text-muted); font-size: 0.94rem; max-width: 620px; margin-top: 4px; }
-
-    .filter-bar {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 18px;
-      box-shadow: var(--shadow-sm);
-      margin-bottom: 28px;
+    .form-grid {
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 12px;
-      align-items: end;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+      text-align: left;
     }
-
-    .filter-group { display: flex; flex-direction: column; gap: 5px; }
-    .filter-group label { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--navy-800); }
-
-    .filter-control {
+    input, select {
       width: 100%;
       padding: 10px 12px;
-      border-radius: var(--radius-sm);
-      border: 1px solid #cbd5e1;
-      background: var(--surface-soft);
-      color: var(--text-main);
-      font-size: 0.88rem;
-      outline: none;
-      transition: var(--transition);
-    }
-
-    .filter-control:focus { border-color: var(--navy-800); background: #fff; box-shadow: 0 0 0 3px rgba(16, 44, 82, 0.1); }
-
-    .btn-reset {
-      padding: 10px 14px;
-      border-radius: var(--radius-sm);
-      border: 1px solid #cbd5e1;
+      border: 1px solid var(--borde);
+      border-radius: 7px;
+      font-size: 0.9rem;
       background: #fff;
-      color: var(--navy-900);
-      font-weight: 700;
-      font-size: 0.85rem;
+    }
+    .btn-azul {
+      background: var(--azul);
+      color: #fff;
+      border: none;
+      padding: 11px 22px;
+      border-radius: 7px;
+      font-weight: 600;
+      font-size: 0.9rem;
       cursor: pointer;
-      transition: var(--transition);
-      height: 40px;
     }
+    .btn-azul:hover { background: var(--azul-claro); }
 
-    .btn-reset:hover { background: var(--gold-100); border-color: var(--gold-500); }
-
-    .results-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; font-size: 0.88rem; color: var(--text-muted); flex-wrap: wrap; gap: 10px; }
-    .results-count strong { color: var(--navy-900); }
-
-    .properties-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-
-    .property-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      box-shadow: var(--shadow-sm);
-      transition: var(--transition);
-      display: flex;
-      flex-direction: column;
-    }
-
-    .property-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: rgba(198, 151, 63, 0.55); }
-
-    .card-media { position: relative; aspect-ratio: 16 / 10; background: var(--navy-900); overflow: hidden; }
-    .card-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.45s ease; }
-    .property-card:hover .card-media img { transform: scale(1.04); }
-
-    .card-badges { position: absolute; top: 12px; left: 12px; right: 12px; display: flex; justify-content: space-between; gap: 8px; pointer-events: none; }
-
-    .badge { padding: 5px 10px; border-radius: 6px; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; }
-    .badge-op { background: var(--navy-950); color: var(--gold-400); border: 1px solid rgba(223, 180, 94, 0.45); }
-    .badge-cat { background: rgba(255, 255, 255, 0.94); color: var(--navy-900); }
-
-    .card-body { padding: 18px 20px 20px; display: flex; flex-direction: column; flex: 1; }
-    .card-price { font-size: 1.32rem; font-weight: 800; color: var(--navy-900); margin-bottom: 4px; }
-    .card-price span { font-size: 0.78rem; font-weight: 600; color: var(--text-muted); }
-    .card-title { font-size: 1.32rem; font-weight: 700; color: var(--navy-950); line-height: 1.2; margin-bottom: 6px; }
-    .card-location { font-size: 0.84rem; color: var(--text-muted); margin-bottom: 14px; }
-
-    .card-specs {
+    .dos-col {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      padding: 10px 0;
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 16px;
-      font-size: 0.8rem;
-      color: var(--navy-800);
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .lista-check { list-style: none; margin-top: 12px; display: grid; gap: 8px; font-size: 0.9rem; color: var(--texto); }
+    .lista-check li::before { content: "✓ "; color: var(--dorado); font-weight: 700; }
+    .foto-servicio {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 1px solid var(--borde);
+    }
+    .tarjetas-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 18px;
+      text-align: left;
+    }
+    .card-mini {
+      border: 1px solid var(--borde);
+      border-radius: 10px;
+      padding: 16px;
+      background: #fff;
+    }
+    .card-mini strong { display: block; color: var(--azul); font-size: 0.95rem; margin-bottom: 4px; }
+    .card-mini span { font-size: 0.84rem; color: var(--suave); }
+    .mensaje-ok {
+      margin-top: 10px;
+      font-size: 0.88rem;
+      color: #15803d;
+      font-weight: 600;
+    }
+    footer {
       text-align: center;
+      padding: 26px 18px;
+      font-size: 0.84rem;
+      color: var(--suave);
+      background: var(--gris-suave);
     }
 
-    .card-specs strong { display: block; font-size: 0.9rem; color: var(--navy-950); }
-    .card-actions { margin-top: auto; display: flex; gap: 10px; }
-
-    .btn-card-primary {
-      flex: 1;
-      background: var(--navy-900);
-      color: #fff;
-      border: none;
-      padding: 10px 14px;
-      border-radius: var(--radius-sm);
-      font-weight: 700;
-      font-size: 0.86rem;
-      cursor: pointer;
-      transition: var(--transition);
-    }
-
-    .btn-card-primary:hover { background: var(--navy-800); color: var(--gold-400); }
-
-    .btn-card-wa {
-      background: #16a34a;
-      color: #fff;
-      border: none;
-      padding: 10px 13px;
-      border-radius: var(--radius-sm);
-      font-weight: 700;
-      font-size: 0.86rem;
-      cursor: pointer;
-      transition: var(--transition);
-    }
-
-    .btn-card-wa:hover { background: #15803d; }
-
-    .detail-breadcrumb { display: inline-flex; align-items: center; gap: 8px; font-size: 0.88rem; font-weight: 600; color: var(--navy-800); background: #fff; border: 1px solid var(--border); padding: 8px 14px; border-radius: var(--radius-sm); cursor: pointer; margin-bottom: 20px; transition: var(--transition); }
-    .detail-breadcrumb:hover { border-color: var(--gold-500); color: var(--navy-950); }
-
-    .detail-layout { display: grid; grid-template-columns: 1.35fr 0.85fr; gap: 28px; align-items: start; }
-
-    .gallery-box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 16px; box-shadow: var(--shadow-sm); }
-    .gallery-main { aspect-ratio: 16 / 10; border-radius: var(--radius-md); overflow: hidden; background: var(--navy-950); margin-bottom: 12px; }
-    .gallery-main img { width: 100%; height: 100%; object-fit: cover; }
-    .gallery-thumbs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
-
-    .thumb-btn { aspect-ratio: 16 / 10; border-radius: var(--radius-sm); overflow: hidden; border: 2px solid transparent; padding: 0; cursor: pointer; background: var(--navy-900); opacity: 0.72; transition: var(--transition); }
-    .thumb-btn img { width: 100%; height: 100%; object-fit: cover; }
-    .thumb-btn.active, .thumb-btn:hover { opacity: 1; border-color: var(--gold-500); }
-
-    .media-tabs { display: flex; gap: 10px; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border); flex-wrap: wrap; }
-    .media-tab-btn { padding: 9px 15px; border-radius: var(--radius-sm); border: 1px solid var(--border); background: var(--surface-soft); color: var(--navy-900); font-weight: 700; font-size: 0.84rem; cursor: pointer; transition: var(--transition); }
-    .media-tab-btn.active { background: var(--navy-900); color: var(--gold-400); border-color: var(--navy-900); }
-
-    .drone-panel { display: none; margin-top: 14px; background: var(--navy-950); border-radius: var(--radius-md); padding: 14px; color: #fff; }
-    .drone-panel.active { display: block; }
-    .drone-panel video { width: 100%; border-radius: var(--radius-sm); max-height: 380px; background: #000; }
-    .drone-caption { font-size: 0.82rem; color: rgba(255, 255, 255, 0.78); margin-top: 8px; }
-
-    .detail-sidebar { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 24px; box-shadow: var(--shadow-sm); position: sticky; top: 96px; }
-    .detail-price { font-size: 1.75rem; font-weight: 800; color: var(--navy-950); margin: 8px 0 6px; }
-    .detail-title { font-size: 1.85rem; line-height: 1.12; color: var(--navy-950); margin-bottom: 6px; }
-    .detail-loc { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 18px; }
-
-    .detail-specs-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 18px; }
-    .spec-box { background: var(--surface-soft); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 10px 12px; }
-    .spec-box span { display: block; font-size: 0.73rem; text-transform: uppercase; color: var(--text-muted); font-weight: 700; }
-    .spec-box strong { font-size: 0.96rem; color: var(--navy-950); }
-
-    .detail-desc { font-size: 0.93rem; color: var(--text-main); margin-bottom: 18px; }
-    .features-list { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 22px; font-size: 0.85rem; color: var(--navy-800); }
-    .features-list li::before { content: "✓ "; color: var(--gold-500); font-weight: 800; }
-    .sidebar-actions { display: flex; flex-direction: column; gap: 10px; }
-
-    .services-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
-
-    .service-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-top: 4px solid var(--navy-900);
-      border-radius: var(--radius-lg);
-      padding: 26px;
-      box-shadow: var(--shadow-sm);
-      transition: var(--transition);
-      display: flex;
-      flex-direction: column;
-    }
-
-    .service-card:hover { border-top-color: var(--gold-500); box-shadow: var(--shadow-md); transform: translateY(-3px); }
-    .service-num { font-size: 0.76rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold-500); margin-bottom: 6px; }
-    .service-card h3 { font-size: 1.65rem; color: var(--navy-950); margin-bottom: 10px; line-height: 1.15; }
-    .service-card p { color: var(--text-muted); font-size: 0.92rem; margin-bottom: 16px; }
-    .service-bullets { list-style: none; margin-bottom: 20px; display: grid; gap: 7px; font-size: 0.87rem; color: var(--navy-800); }
-    .service-bullets li::before { content: "• "; color: var(--gold-500); font-weight: 900; }
-    .service-card .btn-gold { margin-top: auto; align-self: flex-start; }
-
-    .about-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 26px; align-items: start; }
-    .about-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 28px; box-shadow: var(--shadow-sm); }
-    .about-card h3 { font-size: 1.7rem; color: var(--navy-950); margin-bottom: 12px; }
-    .about-card p { color: var(--text-main); font-size: 0.94rem; margin-bottom: 14px; }
-
-    .metrics-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 18px; }
-    .metric-box { background: var(--navy-950); color: #fff; border-radius: var(--radius-md); padding: 18px; border-bottom: 3px solid var(--gold-500); }
-    .metric-box strong { display: block; font-size: 1.5rem; color: var(--gold-400); font-family: 'Cormorant Garamond', serif; }
-    .metric-box span { font-size: 0.8rem; color: rgba(255, 255, 255, 0.8); }
-
-    .contact-layout { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 26px; align-items: start; }
-    .form-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 28px; box-shadow: var(--shadow-sm); }
-    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
-    .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
-    .form-group label { font-size: 0.82rem; font-weight: 700; color: var(--navy-900); }
-    textarea.filter-control { min-height: 110px; resize: vertical; }
-
-    .form-feedback { display: none; margin-top: 14px; padding: 12px 14px; border-radius: var(--radius-sm); background: #ecfdf5; border: 1px solid #86efac; color: #14532d; font-size: 0.88rem; font-weight: 600; }
-    .form-feedback.visible { display: block; }
-
-    .contact-info-card { background: var(--navy-950); color: #fff; border-radius: var(--radius-lg); padding: 28px; border: 1px solid rgba(223, 180, 94, 0.28); }
-    .contact-info-card h3 { font-size: 1.7rem; color: var(--gold-400); margin-bottom: 10px; }
-    .contact-info-card p { color: rgba(255, 255, 255, 0.82); font-size: 0.9rem; margin-bottom: 20px; }
-    .contact-item { padding: 12px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.12); font-size: 0.88rem; }
-    .contact-item:last-of-type { border-bottom: none; }
-    .contact-item strong { display: block; color: var(--gold-400); font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 2px; }
-
-    .empty-state { grid-column: 1 / -1; background: var(--surface); border: 1px dashed #cbd5e1; border-radius: var(--radius-lg); padding: 44px 24px; text-align: center; }
-    .empty-state h3 { font-size: 1.6rem; color: var(--navy-900); margin-bottom: 8px; }
-    .empty-state p { color: var(--text-muted); margin-bottom: 18px; }
-
-    .site-footer { background: var(--navy-950); color: rgba(255, 255, 255, 0.78); padding: 42px 0 28px; border-top: 3px solid var(--gold-500); }
-    .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 28px; margin-bottom: 28px; }
-    .footer-col h4 { color: var(--gold-400); font-size: 0.84rem; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 12px; }
-    .footer-col ul { list-style: none; display: grid; gap: 8px; font-size: 0.88rem; }
-    .footer-col button { background: none; border: none; color: rgba(255, 255, 255, 0.78); cursor: pointer; font-size: 0.88rem; text-align: left; padding: 0; }
-    .footer-col button:hover { color: var(--gold-400); }
-    .footer-bottom { border-top: 1px solid rgba(255, 255, 255, 0.12); padding-top: 18px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 0.8rem; color: rgba(255, 255, 255, 0.6); }
-
-    @media (max-width: 1024px) {
-      .filter-bar { grid-template-columns: repeat(2, 1fr); }
-      .properties-grid { grid-template-columns: repeat(2, 1fr); }
-      .hero-grid, .detail-layout, .about-grid, .contact-layout, .footer-grid { grid-template-columns: 1fr; }
-      .detail-sidebar { position: static; }
-    }
-
-    @media (max-width: 768px) {
-      .menu-toggle { display: inline-grid; place-items: center; }
-      .nav-menu {
-        display: none;
-        position: absolute;
-        top: 76px;
-        left: 0;
-        right: 0;
-        background: var(--navy-950);
-        border-bottom: 2px solid var(--gold-500);
-        flex-direction: column;
-        align-items: stretch;
-        padding: 14px 20px 20px;
-        gap: 8px;
-      }
-      .nav-menu.open { display: flex; }
-      .nav-btn { text-align: left; padding: 11px 14px; }
-      .services-grid, .form-row { grid-template-columns: 1fr; }
-    }
-
-    @media (max-width: 560px) {
-      .filter-bar, .properties-grid { grid-template-columns: 1fr; }
-      .pillars-mini { grid-template-columns: 1fr; }
+    @media (max-width: 680px) {
+      .cat-grid { grid-template-columns: repeat(2, 1fr); }
+      .form-grid, .dos-col, .tarjetas-2 { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
-
-  <header class="site-header">
-    <div class="container header-inner">
-      <button type="button" class="brand-link" data-nav="home" aria-label="Inicio Realtor SpA">
-        <img
-          id="site-logo"
-          src="file_00000000aebc820eace43edb29d545e2.png"
-          alt="Logo Realtor SpA"
-          class="brand-logo-img"
-        />
-        <span id="brand-fallback" class="brand-fallback">
-          <span class="brand-mark">R</span>
-          <span class="brand-text-wrap">
-            <span class="brand-name brand-serif">REALTOR SPA</span>
-            <span class="brand-sub">Propiedades · Gestión</span>
-          </span>
-        </span>
-      </button>
-
-      <button type="button" class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
-
-      <nav class="nav-menu" id="navMenu" aria-label="Navegación principal">
-        <button type="button" class="nav-btn active" data-nav="home">Inicio</button>
-        <button type="button" class="nav-btn" data-nav="venta">Propiedades en Venta</button>
-        <button type="button" class="nav-btn" data-nav="arriendo">Propiedades en Arriendo</button>
-        <button type="button" class="nav-btn" data-nav="servicios">Servicios</button>
-        <button type="button" class="nav-btn" data-nav="nosotros">Nosotros</button>
-        <button type="button" class="nav-btn cta-nav" data-nav="contacto">Contacto</button>
+  <header>
+    <div class="wrap">
+      <img src="file_00000000aebc820eace43edb29d545e2.png" alt="Realtor SpA" class="logo-img" />
+      <nav>
+        <a href="#buscar">Inicio</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#captacion">Nosotros</a>
+        <a href="#captacion">Contacto</a>
       </nav>
     </div>
   </header>
 
-  <section class="hero-banner">
-    <div class="container hero-grid">
-      <div>
-        <div class="hero-kicker">Realtor SpA · Respaldo y Precisión Inmobiliaria</div>
-        <h1 class="hero-title">Soluciones integrales en <span>propiedades, renta y gestión</span></h1>
-        <p class="hero-desc">
-          Acompañamos compraventa, arriendo tradicional, renta corta administrada y gestión inmobiliaria con procesos transparentes, evaluación real de mercado y atención directa.
-        </p>
-        <div class="hero-actions">
-          <button type="button" class="btn-gold" data-nav="venta">Explorar Propiedades en Venta</button>
-          <button type="button" class="btn-outline-light" data-nav="arriendo">Ver Propiedades en Arriendo</button>
-          <button type="button" class="btn-outline-light" data-nav="contacto">Solicitar Evaluación</button>
-        </div>
+  <section class="bloque centro" id="buscar">
+    <div class="wrap">
+      <h1>¿Qué propiedad buscas?</h1>
+      <p class="sub">Encuentra tu próximo hogar o inversión con Realtor SpA</p>
+
+      <div class="op-grid">
+        <button type="button" class="op-btn" data-op="venta"><span>🏠</span>VENTA</button>
+        <button type="button" class="op-btn" data-op="arriendo"><span>🏢</span>ARRIENDO</button>
       </div>
 
-      <aside class="hero-card-panel">
-        <h2>Cuatro líneas de especialización</h2>
-        <p>Estructura diseñada para propietarios, inversionistas y arrendatarios que buscan orden y rentabilidad.</p>
-        <div class="pillars-mini">
-          <div class="pillar-chip">
-            <strong>Propiedades</strong>
-            <span>Venta y arriendo curado</span>
-          </div>
-          <div class="pillar-chip">
-            <strong>Administración</strong>
-            <span>Control mensual y respaldo</span>
-          </div>
-          <div class="pillar-chip">
-            <strong>Renta Corta</strong>
-            <span>Operación y rotación ágil</span>
-          </div>
-          <div class="pillar-chip">
-            <strong>Gestión</strong>
-            <span>Asesoría y tramitación</span>
-          </div>
-        </div>
-      </aside>
+      <div class="cat-grid" id="catGrid">
+        <button type="button" class="cat-btn" data-cat="Casa">Casa</button>
+        <button type="button" class="cat-btn" data-cat="Departamento">Departamento</button>
+        <button type="button" class="cat-btn" data-cat="Oficina">Oficina</button>
+        <button type="button" class="cat-btn" data-cat="Comercial">Comercial</button>
+        <button type="button" class="cat-btn" data-cat="Bodega">Bodega</button>
+        <button type="button" class="cat-btn" data-cat="Estacionamiento">Estacionamiento</button>
+        <button type="button" class="cat-btn" data-cat="Parcela">Parcela</button>
+        <button type="button" class="cat-btn" data-cat="Sitio">Sitio</button>
+      </div>
+
+      <div class="resultados" id="resultados"></div>
     </div>
   </section>
 
-  <main class="main-content">
-    <div class="container">
+  <section class="bloque" id="captacion">
+    <div class="wrap captacion-box">
+      <div class="kicker">¿Necesitas vender o arrendar tu propiedad?</div>
+      <h2>Confiamos en el valor de tu propiedad, nosotros nos encargamos</h2>
+      <p class="sub">Déjanos tus datos y te contactamos para revisar tu inmueble.</p>
 
-      <section id="view-catalog" class="view-section active">
-        <div class="section-head">
-          <div>
-            <h2 id="catalogTitle">Propiedades Destacadas</h2>
-            <p id="catalogSubtitle">Filtra por operación, categoría, comuna o presupuesto para encontrar opciones alineadas a tu objetivo.</p>
-          </div>
+      <form id="formCaptacion">
+        <div class="form-grid">
+          <input type="text" placeholder="Nombre" required />
+          <input type="tel" placeholder="Teléfono / WhatsApp" required />
+          <select>
+            <option value="">Tipo de Propiedad</option>
+            <option>Casa</option>
+            <option>Departamento</option>
+            <option>Oficina</option>
+            <option>Comercial</option>
+            <option>Bodega</option>
+            <option>Estacionamiento</option>
+            <option>Parcela</option>
+            <option>Sitio</option>
+          </select>
+          <select>
+            <option value="">¿Venta o Arriendo?</option>
+            <option>Venta</option>
+            <option>Arriendo</option>
+          </select>
         </div>
-
-        <form class="filter-bar" id="filterForm" onsubmit="return false;">
-          <div class="filter-group">
-            <label for="filterOperation">Operación</label>
-            <select id="filterOperation" class="filter-control">
-              <option value="all">Todas (Venta y Arriendo)</option>
-              <option value="venta">Venta</option>
-              <option value="arriendo">Arriendo</option>
-            </select>
-          </div>
-
-          <div class="filter-group">
-            <label for="filterCategory">Categoría</label>
-            <select id="filterCategory" class="filter-control">
-              <option value="all">Todas las categorías</option>
-              <option value="Casa">Casa</option>
-              <option value="Departamento">Departamento</option>
-              <option value="Parcela / Terreno">Parcela / Terreno</option>
-              <option value="Comercial / Oficina">Comercial / Oficina</option>
-            </select>
-          </div>
-
-          <div class="filter-group">
-            <label for="filterLocation">Comuna o sector</label>
-            <input type="text" id="filterLocation" class="filter-control" placeholder="Ej. Temuco, Las Condes, Centro..." />
-          </div>
-
-          <div class="filter-group">
-            <label for="filterMaxPrice">Presupuesto máximo</label>
-            <input type="number" id="filterMaxPrice" class="filter-control" placeholder="Ej. 120000000 o 850000" min="0" step="10000" />
-          </div>
-
-          <button type="button" class="btn-reset" id="resetFiltersBtn">Limpiar filtros</button>
-        </form>
-
-        <div class="results-meta">
-          <div class="results-count" id="resultsCount">Mostrando propiedades</div>
-          <div>Valores referenciales según publicación</div>
-        </div>
-
-        <div class="properties-grid" id="propertiesGrid"></div>
-      </section>
-
-      <section id="view-detail" class="view-section">
-        <button type="button" class="detail-breadcrumb" id="backToCatalogBtn">← Volver al listado de propiedades</button>
-        <div id="detailContainer"></div>
-      </section>
-
-      <section id="view-servicios" class="view-section">
-        <div class="section-head">
-          <div>
-            <h2>Servicios Inmobiliarios Realtor SpA</h2>
-            <p>Cobertura integral desde la captación y promoción hasta la administración continua y gestión documental.</p>
-          </div>
-        </div>
-
-        <div class="services-grid">
-          <article class="service-card">
-            <div class="service-num">Servicio 01 · Corretaje</div>
-            <h3>Compra, Venta y Arriendo</h3>
-            <p>Promoción estratégica, filtro responsable de postulantes y acompañamiento en todo el proceso comercial hasta la firma y entrega.</p>
-            <ul class="service-bullets">
-              <li>Análisis comparativo de mercado y valorización realista</li>
-              <li>Fotografía, ficha técnica y difusión segmentada</li>
-              <li>Coordinación de visitas y negociación transparente</li>
-            </ul>
-            <button type="button" class="btn-gold" data-service-contact="Compra, Venta y Arriendo">Consultar este servicio</button>
-          </article>
-
-          <article class="service-card">
-            <div class="service-num">Servicio 02 · Cartera</div>
-            <h3>Administración de Propiedades</h3>
-            <p>Tranquilidad mensual para propietarios con seguimiento de pagos, rendiciones claras y resguardo del estado físico del inmueble.</p>
-            <ul class="service-bullets">
-              <li>Gestión de cobranza y rendición periódica ordenada</li>
-              <li>Control de mantenciones preventivas y reparaciones</li>
-              <li>Acompañamiento ante renovaciones, reajustes o términos</li>
-            </ul>
-            <button type="button" class="btn-gold" data-service-contact="Administración de Propiedades">Consultar este servicio</button>
-          </article>
-
-          <article class="service-card">
-            <div class="service-num">Servicio 03 · Hospitalidad y Rotación</div>
-            <h3>Gestión de Renta Corta</h3>
-            <p>Operación estructurada para propiedades orientadas a estadías temporales o ejecutivas, cuidando presentación, limpieza y atención.</p>
-            <ul class="service-bullets">
-              <li>Estrategia tarifaria por temporada y ocupación</li>
-              <li>Protocolos de check-in, check-out y reposición</li>
-              <li>Reporte de ingresos y gastos operativos</li>
-            </ul>
-            <button type="button" class="btn-gold" data-service-contact="Gestión de Renta Corta">Consultar este servicio</button>
-          </article>
-
-          <article class="service-card">
-            <div class="service-num">Servicio 04 · Asesoría y Trámites</div>
-            <h3>Gestión Inmobiliaria Integral</h3>
-            <p>Apoyo técnico y administrativo para ordenar antecedentes, preparar carpetas de operación y avanzar con respaldo en cada etapa.</p>
-            <ul class="service-bullets">
-              <li>Revisión de documentación y antecedentes de la propiedad</li>
-              <li>Coordinación con notarías, tasaciones y partes involucradas</li>
-              <li>Asesoría personalizada para inversión o saneamiento comercial</li>
-            </ul>
-            <button type="button" class="btn-gold" data-service-contact="Gestión Inmobiliaria Integral">Consultar este servicio</button>
-          </article>
-        </div>
-      </section>
-
-      <section id="view-nosotros" class="view-section">
-        <div class="section-head">
-          <div>
-            <h2>Nosotros · Realtor SpA</h2>
-            <p>Una firma enfocada en criterio comercial, cercanía y ejecución prolija en cada operación.</p>
-          </div>
-        </div>
-
-        <div class="about-grid">
-          <div class="about-card">
-            <h3>Compromiso con el valor real de cada propiedad</h3>
-            <p>
-              En <strong>Realtor SpA</strong> entendemos que una decisión inmobiliaria involucra patrimonio, proyectos familiares y capital de trabajo. Por eso trabajamos con información clara, tiempos ordenados y seguimiento directo.
-            </p>
-            <p>
-              Ya sea vendiendo una propiedad, buscando un espacio para arrendar o delegando la administración y renta corta de tu cartera, nuestro foco es entregar respuestas concretas y resguardo en cada paso.
-            </p>
-            <div class="metrics-grid">
-              <div class="metric-box">
-                <strong>4 Líneas</strong>
-                <span>Corretaje, administración, renta corta y gestión</span>
-              </div>
-              <div class="metric-box">
-                <strong>100%</strong>
-                <span>Trazabilidad y atención directa por propiedad</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="about-card">
-            <h3>Cómo trabajamos</h3>
-            <p><strong>1. Diagnóstico inicial:</strong> Evaluamos el objetivo, ubicación, estado actual y condiciones de mercado.</p>
-            <p><strong>2. Plan de acción:</strong> Definimos estrategia de publicación, filtro de interesados o modelo de administración.</p>
-            <p><strong>3. Ejecución y cierre:</strong> Coordinamos visitas, antecedentes y cierre con comunicación constante.</p>
-            <p><strong>4. Post-operación:</strong> Mantenemos acompañamiento en administración, renta corta o nuevas oportunidades.</p>
-            <button type="button" class="btn-gold" data-nav="contacto">Hablar con Realtor SpA</button>
-          </div>
-        </div>
-      </section>
-
-      <section id="view-contacto" class="view-section">
-        <div class="section-head">
-          <div>
-            <h2>Contacto Directo</h2>
-            <p>Déjanos tu mensaje o escríbenos por WhatsApp para cotizar, agendar una visita o evaluar tu propiedad.</p>
-          </div>
-        </div>
-
-        <div class="contact-layout">
-          <form class="form-card" id="contactForm">
-            <div class="form-row">
-              <div class="form-group">
-                <label for="contactName">Nombre completo *</label>
-                <input type="text" id="contactName" class="filter-control" required placeholder="Tu nombre y apellido" />
-              </div>
-              <div class="form-group">
-                <label for="contactPhone">Teléfono / WhatsApp *</label>
-                <input type="tel" id="contactPhone" class="filter-control" required placeholder="+56 9 0000 0000" />
-              </div>
-            </div>
-
-            <div class="form-row">
-              <div class="form-group">
-                <label for="contactEmail">Correo electrónico</label>
-                <input type="email" id="contactEmail" class="filter-control" placeholder="correo@ejemplo.cl" />
-              </div>
-              <div class="form-group">
-                <label for="contactTopic">Motivo de consulta</label>
-                <select id="contactTopic" class="filter-control">
-                  <option value="Consulta general">Consulta general</option>
-                  <option value="Comprar propiedad">Comprar propiedad</option>
-                  <option value="Arrendar propiedad">Arrendar propiedad</option>
-                  <option value="Vender o entregar en arriendo">Vender o entregar en arriendo</option>
-                  <option value="Administración de Propiedades">Administración de Propiedades</option>
-                  <option value="Gestión de Renta Corta">Gestión de Renta Corta</option>
-                  <option value="Gestión Inmobiliaria Integral">Gestión Inmobiliaria Integral</option>
-                </select>
-              </div>
-            </div>
-
-            <div class="form-group">
-              <label for="contactPropertyRef">Propiedad de interés (opcional)</label>
-              <input type="text" id="contactPropertyRef" class="filter-control" placeholder="Ej. Casa Familiar en Sector Poniente" />
-            </div>
-
-            <div class="form-group">
-              <label for="contactMessage">Mensaje *</label>
-              <textarea id="contactMessage" class="filter-control" required placeholder="Cuéntanos qué necesitas, comuna, plazos o dudas..."></textarea>
-            </div>
-
-            <div style="display:flex; flex-wrap:wrap; gap:12px;">
-              <button type="submit" class="btn-gold">Enviar consulta</button>
-              <button type="button" class="btn-card-wa" id="formWhatsAppBtn">Enviar por WhatsApp</button>
-            </div>
-
-            <div class="form-feedback" id="formFeedback" role="status"></div>
-          </form>
-
-          <aside class="contact-info-card">
-            <h3>Canales Realtor SpA</h3>
-            <p>Atención ágil para consultas sobre propiedades disponibles, captaciones, administración y renta corta.</p>
-
-            <div class="contact-item">
-              <strong>Razón Social</strong>
-              Realtor SpA
-            </div>
-            <div class="contact-item">
-              <strong>Dominio Web</strong>
-              realtorspa.cl
-            </div>
-            <div class="contact-item">
-              <strong>WhatsApp Directo</strong>
-              <span id="displayWaNumber">Por configurar</span>
-            </div>
-            <div class="contact-item">
-              <strong>Cobertura</strong>
-              Presencial y gestión remota coordinada
-            </div>
-          </aside>
-        </div>
-      </section>
-
+        <button type="submit" class="btn-azul">Solicitar Asesoría Directa</button>
+        <div class="mensaje-ok" id="msgOk"></div>
+      </form>
     </div>
-  </main>
+  </section>
 
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div class="footer-col">
-          <h4 class="brand-serif" style="font-size:1.35rem; text-transform:none; letter-spacing:0;">Realtor SpA</h4>
-          <p style="font-size:0.88rem; margin-top:6px;">
-            Plataforma inmobiliaria enfocada en venta, arriendo, administración de propiedades, renta corta y gestión integral.
-          </p>
-        </div>
-
-        <div class="footer-col">
-          <h4>Navegación</h4>
-          <ul>
-            <li><button type="button" data-nav="home">Inicio / Destacadas</button></li>
-            <li><button type="button" data-nav="venta">Propiedades en Venta</button></li>
-            <li><button type="button" data-nav="arriendo">Propiedades en Arriendo</button></li>
-            <li><button type="button" data-nav="servicios">Servicios</button></li>
-            <li><button type="button" data-nav="nosotros">Nosotros</button></li>
-            <li><button type="button" data-nav="contacto">Contacto</button></li>
-          </ul>
-        </div>
-
-        <div class="footer-col">
-          <h4>Especialidades</h4>
-          <ul>
-            <li><button type="button" data-service-contact="Compra, Venta y Arriendo">Compra, Venta y Arriendo</button></li>
-            <li><button type="button" data-service-contact="Administración de Propiedades">Administración de Propiedades</button></li>
-            <li><button type="button" data-service-contact="Gestión de Renta Corta">Gestión de Renta Corta</button></li>
-            <li><button type="button" data-service-contact="Gestión Inmobiliaria Integral">Gestión Inmobiliaria Integral</button></li>
-          </ul>
-        </div>
+  <section class="bloque" id="servicios">
+    <div class="wrap dos-col">
+      <div>
+        <div class="kicker">Renta Corta</div>
+        <h2>Administración de Renta Corta (Por Días)</h2>
+        <p class="sub" style="margin-bottom:10px;">Maximiza la rentabilidad de tu propiedad con ocupación temporal.</p>
+        <ul class="lista-check">
+          <li>Gestión integral en plataformas (Airbnb, Booking y más)</li>
+          <li>Coordinación completa de limpieza, lavandería y recepción de huéspedes</li>
+          <li>Optimización de tarifas para maximizar los ingresos mensuales</li>
+        </ul>
       </div>
-
-      <div class="footer-bottom">
-        <span>© <span id="currentYear"></span> Realtor SpA. Todos los derechos reservados.</span>
-        <span>realtorspa.cl</span>
+      <div>
+        <img
+          src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=900&q=80"
+          alt="Administración de Renta Corta"
+          class="foto-servicio"
+        />
       </div>
     </div>
+  </section>
+
+  <section class="bloque centro">
+    <div class="wrap" style="max-width:780px;">
+      <div class="kicker">Gestión Integral</div>
+      <h2>Gestión Integral · Puesta a Punto</h2>
+      <p class="sub">Preparamos tu propiedad y resolvemos reparaciones con cargo a la garantía.</p>
+
+      <div class="tarjetas-2">
+        <div class="card-mini">
+          <strong>🏠 Preparación para Venta o Arriendo</strong>
+          <span>Home staging, pintura, reparaciones menores y puesta a punto para vender o arrendar más rápido.</span>
+        </div>
+        <div class="card-mini">
+          <strong>🛠️ Arreglos por Uso de Garantía</strong>
+          <span>Liquidación técnica, reparaciones inmediatas y mantención profesional para resguardar tu inversión.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    Realtor SpA · Propiedades, Administración, Renta Corta y Gestión
   </footer>
-  <script>
-    const SITE_CONFIG = {
-      companyName: "Realtor SpA",
-      whatsappNumber: "",
-      defaultCurrency: "CLP"
-    };
 
-    const PROPERTIES = [
-      {
-        id: "prop-001",
-        title: "Casa Familiar en Sector Residencial",
-        operation: "venta",
-        category: "Casa",
-        location: "Temuco · Sector Poniente",
-        price: 138000000,
-        priceLabel: "Venta",
-        featured: true,
-        area: "145 m² útiles / 320 m² terreno",
-        bedrooms: 4,
-        bathrooms: 3,
-        parking: 2,
-        description: "Propiedad luminosa de distribución funcional, living comedor integrados, cocina equipada, patio consolidado y excelente conectividad a servicios, colegios y vías principales.",
-        features: [
-          "Living y comedor con combustión lenta",
-          "Cocina amoblada con comedor de diario",
-          "Dormitorio principal en suite",
-          "Quincho y terraza techada",
-          "Portón de acceso vehicular",
-          "Documentación al día"
-        ],
-        images: [
-          "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80",
-          "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80",
-          "https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=1200&q=80",
-          "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=80"
-        ],
-        droneVideoUrl: "",
-        droneCaption: "Vista aérea de entorno, accesos y orientación del sector."
-      },
-      {
-        id: "prop-002",
-        title: "Departamento Moderno con Vista Despejada",
-        operation: "arriendo",
-        category: "Departamento",
-        location: "Temuco · Centro / Av. Alemania",
-        price: 620000,
-        priceLabel: "Arriendo mensual",
-        featured: true,
-        area: "68 m² totales",
-        bedrooms: 2,
-        bathrooms: 2,
-        parking: 1,
-        description: "Departamento en piso alto con excelente iluminación natural, balcón, terminaciones modernas y cercanía inmediata a comercio, centros de salud y locomoción.",
-        features: [
-          "Ventanales termopanel",
-          "Cocina integrada con encimera y horno",
-          "Estacionamiento y bodega",
-          "Conserjería 24/7 y accesos controlados",
-          "Quinchos y áreas comunes",
-          "Disponible para entrega inmediata"
-        ],
-        images: [
-          "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=1200&q=80",
-          "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=1200&q=80",
-          "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=1200&q=80",
-          "https://images.unsplash.com/photo-1484154218962-a197022b5858?auto=format&fit=crop&w=1200&q=80"
-        ],
-        droneVideoUrl: "",
-        droneCaption: "Recorrido aéreo del edificio, entorno urbano y conectividad."
-      },
-      {
-        id: "prop-003",
-        title: "Parcela con Entorno Natural y Buen Acceso",
-        operation: "venta",
-        category: "Parcela / Terreno",
-        location: "Padre Las Casas · Ruta Cambo",
-        price: 69000000,
-        priceLabel: "Venta",
-        featured: true,
-        area: "5.000 m² de superficie",
-        bedrooms: "-",
-        bathrooms: "-",
-        parking: "Amplio",
-        description: "Terreno plano y despejado ideal para proyecto habitacional o segunda vivienda, con vegetación nativa, entorno tranquilo y acceso expedito por camino consolidado.",
-        features: [
-          "Rol propio y documentación lista",
-          "Factibilidad eléctrica en el sector",
-          "Topografía favorable para edificar",
-          "Entorno natural y privacidad",
-          "Buena conexión hacia Temuco"
-        ],
-        images: [
-          "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=80",
-          "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=80",
-          "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1200&q=80",
-          "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1200&q=80"
-        ],
-        droneVideoUrl: "",
-        droneCaption: "Plano aéreo de deslindes referenciales, topografía y entorno."
-      },
-      {
-        id: "prop-004",
-        title: "Local / Oficina Comercial en Eje de Alto Flujo",
-        operation: "arriendo",
-        category: "Comercial / Oficina",
-        location: "Temuco · Sector Centro",
-        price: 950000,
-        priceLabel: "Arriendo mensual",
-        featured: true,
-        area: "92 m² construidos",
-        bedrooms: "-",
-        bathrooms: 2,
-        parking: 2,
-        description: "Espacio versátil apto para consulta, oficina administrativa, estudio profesional o comercio de cercanía, con buena exposición y distribución adaptable.",
-        features: [
-          "Recepción y privados / salas de trabajo",
-          "Dos baños habilitados",
-          "Vitrina y acceso directo",
-          "Sector consolidado de alto tránsito",
-          "Contrato comercial adaptable"
-        ],
-        images: [
-          "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80",
-          "https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1200&q=80",
-          "https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=1200&q=80",
-          "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1200&q=80"
-        ],
-        droneVideoUrl: "",
-        droneCaption: "Vista aérea del eje comercial, accesos y estacionamientos cercanos."
-      },
-      {
-        id: "prop-005",
-        title: "Residencia Ejecutiva en Condominio Consolidado",
-        operation: "venta",
-        category: "Casa",
-        location: "Villarrica · Sector Lago / Camino Villarrica",
-        price: 195000000,
-        priceLabel: "Venta",
-        featured: false,
-        area: "180 m² útiles / 450 m² terreno",
-        bedrooms: 4,
-        bathrooms: 3,
-        parking: 2,
-        description: "Amplia casa diseñada para residencia permanente o descanso familiar, con espacios integrados, excelente aislación térmica y entorno seguro.",
-        features: [
-          "Amplio estar comedor con vigas a la vista",
-          "Cocina equipada con isla",
-          "Sala de estar familiar",
-          "Jardín formado con riego",
-          "Condominio con control de acceso"
-        ],
-        images: [
-          "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1200&q=80",
-          "https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=1200&q=80",
-          "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1200&q=80",
-          "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=1200&q=80"
-        ],
-        droneVideoUrl: "",
-        droneCaption: "Toma aérea de la propiedad, entorno residencial y cercanía al lago."
-      },
-      {
-        id: "prop-006",
-        title: "Departamento Amoblado para Estadías y Renta",
-        operation: "arriendo",
-        category: "Departamento",
-        location: "Temuco · Portal Temuco",
-        price: 540000,
-        priceLabel: "Arriendo mensual",
-        featured: false,
-        area: "52 m² totales",
-        bedrooms: 1,
-        bathrooms: 1,
-        parking: 1,
-        description: "Unidad funcional y bien mantenida, ideal para profesionales, parejas o ejecutivos que buscan comodidad, buena ubicación y administración ordenada.",
-        features: [
-          "Amoblado y equipado listo para habitar",
-          "Excelente conectividad urbana",
-          "Estacionamiento incluido",
-          "Edificio con seguridad y ascensores",
-          "Apto para arriendo tradicional o temporal"
-        ],
-        images: [
-          "https://images.unsplash.com/photo-1560185127-6ed189bf02f4?auto=format&fit=crop&w=1200&q=80",
-          "https://images.unsplash.com/photo-1560185007-cde436f6a4d0?auto=format&fit=crop&w=1200&q=80",
-          "https://images.unsplash.com/photo-1560448075-bb485b067938?auto=format&fit=crop&w=1200&q=80",
-          "https://images.unsplash.com/photo-1556912173-3bb406ef7e77?auto=format&fit=crop&w=1200&q=80"
-        ],
-        droneVideoUrl: "",
-        droneCaption: "Vista aérea del sector, servicios cercanos y vías de acceso."
-      }
+  <script>
+    const PROPIEDADES = [
+      { titulo: "Casa Residencial Sector Poniente", op: "venta", cat: "Casa", lugar: "Temuco", precio: "$138.000.000" },
+      { titulo: "Departamento Av. Alemania", op: "arriendo", cat: "Departamento", lugar: "Temuco", precio: "$620.000 / mes" },
+      { titulo: "Oficina Centro Comercial", op: "arriendo", cat: "Oficina", lugar: "Temuco", precio: "$480.000 / mes" },
+      { titulo: "Local Comercial Eje Principal", op: "arriendo", cat: "Comercial", lugar: "Temuco", precio: "$950.000 / mes" },
+      { titulo: "Bodega Logística Acceso Rápido", op: "arriendo", cat: "Bodega", lugar: "Padre Las Casas", precio: "$890.000 / mes" },
+      { titulo: "Estacionamiento Subterráneo", op: "venta", cat: "Estacionamiento", lugar: "Temuco", precio: "$14.500.000" },
+      { titulo: "Parcela 5.000 m² con Rol Propio", op: "venta", cat: "Parcela", lugar: "Camino a Villarrica", precio: "$69.000.000" },
+      { titulo: "Sitio Urbano Consolidado", op: "venta", cat: "Sitio", lugar: "Temuco", precio: "$85.000.000" }
     ];
 
-    const state = {
-      currentSection: "home",
-      selectedPropertyId: null,
-      filters: {
-        operation: "all",
-        category: "all",
-        location: "",
-        maxPrice: ""
-      }
-    };
+    let opActiva = "";
+    let catActiva = "";
 
-    const el = {
-      siteLogo: document.getElementById("siteLogo") || document.getElementById("site-logo"),
-      brandFallback: document.getElementById("brandFallback") || document.getElementById("brand-fallback"),
-      menuToggle: document.getElementById("menuToggle"),
-      navMenu: document.getElementById("navMenu"),
-      navButtons: document.querySelectorAll("[data-nav]"),
-      viewCatalog: document.getElementById("view-catalog"),
-      viewDetail: document.getElementById("view-detail"),
-      viewServicios: document.getElementById("view-servicios"),
-      viewNosotros: document.getElementById("view-nosotros"),
-      viewContacto: document.getElementById("view-contacto"),
-      catalogTitle: document.getElementById("catalogTitle"),
-      catalogSubtitle: document.getElementById("catalogSubtitle"),
-      filterOperation: document.getElementById("filterOperation"),
-      filterCategory: document.getElementById("filterCategory"),
-      filterLocation: document.getElementById("filterLocation"),
-      filterMaxPrice: document.getElementById("filterMaxPrice"),
-      resetFiltersBtn: document.getElementById("resetFiltersBtn"),
-      resultsCount: document.getElementById("resultsCount"),
-      propertiesGrid: document.getElementById("propertiesGrid"),
-      detailContainer: document.getElementById("detailContainer"),
-      backToCatalogBtn: document.getElementById("backToCatalogBtn"),
-      contactForm: document.getElementById("contactForm"),
-      contactTopic: document.getElementById("contactTopic"),
-      contactPropertyRef: document.getElementById("contactPropertyRef"),
-      formWhatsAppBtn: document.getElementById("formWhatsAppBtn"),
-      formFeedback: document.getElementById("formFeedback"),
-      displayWaNumber: document.getElementById("displayWaNumber"),
-      currentYear: document.getElementById("currentYear")
-    };
-
-    function formatCLP(amount) {
-      if (typeof amount !== "number" || Number.isNaN(amount)) return "Consultar";
-      return new Intl.NumberFormat("es-CL", {
-        style: "currency",
-        currency: SITE_CONFIG.defaultCurrency || "CLP",
-        maximumFractionDigits: 0
-      }).format(amount);
-    }
-
-    function normalizeText(str) {
-      return (str || "")
-        .toString()
-        .toLowerCase()
-        .normalize("NFD")
-        .replace(/[\u0300-\u036f]/g, "")
-        .trim();
-    }
-
-    function cleanPhoneForWhatsApp(phone) {
-      return (phone || "").replace(/\D/g, "");
-    }
-
-    function buildWhatsAppUrl(messageText) {
-      const cleanNumber = cleanPhoneForWhatsApp(SITE_CONFIG.whatsappNumber);
-      const encodedMsg = encodeURIComponent(messageText);
-      if (cleanNumber) {
-        return `https://wa.me/${cleanNumber}?text=${encodedMsg}`;
-      }
-      return `https://wa.me/?text=${encodedMsg}`;
-    }
-
-    function initLogoFallback() {
-      if (!el.siteLogo || !el.brandFallback) return;
-      el.siteLogo.addEventListener("error", () => {
-        el.siteLogo.style.display = "none";
-        el.brandFallback.style.display = "inline-flex";
-      });
-      if (el.siteLogo.complete && el.siteLogo.naturalWidth === 0) {
-        el.siteLogo.style.display = "none";
-        el.brandFallback.style.display = "inline-flex";
-      }
-    }
-
-    function setActiveNavButton(targetKey) {
-      document.querySelectorAll(".nav-menu .nav-btn").forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.nav === targetKey);
-      });
-    }
-
-    function showSection(sectionKey, options = {}) {
-      state.currentSection = sectionKey;
-
-      [el.viewCatalog, el.viewDetail, el.viewServicios, el.viewNosotros, el.viewContacto].forEach((sec) => {
-        sec.classList.remove("active");
+    function pintarPropiedades() {
+      const cont = document.getElementById("resultados");
+      const filtradas = PROPIEDADES.filter((p) => {
+        const okOp = !opActiva || p.op === opActiva;
+        const okCat = !catActiva || p.cat === catActiva;
+        return okOp && okCat;
       });
 
-      if (sectionKey === "home" || sectionKey === "venta" || sectionKey === "arriendo") {
-        el.viewCatalog.classList.add("active");
-
-        if (sectionKey === "venta") {
-          state.filters.operation = "venta";
-          el.filterOperation.value = "venta";
-          el.catalogTitle.textContent = "Propiedades en Venta";
-          el.catalogSubtitle.textContent = "Opciones seleccionadas para compra residencial, inversión y terrenos.";
-        } else if (sectionKey === "arriendo") {
-          state.filters.operation = "arriendo";
-          el.filterOperation.value = "arriendo";
-          el.catalogTitle.textContent = "Propiedades en Arriendo";
-          el.catalogSubtitle.textContent = "Alternativas disponibles para arriendo habitacional, comercial o estadías.";
-        } else {
-          if (!options.keepOperation) {
-            state.filters.operation = "all";
-            el.filterOperation.value = "all";
-          }
-          el.catalogTitle.textContent = "Propiedades Destacadas";
-          el.catalogSubtitle.textContent = "Filtra por operación, categoría, comuna o presupuesto para encontrar opciones alineadas a tu objetivo.";
-        }
-
-        renderProperties();
-      } else if (sectionKey === "detail") {
-        el.viewDetail.classList.add("active");
-        renderPropertyDetail(state.selectedPropertyId);
-      } else if (sectionKey === "servicios") {
-        el.viewServicios.classList.add("active");
-      } else if (sectionKey === "nosotros") {
-        el.viewNosotros.classList.add("active");
-      } else if (sectionKey === "contacto") {
-        el.viewContacto.classList.add("active");
-      }
-
-      setActiveNavButton(sectionKey === "detail" ? (state.filters.operation !== "all" ? state.filters.operation : "home") : sectionKey);
-
-      if (el.navMenu.classList.contains("open")) {
-        el.navMenu.classList.remove("open");
-        el.menuToggle.setAttribute("aria-expanded", "false");
-      }
-
-      if (!options.noScroll) {
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      }
-    }
-
-    function getFilteredProperties() {
-      const { operation, category, location, maxPrice } = state.filters;
-      const locQuery = normalizeText(location);
-      const numericMax = maxPrice !== "" && !Number.isNaN(Number(maxPrice)) ? Number(maxPrice) : null;
-
-      return PROPERTIES.filter((prop) => {
-        if (operation !== "all" && prop.operation !== operation) return false;
-        if (category !== "all" && prop.category !== category) return false;
-        if (locQuery && !normalizeText(prop.location).includes(locQuery) && !normalizeText(prop.title).includes(locQuery)) {
-          return false;
-        }
-        if (numericMax !== null && prop.price > numericMax) return false;
-        return true;
-      });
-    }
-
-    function renderProperties() {
-      const filtered = getFilteredProperties();
-      const total = filtered.length;
-
-      el.resultsCount.innerHTML = `Mostrando <strong>${total}</strong> ${total === 1 ? "propiedad" : "propiedades"}`;
-
-      if (total === 0) {
-        el.propertiesGrid.innerHTML = `
-          <div class="empty-state">
-            <h3>No encontramos propiedades con esos filtros</h3>
-            <p>Prueba ampliando tu presupuesto máximo, cambiando la categoría o limpiando los filtros activos.</p>
-            <button type="button" class="btn-gold" id="emptyResetBtn">Restablecer filtros</button>
-          </div>
-        `;
-        const emptyReset = document.getElementById("emptyResetBtn");
-        if (emptyReset) emptyReset.addEventListener("click", resetFilters);
+      if (!opActiva && !catActiva) {
+        cont.innerHTML = "";
         return;
       }
 
-      el.propertiesGrid.innerHTML = filtered
-        .map((prop) => {
-          const opLabel = prop.operation === "venta" ? "En Venta" : "En Arriendo";
-          const priceSuffix = prop.operation === "arriendo" ? "<span>/ mes</span>" : "";
-          const waMessage = `Hola Realtor SpA, me interesa la propiedad "${prop.title}" (${opLabel}) en ${prop.location}. ¿Podrían entregarnos más información?`;
+      if (filtradas.length === 0) {
+        cont.innerHTML = `<div class="ficha"><p>No hay fichas con esa combinación por ahora. Prueba otra categoría o operación.</p></div>`;
+        return;
+      }
 
-          return `
-            <article class="property-card">
-              <div class="card-media">
-                <img src="${prop.images[0]}" alt="${prop.title}" loading="lazy" />
-                <div class="card-badges">
-                  <span class="badge badge-op">${opLabel}</span>
-                  <span class="badge badge-cat">${prop.category}</span>
-                </div>
-              </div>
-              <div class="card-body">
-                <div class="card-price">${formatCLP(prop.price)} ${priceSuffix}</div>
-                <h3 class="card-title">${prop.title}</h3>
-                <div class="card-location">${prop.location}</div>
-                <div class="card-specs">
-                  <div><strong>${prop.bedrooms}</strong>Dorm.</div>
-                  <div><strong>${prop.bathrooms}</strong>Baños</div>
-                  <div><strong>${prop.parking}</strong>Estac.</div>
-                </div>
-                <div class="card-actions">
-                  <button type="button" class="btn-card-primary" data-open-property="${prop.id}">Ver ficha</button>
-                  <a class="btn-card-wa" href="${buildWhatsAppUrl(waMessage)}" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-                </div>
-              </div>
-            </article>
-          `;
-        })
-        .join("");
-
-      el.propertiesGrid.querySelectorAll("[data-open-property]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          state.selectedPropertyId = btn.dataset.openProperty;
-          showSection("detail");
-        });
-      });
-    }
-
-    function renderPropertyDetail(propertyId) {
-      const prop = PROPERTIES.find((item) => item.id === propertyId) || PROPERTIES[0];
-      if (!prop) return;
-
-      const opLabel = prop.operation === "venta" ? "Propiedad en Venta" : "Propiedad en Arriendo";
-      const priceSuffix = prop.operation === "arriendo" ? " / mes" : "";
-      const waMessage = `Hola Realtor SpA, quisiera consultar por "${prop.title}" (${opLabel} · ${prop.location}) por ${formatCLP(prop.price)}${priceSuffix}.`;
-
-      const thumbsHtml = prop.images
+      cont.innerHTML = filtradas
         .map(
-          (imgUrl, idx) => `
-            <button type="button" class="thumb-btn ${idx === 0 ? "active" : ""}" data-thumb-index="${idx}" aria-label="Ver foto ${idx + 1}">
-              <img src="${imgUrl}" alt="${prop.title} - vista ${idx + 1}" />
-            </button>
-          `
+          (p) => `
+          <div class="ficha">
+            <span class="ficha-tag">${p.op.toUpperCase()} · ${p.cat}</span>
+            <h3>${p.titulo}</h3>
+            <p>${p.lugar}</p>
+            <div class="precio">${p.precio}</div>
+          </div>
+        `
         )
         .join("");
-
-      const featuresHtml = prop.features.map((feat) => `<li>${feat}</li>`).join("");
-
-      const droneContentHtml = prop.droneVideoUrl
-        ? `<video controls preload="none" src="${prop.droneVideoUrl}"></video>`
-        : `<div style="padding:22px; text-align:center; background:rgba(255,255,255,0.04); border-radius:8px; border:1px dashed rgba(223,180,94,0.4);">
-             <strong style="display:block; color:#dfb45e; margin-bottom:6px;">Video Dron · Entorno Disponible para Integrar</strong>
-             <span style="font-size:0.84rem; color:rgba(255,255,255,0.78);">Agrega la URL del video (.mp4) en <code>droneVideoUrl</code> dentro de esta propiedad para reproducirlo aquí sin afectar la carga inicial.</span>
-           </div>`;
-
-      el.detailContainer.innerHTML = `
-        <div class="detail-layout">
-          <div class="gallery-box">
-            <div class="gallery-main">
-              <img id="mainGalleryImg" src="${prop.images[0]}" alt="${prop.title}" />
-            </div>
-            <div class="gallery-thumbs" id="galleryThumbs">
-              ${thumbsHtml}
-            </div>
-
-            <div class="media-tabs">
-              <button type="button" class="media-tab-btn active" id="tabPhotosBtn">Galería Fotográfica</button>
-              <button type="button" class="media-tab-btn" id="tabDroneBtn">Video Dron · Entorno</button>
-            </div>
-
-            <div class="drone-panel" id="dronePanel">
-              ${droneContentHtml}
-              <p class="drone-caption">${prop.droneCaption || "Vista aérea del entorno y accesos."}</p>
-            </div>
-          </div>
-
-          <aside class="detail-sidebar">
-            <span class="badge badge-op">${opLabel} · ${prop.category}</span>
-            <div class="detail-price">${formatCLP(prop.price)}<span style="font-size:0.9rem; font-weight:600; color:#475569;">${priceSuffix}</span></div>
-            <h2 class="detail-title">${prop.title}</h2>
-            <div class="detail-loc">${prop.location}</div>
-
-            <div class="detail-specs-grid">
-              <div class="spec-box"><span>Superficie</span><strong>${prop.area}</strong></div>
-              <div class="spec-box"><span>Dormitorios</span><strong>${prop.bedrooms}</strong></div>
-              <div class="spec-box"><span>Baños</span><strong>${prop.bathrooms}</strong></div>
-              <div class="spec-box"><span>Estacionamiento</span><strong>${prop.parking}</strong></div>
-            </div>
-
-            <p class="detail-desc">${prop.description}</p>
-
-            <ul class="features-list">
-              ${featuresHtml}
-            </ul>
-
-            <div class="sidebar-actions">
-              <a class="btn-card-wa" style="text-align:center; padding:12px 16px;" href="${buildWhatsAppUrl(waMessage)}" target="_blank" rel="noopener noreferrer">
-                Consultar por WhatsApp
-              </a>
-              <button type="button" class="btn-gold" id="detailContactBtn">Solicitar visita o información</button>
-            </div>
-          </aside>
-        </div>
-      `;
-
-      const mainImg = document.getElementById("mainGalleryImg");
-      const thumbButtons = el.detailContainer.querySelectorAll("[data-thumb-index]");
-      const tabPhotosBtn = document.getElementById("tabPhotosBtn");
-      const tabDroneBtn = document.getElementById("tabDroneBtn");
-      const dronePanel = document.getElementById("dronePanel");
-      const detailContactBtn = document.getElementById("detailContactBtn");
-
-      thumbButtons.forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const idx = Number(btn.dataset.thumbIndex);
-          mainImg.src = prop.images[idx];
-          thumbButtons.forEach((b) => b.classList.remove("active"));
-          btn.classList.add("active");
-          tabPhotosBtn.classList.add("active");
-          tabDroneBtn.classList.remove("active");
-          dronePanel.classList.remove("active");
-        });
-      });
-
-      tabPhotosBtn.addEventListener("click", () => {
-        tabPhotosBtn.classList.add("active");
-        tabDroneBtn.classList.remove("active");
-        dronePanel.classList.remove("active");
-      });
-
-      tabDroneBtn.addEventListener("click", () => {
-        tabDroneBtn.classList.add("active");
-        tabPhotosBtn.classList.remove("active");
-        dronePanel.classList.add("active");
-        const videoEl = dronePanel.querySelector("video");
-        if (videoEl && !videoEl.getAttribute("src") && prop.droneVideoUrl) {
-          videoEl.src = prop.droneVideoUrl;
-        }
-      });
-
-      detailContactBtn.addEventListener("click", () => {
-        el.contactPropertyRef.value = `${prop.title} (${prop.location})`;
-        el.contactTopic.value = prop.operation === "venta" ? "Comprar propiedad" : "Arrendar propiedad";
-        showSection("contacto");
-      });
     }
 
-    function resetFilters() {
-      state.filters = {
-        operation: state.currentSection === "venta" ? "venta" : state.currentSection === "arriendo" ? "arriendo" : "all",
-        category: "all",
-        location: "",
-        maxPrice: ""
-      };
-      el.filterOperation.value = state.filters.operation;
-      el.filterCategory.value = "all";
-      el.filterLocation.value = "";
-      el.filterMaxPrice.value = "";
-      renderProperties();
-    }
-
-    function bindEvents() {
-      el.menuToggle.addEventListener("click", () => {
-        const isOpen = el.navMenu.classList.toggle("open");
-        el.menuToggle.setAttribute("aria-expanded", String(isOpen));
+    document.querySelectorAll(".op-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const val = btn.dataset.op;
+        opActiva = opActiva === val ? "" : val;
+        document.querySelectorAll(".op-btn").forEach((b) => b.classList.toggle("activo", b.dataset.op === opActiva));
+        pintarPropiedades();
       });
+    });
 
-      el.navButtons.forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const target = btn.dataset.nav;
-          if (target) showSection(target);
-        });
+    document.querySelectorAll(".cat-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const val = btn.dataset.cat;
+        catActiva = catActiva === val ? "" : val;
+        document.querySelectorAll(".cat-btn").forEach((b) => b.classList.toggle("activo", b.dataset.cat === catActiva));
+        pintarPropiedades();
       });
+    });
 
-      document.querySelectorAll("[data-service-contact]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const serviceName = btn.dataset.serviceContact;
-          el.contactTopic.value = serviceName;
-          el.contactPropertyRef.value = "";
-          showSection("contacto");
-        });
-      });
-
-      el.backToCatalogBtn.addEventListener("click", () => {
-        const backTarget = state.filters.operation === "venta" || state.filters.operation === "arriendo"
-          ? state.filters.operation
-          : "home";
-        showSection(backTarget);
-      });
-
-      el.filterOperation.addEventListener("change", (e) => {
-        state.filters.operation = e.target.value;
-        if (e.target.value === "venta") {
-          el.catalogTitle.textContent = "Propiedades en Venta";
-        } else if (e.target.value === "arriendo") {
-          el.catalogTitle.textContent = "Propiedades en Arriendo";
-        } else {
-          el.catalogTitle.textContent = "Propiedades Destacadas";
-        }
-        renderProperties();
-      });
-
-      el.filterCategory.addEventListener("change", (e) => {
-        state.filters.category = e.target.value;
-        renderProperties();
-      });
-
-      el.filterLocation.addEventListener("input", (e) => {
-        state.filters.location = e.target.value;
-        renderProperties();
-      });
-
-      el.filterMaxPrice.addEventListener("input", (e) => {
-        state.filters.maxPrice = e.target.value;
-        renderProperties();
-      });
-
-      el.resetFiltersBtn.addEventListener("click", resetFilters);
-
-      function getContactSummary() {
-        const name = document.getElementById("contactName").value.trim();
-        const phone = document.getElementById("contactPhone").value.trim();
-        const email = document.getElementById("contactEmail").value.trim();
-        const topic = el.contactTopic.value;
-        const propRef = el.contactPropertyRef.value.trim();
-        const message = document.getElementById("contactMessage").value.trim();
-
-        return [
-          "Hola Realtor SpA, envío una consulta desde realtorspa.cl:",
-          name ? `• Nombre: ${name}` : "",
-          phone ? `• Teléfono: ${phone}` : "",
-          email ? `• Correo: ${email}` : "",
-          `• Motivo: ${topic}`,
-          propRef ? `• Propiedad: ${propRef}` : "",
-          message ? `• Mensaje: ${message}` : ""
-        ]
-          .filter(Boolean)
-          .join("\n");
-      }
-
-      el.contactForm.addEventListener("submit", (e) => {
-        e.preventDefault();
-        const name = document.getElementById("contactName").value.trim();
-        el.formFeedback.textContent = `Gracias${name ? `, ${name}` : ""}. Tu consulta quedó registrada en esta vista previa; también puedes enviarla directo por WhatsApp con el botón verde.`;
-        el.formFeedback.classList.add("visible");
-      });
-
-      el.formWhatsAppBtn.addEventListener("click", () => {
-        const summary = getContactSummary();
-        window.open(buildWhatsAppUrl(summary), "_blank", "noopener,noreferrer");
-      });
-    }
-
-    function initApp() {
-      if (el.currentYear) {
-        el.currentYear.textContent = String(new Date().getFullYear());
-      }
-      if (el.displayWaNumber) {
-        el.displayWaNumber.textContent = SITE_CONFIG.whatsappNumber ? SITE_CONFIG.whatsappNumber : "Configurar número en SITE_CONFIG.whatsappNumber";
-      }
-      initLogoFallback();
-      bindEvents();
-      renderProperties();
-    }
-
-    document.addEventListener("DOMContentLoaded", initApp);
+    document.getElementById("formCaptacion").addEventListener("submit", (e) => {
+      e.preventDefault();
+      document.getElementById("msgOk").textContent = "Listo, recibimos tu solicitud de asesoría directa para Realtor SpA.";
+      e.target.reset();
+    });
   </script>
 </body>
 </html>
