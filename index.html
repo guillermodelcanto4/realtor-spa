@@ -4,7 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Realtor SpA</title>
-  <meta name="claude:search" content="Sitio web inmobiliario de Realtor SpA en Temuco, Chile. Permite filtrar propiedades en venta y arriendo, ver un carrusel de destacadas y contactar por WhatsApp. Diseño limpio en azul y dorado, similar a un portal inmobiliario." />
   <style>
     :root{--azul:#0b2545;--azul-claro:#134074;--dorado:#c6973f;--texto:#1e293b;--suave:#64748b;--borde:#e2e8f0;--fondo:#fff;--gris-suave:#f8fafc}
     *{box-sizing:border-box;margin:0;padding:0}
@@ -79,7 +78,35 @@
     .ba .etq{position:absolute;top:10px;padding:3px 9px;border-radius:5px;font-size:.68rem;font-weight:800;background:rgba(255,255,255,.95);color:var(--azul);text-transform:uppercase;pointer-events:none}
     .ba .etq.a{left:10px}.ba .etq.d{right:10px}
     .ejemplo{font-size:.72rem;color:var(--suave);margin-bottom:6px}
+    .prop-card{cursor:pointer}
+    .prop-card:focus-visible{outline:2px solid var(--dorado);outline-offset:2px}
+    .prop-ver{margin-top:8px;font-size:.75rem;font-weight:700;color:var(--dorado)}
+    .modal{display:none;position:fixed;inset:0;z-index:100;background:rgba(11,37,69,.55)}
+    .modal.abierto{display:block}
+    .modal-panel{position:absolute;inset:0;background:#fff;overflow-y:auto;-webkit-overflow-scrolling:touch}
+    .modal-top{position:sticky;top:0;z-index:2;background:#fff;border-bottom:1px solid var(--borde);padding:10px 16px}
+    .volver{background:none;border:none;color:var(--azul);font-weight:700;font-size:.95rem;cursor:pointer;padding:6px 0}
+    .modal-body{padding:18px 18px 36px;text-align:left;max-width:680px;margin:0 auto}
+    .m-badge{display:inline-block;background:#f0f6ff;color:var(--azul);font-size:.7rem;font-weight:800;padding:3px 9px;border-radius:5px;text-transform:uppercase;margin-bottom:8px}
+    .m-precio{font-size:1.5rem;font-weight:800;color:var(--azul);line-height:1.2}
+    .m-titulo{font-size:1.15rem;font-weight:700;margin-top:2px}
+    .m-h{font-size:1rem;color:var(--azul);margin:24px 0 8px}
+    .m-txt{font-size:.92rem;color:var(--texto)}
+    .chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+    .chip{border:1px solid var(--borde);border-radius:20px;padding:5px 12px;font-size:.82rem;background:var(--gris-suave)}
+    .fotos-v{display:grid;gap:12px}
+    .fotos-v img{width:100%;height:auto;display:block;border-radius:10px;border:1px solid var(--borde);background:#e2e8f0}
+    .m-cta{text-align:center;margin-top:24px}
+    .mapa{width:100%;height:260px;border:1px solid var(--borde);border-radius:12px;display:block;background:#e2e8f0}
+    .mapa-link{display:inline-block;margin-top:8px;font-size:.84rem;font-weight:600;color:var(--azul);text-decoration:none}
+    .mapa-link:hover{color:var(--dorado)}
+    .cerca{list-style:none;display:grid;gap:8px;margin-top:12px}
+    .cerca li{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--borde);border-radius:10px;font-size:.88rem;background:#fff}
+    .c-ico{font-size:1.1rem}
+    .c-n{flex:1}
+    .c-d{color:var(--suave);font-size:.8rem;white-space:nowrap}
     @media(max-width:760px){.prop-card{flex-basis:78%}.flecha.izq{left:-6px}.flecha.der{right:-6px}}
+    @media(min-width:760px){.modal-panel{inset:24px auto 24px 50%;width:700px;transform:translateX(-50%);border-radius:14px}}
     @media(max-width:680px){.cat-grid{grid-template-columns:repeat(2,1fr)}.dos-col,.tarjetas-2{grid-template-columns:1fr}}
   </style>
 </head>
@@ -205,6 +232,13 @@
     <div>© 2026 Realtor SpA. Todos los derechos reservados. Temuco, Chile</div>
   </footer>
 
+  <div class="modal" id="modal" aria-hidden="true">
+    <div class="modal-panel" id="modalPanel" role="dialog" aria-modal="true" aria-label="Detalle de la propiedad">
+      <div class="modal-top"><button type="button" class="volver" id="cerrar">← Volver</button></div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
   <script>
     // ⚠️ Cambia por tu número real de WhatsApp (código país + número, sin + ni espacios)
     const WHATSAPP = "56900000000";
@@ -214,13 +248,68 @@
       a.target = "_blank"; a.rel = "noopener";
     });
 
+    // Fotos de ejemplo. Para cada propiedad real agrega:  fotos: ["url1", "url2", ...]
+    const FOTOS_EJEMPLO = [
+      "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=1000&q=80",
+      "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=1000&q=80",
+      "https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=1000&q=80"
+    ];
+
     const PROPIEDADES = [
-      { titulo:"Casa Sector El Carmen", op:"venta", cat:"Casa", precio:"4.200 UF", meta:"3 Dorm. · 2 Baños · Temuco", img:"https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80" },
-      { titulo:"Depto. Avenida Alemania", op:"arriendo", cat:"Departamento", precio:"$450.000 / mes", meta:"2 Dorm. · 2 Baños · Temuco", img:"https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=800&q=80" },
-      { titulo:"Casa Condominio Los Conquistadores", op:"venta", cat:"Casa", precio:"5.150 UF", meta:"3 Dorm. · 3 Baños · Temuco", img:"https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80" },
-      { titulo:"Oficina Centro Comercial", op:"arriendo", cat:"Oficina", precio:"$480.000 / mes", meta:"45 m² · 1 Baño · Temuco", img:"https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80" },
-      { titulo:"Local Comercial Eje Principal", op:"arriendo", cat:"Comercial", precio:"$950.000 / mes", meta:"92 m² · 2 Baños · Temuco", img:"https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=800&q=80" },
-      { titulo:"Parcela 5.000 m² con Rol Propio", op:"venta", cat:"Parcela", precio:"2.350 UF", meta:"5.000 m² · Acceso expedito · Temuco", img:"https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=800&q=80" }
+      {
+        titulo: "Casa Sector El Carmen", op: "venta", cat: "Casa", precio: "4.200 UF", meta: "3 Dorm. · 2 Baños · Temuco",
+        img: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80",
+        desc: "Casa familiar en un sector residencial de Temuco, con espacios luminosos y buena conectividad.",
+        caract: ["Living-comedor amplio", "Cocina independiente", "Estacionamiento", "Patio"],
+        ubicacion: "El Carmen, Temuco, Chile",
+        entorno: "Sector residencial tranquilo, con buen acceso a avenidas principales.",
+        cerca: [["🛒", "Supermercado", "5 min en auto"], ["🏬", "Centro comercial", "12 min en auto"], ["🏫", "Colegios", "5 min en auto"], ["🌳", "Áreas verdes", "8 min a pie"]]
+      },
+      {
+        titulo: "Depto. Avenida Alemania", op: "arriendo", cat: "Departamento", precio: "$450.000 / mes", meta: "2 Dorm. · 2 Baños · Temuco",
+        img: "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=800&q=80",
+        desc: "Departamento bien ubicado, cerca de servicios, comercio y transporte.",
+        caract: ["Living-comedor", "Cocina equipada", "2 dormitorios", "2 baños"],
+        ubicacion: "Avenida Alemania, Temuco, Chile",
+        entorno: "Zona conectada, con comercio y servicios a pasos.",
+        cerca: [["🛒", "Supermercado", "4 min a pie"], ["🚌", "Transporte público", "2 min a pie"], ["☕", "Cafés y restaurantes", "5 min a pie"], ["🏬", "Centro comercial", "10 min en auto"]]
+      },
+      {
+        titulo: "Casa Condominio Los Conquistadores", op: "venta", cat: "Casa", precio: "5.150 UF", meta: "3 Dorm. · 3 Baños · Temuco",
+        img: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80",
+        desc: "Casa en condominio, pensada para vivir con tranquilidad y seguridad.",
+        caract: ["Condominio", "Estacionamiento", "Patio", "3 baños"],
+        ubicacion: "Los Conquistadores, Temuco, Chile",
+        entorno: "Entorno residencial de condominios, tranquilo y bien conectado.",
+        cerca: [["🛒", "Supermercado", "6 min en auto"], ["🏫", "Colegios", "7 min en auto"], ["🏬", "Centro comercial", "12 min en auto"], ["🚗", "Centro de Temuco", "15 min en auto"]]
+      },
+      {
+        titulo: "Oficina Centro Comercial", op: "arriendo", cat: "Oficina", precio: "$480.000 / mes", meta: "45 m² · 1 Baño · Temuco",
+        img: "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80",
+        desc: "Oficina en un punto céntrico, ideal para atender clientes o instalar tu equipo.",
+        caract: ["45 m²", "Baño privado", "Buena luz natural"],
+        ubicacion: "Centro, Temuco, Chile",
+        entorno: "En pleno centro, con servicios y transporte cerca.",
+        cerca: [["🏦", "Bancos y servicios", "2 min a pie"], ["🚌", "Transporte público", "3 min a pie"], ["🍽️", "Restaurantes", "3 min a pie"], ["🅿️", "Estacionamientos", "5 min a pie"]]
+      },
+      {
+        titulo: "Local Comercial Eje Principal", op: "arriendo", cat: "Comercial", precio: "$950.000 / mes", meta: "92 m² · 2 Baños · Temuco",
+        img: "https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=800&q=80",
+        desc: "Local comercial en un eje de alto tránsito, con buena visibilidad para tu negocio.",
+        caract: ["92 m²", "2 baños", "Vitrina a la calle"],
+        ubicacion: "Centro, Temuco, Chile",
+        entorno: "Eje comercial con alto flujo de personas y buena visibilidad.",
+        cerca: [["🚶", "Alto flujo peatonal", "en la puerta"], ["🏦", "Bancos", "3 min a pie"], ["🚌", "Transporte público", "2 min a pie"], ["🅿️", "Estacionamientos", "5 min a pie"]]
+      },
+      {
+        titulo: "Parcela 5.000 m² con Rol Propio", op: "venta", cat: "Parcela", precio: "2.350 UF", meta: "5.000 m² · Acceso expedito · Temuco",
+        img: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=800&q=80",
+        desc: "Parcela con rol propio y acceso expedito, para construir tu proyecto o inversión.",
+        caract: ["5.000 m²", "Rol propio", "Acceso expedito"],
+        ubicacion: "Temuco, Chile",
+        entorno: "Entorno tranquilo, a una distancia cómoda de la ciudad.",
+        cerca: [["🚗", "Centro de Temuco", "20 min en auto"], ["🛒", "Supermercado", "15 min en auto"], ["⛽", "Servicentro", "10 min en auto"], ["🛣️", "Ruta principal", "5 min en auto"]]
+      }
     ];
 
     let opActiva = "", catActiva = "";
@@ -257,7 +346,7 @@
         return;
       }
       grid.innerHTML = lista.map((p) => `
-        <article class="prop-card">
+        <article class="prop-card" data-i="${PROPIEDADES.indexOf(p)}" tabindex="0" role="button" aria-label="Ver detalles de ${p.titulo}">
           <div class="prop-img-wrap">
             <img src="${p.img}" alt="${p.titulo}" loading="lazy" />
             <span class="prop-badge">${p.op === "venta" ? "VENTA" : "ARRIENDO"}</span>
@@ -266,6 +355,7 @@
             <div class="prop-precio">${p.precio}</div>
             <div class="prop-titulo">${p.titulo}</div>
             <div class="prop-meta">${p.meta}</div>
+            <div class="prop-ver">Ver detalles →</div>
           </div>
         </article>`).join("");
 
@@ -307,7 +397,90 @@
       i.addEventListener("input", () => i.parentElement.style.setProperty("--pos", i.value + "%"));
     });
 
+    // ---------- Ventana de detalle de propiedad ----------
+    const modal = document.getElementById("modal");
+    const modalPanel = document.getElementById("modalPanel");
+    const modalBody = document.getElementById("modalBody");
+
+    function mostrar(i) {
+      const p = PROPIEDADES[i];
+      const fotos = p.fotos || [p.img, ...FOTOS_EJEMPLO];
+      const msg = `Hola, quiero más información de: ${p.titulo} (${p.precio}).`;
+      modalBody.innerHTML = `
+        <span class="m-badge">${p.op === "venta" ? "Venta" : "Arriendo"} · ${p.cat}</span>
+        <div class="m-precio">${p.precio}</div>
+        <div class="m-titulo">${p.titulo}</div>
+
+        <h3 class="m-h">Información de la propiedad</h3>
+        <p class="m-txt">${p.desc}</p>
+        <div class="chips">${p.meta.split(" · ").map((m) => `<span class="chip">${m}</span>`).join("")}</div>
+        <ul class="lista-check">${p.caract.map((c) => `<li>${c}</li>`).join("")}</ul>
+
+        <h3 class="m-h">Ubicación y entorno</h3>
+        <iframe class="mapa" title="Mapa de ${p.titulo}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen
+          src="https://www.google.com/maps?q=${encodeURIComponent(p.ubicacion)}&z=15&output=embed"></iframe>
+        <a class="mapa-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.ubicacion)}">📍 ${p.ubicacion} · Abrir en Google Maps</a>
+        <p class="m-txt" style="margin-top:10px">${p.entorno}</p>
+        <ul class="cerca">${p.cerca.map(([ico, nom, dist]) => `<li><span class="c-ico">${ico}</span><span class="c-n">${nom}</span><span class="c-d">${dist}</span></li>`).join("")}</ul>
+        <p class="ejemplo" style="margin-top:8px">Distancias aproximadas</p>
+
+        <h3 class="m-h">Fotos</h3>
+        <div class="fotos-v">${fotos.map((f, n) => `<img src="${f}" alt="${p.titulo} - foto ${n + 1}" loading="lazy" />`).join("")}</div>
+        ${p.fotos ? "" : '<p class="ejemplo" style="margin-top:8px">Fotos de ejemplo</p>'}
+
+        <div class="m-cta">
+          <a class="btn-wsp" target="_blank" rel="noopener" href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}">
+            <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.8 14.2c-.2.7-1.4 1.3-1.9 1.3-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5-4.5-.1-.2-1.2-1.6-1.2-3s.8-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.7 1.2 1.5 1.9 1 .9 1.9 1.2 2.2 1.3.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.3z"/></svg>
+            Contactar por esta propiedad
+          </a>
+        </div>`;
+      modal.classList.add("abierto");
+      modal.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+      modalPanel.scrollTop = 0;
+    }
+
+    function ocultar() {
+      modal.classList.remove("abierto");
+      modal.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+    }
+
+    function abrir(i) {
+      try { history.pushState({ modal: true }, "", "#propiedad-" + i); } catch (e) {}
+      mostrar(i);
+    }
+
+    function cerrar() {
+      if (history.state && history.state.modal) {
+        history.back();
+      } else {
+        try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
+        ocultar();
+      }
+    }
+
+    function revisarHash() {
+      const m = location.hash.match(/^#propiedad-(\d+)$/);
+      if (m && PROPIEDADES[+m[1]]) mostrar(+m[1]); else ocultar();
+    }
+
+    grid.addEventListener("click", (e) => {
+      const c = e.target.closest(".prop-card");
+      if (c && c.dataset.i !== undefined) abrir(+c.dataset.i);
+    });
+    grid.addEventListener("keydown", (e) => {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      const c = e.target.closest(".prop-card");
+      if (c && c.dataset.i !== undefined) { e.preventDefault(); abrir(+c.dataset.i); }
+    });
+    document.getElementById("cerrar").addEventListener("click", cerrar);
+    modal.addEventListener("click", (e) => { if (e.target === modal) cerrar(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && modal.classList.contains("abierto")) cerrar(); });
+    window.addEventListener("popstate", revisarHash);
+
     pintarDestacadas();
+    if (location.hash.startsWith("#propiedad-")) revisarHash();
   </script>
 </body>
 </html>
