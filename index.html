@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Realtor SpA</title>
+  <meta name="claude:search" content="Sitio web inmobiliario de Realtor SpA en Temuco, Chile. Permite filtrar propiedades en venta y arriendo, ver un carrusel de destacadas y contactar por WhatsApp. Diseño limpio en azul y dorado, similar a un portal inmobiliario." />
   <style>
     :root{--azul:#0b2545;--azul-claro:#134074;--dorado:#c6973f;--texto:#1e293b;--suave:#64748b;--borde:#e2e8f0;--fondo:#fff;--gris-suave:#f8fafc}
     *{box-sizing:border-box;margin:0;padding:0}
@@ -68,6 +69,16 @@
     .redes a{color:var(--suave);display:inline-flex}
     .redes a:hover{color:var(--dorado)}
     .redes svg{width:20px;height:20px;fill:currentColor}
+    .ba{position:relative;aspect-ratio:16/10;max-width:520px;margin:0 auto 8px;border-radius:12px;overflow:hidden;border:1px solid var(--borde);box-shadow:0 4px 14px rgba(11,37,69,.1);--pos:50%;user-select:none;-webkit-user-select:none;background:#e2e8f0}
+    .ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+    .ba .antes{clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+    .filtro-ejemplo{filter:grayscale(.7) brightness(.75) contrast(.9)}
+    .ba .linea{position:absolute;top:0;bottom:0;left:var(--pos);width:3px;background:#fff;transform:translateX(-50%);box-shadow:0 0 6px rgba(0,0,0,.4);pointer-events:none}
+    .ba .linea::after{content:"⇄";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:34px;height:34px;border-radius:50%;background:#fff;color:var(--azul);display:grid;place-items:center;font-size:.95rem;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+    .ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+    .ba .etq{position:absolute;top:10px;padding:3px 9px;border-radius:5px;font-size:.68rem;font-weight:800;background:rgba(255,255,255,.95);color:var(--azul);text-transform:uppercase;pointer-events:none}
+    .ba .etq.a{left:10px}.ba .etq.d{right:10px}
+    .ejemplo{font-size:.72rem;color:var(--suave);margin-bottom:6px}
     @media(max-width:760px){.prop-card{flex-basis:78%}.flecha.izq{left:-6px}.flecha.der{right:-6px}}
     @media(max-width:680px){.cat-grid{grid-template-columns:repeat(2,1fr)}.dos-col,.tarjetas-2{grid-template-columns:1fr}}
   </style>
@@ -122,9 +133,16 @@
 
   <section class="bloque" id="captacion">
     <div class="wrap captacion-box">
-      <div class="kicker">¿Necesitas vender o arrendar tu propiedad?</div>
-      <h2>Confiamos en el valor de tu propiedad, nosotros nos encargamos</h2>
-      <p class="sub">Te asesoramos en todo el proceso de comercialización y cierre de contrato</p>
+      <h2>¿Necesitas vender o arrendar tu propiedad?</h2>
+      <p class="sub" style="font-size:1rem">No esperamos a que alguien pase y vea el letrero. Con video aéreo, fotos profesionales y publicidad en portales y redes, llevamos tu propiedad a quienes la están buscando.</p>
+
+      <ul class="lista-check" style="max-width:440px;margin:0 auto 22px;text-align:left">
+        <li>Fotos profesionales y video con dron del entorno</li>
+        <li>Publicidad segmentada en portales y redes sociales</li>
+        <li>Respuesta rápida a cada interesado por WhatsApp</li>
+        <li>Informe para ti con visitas y consultas de tu propiedad</li>
+      </ul>
+
       <a class="btn-wsp wsp" data-msg="Hola, quiero vender o arrendar mi propiedad con Realtor SpA." href="#">
         <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.8 14.2c-.2.7-1.4 1.3-1.9 1.3-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5-4.5-.1-.2-1.2-1.6-1.2-3s.8-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.7 1.2 1.5 1.9 1 .9 1.9 1.2 2.2 1.3.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.3z"/></svg>
         Contactar para vender o arrendar
@@ -132,36 +150,46 @@
     </div>
   </section>
 
-  <section class="bloque" id="servicios">
-    <div class="wrap dos-col">
-      <div>
-        <div class="kicker">Renta Corta</div>
-        <h2>Administración de Renta Corta (Por Días)</h2>
-        <p class="sub" style="margin-bottom:10px">Maximiza la rentabilidad de tu propiedad con ocupación temporal</p>
-        <ul class="lista-check">
-          <li>Gestión integral en plataformas (Airbnb, Booking y más)</li>
-          <li>Coordinación completa de limpieza, lavandería y recepción de huéspedes</li>
-          <li>Optimización de tarifas para maximizar los ingresos mensuales</li>
-        </ul>
-        <a class="btn-wsp wsp" data-msg="Hola, quiero consultar por la administración de renta corta." href="#">
-          <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.8 14.2c-.2.7-1.4 1.3-1.9 1.3-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5-4.5-.1-.2-1.2-1.6-1.2-3s.8-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.7 1.2 1.5 1.9 1 .9 1.9 1.2 2.2 1.3.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.3z"/></svg>
-          Consultar Renta Corta
-        </a>
+  <section class="bloque centro" id="servicios">
+    <div class="wrap" style="max-width:780px">
+      <div class="kicker">Gestión Integral</div>
+      <h2>Tu propiedad lista para vender o arrendar</h2>
+      <p class="sub">Si tu propiedad lo necesita, te ofrecemos prepararla antes de publicarla. Y en arriendos, gestionamos las reparaciones con cargo a la garantía.</p>
+      <!-- Reemplaza ambas fotos por las reales (antes y después) y borra la clase "filtro-ejemplo" y la línea "Fotos de ejemplo" -->
+      <div class="ba" id="ba">
+        <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=1000&q=80" alt="Propiedad después de la preparación" />
+        <img class="antes filtro-ejemplo" src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=1000&q=80" alt="Propiedad antes de la preparación" />
+        <span class="etq a">Antes</span><span class="etq d">Después</span>
+        <div class="linea"></div>
+        <input type="range" min="0" max="100" value="50" aria-label="Deslizar para comparar antes y después" />
       </div>
-      <div>
-        <img src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=900&q=80" alt="Administración de Renta Corta" class="foto-servicio" />
+      <p class="ejemplo">Fotos de ejemplo</p>
+      <div class="tarjetas-2">
+        <div class="card-mini"><strong>🔧 Preparación previa</strong><span>Si tu propiedad lo necesita, te asesoramos y coordinamos los arreglos (pintura, reparaciones menores y presentación de la propiedad) para vender o arrendar mejor. Lo acordamos contigo según cada caso.</span></div>
+        <div class="card-mini"><strong>🛡️ Respaldo en arriendo</strong><span>Gestionamos las reparaciones con cargo a la garantía, para que recibas tu propiedad en las mismas condiciones en que la entregaste.</span></div>
       </div>
     </div>
   </section>
 
-  <section class="bloque centro">
-    <div class="wrap" style="max-width:780px">
-      <div class="kicker">Gestión Integral</div>
-      <h2>Gestión Integral · Puesta a Punto</h2>
-      <p class="sub">Preparamos tu propiedad y resolvemos reparaciones con cargo a la garantía</p>
-      <div class="tarjetas-2">
-        <div class="card-mini"><strong>🏠 Preparación para Venta o Arriendo</strong><span>Home staging, pintura, reparaciones menores y puesta a punto para vender o arrendar más rápido.</span></div>
-        <div class="card-mini"><strong>🛠️ Arreglos por Uso de Garantía</strong><span>Liquidación técnica, reparaciones inmediatas y mantención profesional para resguardar tu inversión.</span></div>
+  <section class="bloque" id="renta-corta">
+    <div class="wrap dos-col">
+      <div>
+        <div class="kicker">Renta Corta</div>
+        <h2>¿Tu propiedad podría rendir más arrendándola por días?</h2>
+        <p class="sub" style="margin-bottom:10px">La renta corta es arrendar tu propiedad por noches o semanas, como en Airbnb o Booking, en lugar de un contrato mensual. Evaluamos si la tuya tiene potencial y, si lo tiene, nos encargamos de todo.</p>
+        <ul class="lista-check">
+          <li>Publicación y gestión en Airbnb, Booking y otras plataformas</li>
+          <li>Atención y recepción de huéspedes</li>
+          <li>Limpieza y lavandería entre cada estadía</li>
+          <li>Ajuste de tarifas según temporada y demanda</li>
+        </ul>
+        <a class="btn-wsp wsp" data-msg="Hola, quiero evaluar si mi propiedad tiene potencial para renta corta." href="#">
+          <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.8 14.2c-.2.7-1.4 1.3-1.9 1.3-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5-4.5-.1-.2-1.2-1.6-1.2-3s.8-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.7 1.2 1.5 1.9 1 .9 1.9 1.2 2.2 1.3.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.3z"/></svg>
+          Evaluar mi propiedad
+        </a>
+      </div>
+      <div>
+        <img src="https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=900&q=80" alt="Departamento tipo studio para renta corta" class="foto-servicio" />
       </div>
     </div>
   </section>
@@ -273,6 +301,10 @@
         document.querySelectorAll(".cat-btn").forEach((b) => b.classList.toggle("activo", b.dataset.cat === catActiva));
         pintarDestacadas();
       });
+    });
+
+    document.querySelectorAll(".ba input").forEach((i) => {
+      i.addEventListener("input", () => i.parentElement.style.setProperty("--pos", i.value + "%"));
     });
 
     pintarDestacadas();
