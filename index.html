@@ -110,6 +110,9 @@
     .c-ico{font-size:1.1rem}
     .c-n{flex:1}
     .c-d{color:var(--suave);font-size:.8rem;white-space:nowrap}
+    .m-sh{font-size:.9rem;color:var(--azul);margin:18px 0 8px}
+    .video-wrap{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;border:1px solid var(--borde);background:#000}
+    .video-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
     @media(max-width:760px){.prop-card{flex-basis:78%}.flecha.izq{left:-6px}.flecha.der{right:-6px}}
     @media(min-width:760px){.modal-panel{inset:24px auto 24px 50%;width:700px;transform:translateX(-50%);border-radius:14px}}
     @media(max-width:680px){.cat-grid{grid-template-columns:repeat(2,1fr)}.dos-col,.tarjetas-2{grid-template-columns:1fr}}
@@ -260,6 +263,9 @@
       "https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=1000&q=80"
     ];
 
+    // Acepta links de YouTube en cualquier formato (youtu.be, watch?v=, shorts, embed)
+    const ytId = (u) => { const m = (u || "").match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/); return m ? m[1] : null; };
+
     const PROPIEDADES = [
       {
         titulo: "Casa Sector El Carmen", op: "venta", cat: "Casa", precio: "4.200 UF", meta: "3 Dorm. · 2 Baños · Temuco",
@@ -267,6 +273,7 @@
         desc: "Casa familiar en un sector residencial de Temuco, con espacios luminosos y buena conectividad.",
         caract: ["Living-comedor amplio", "Cocina independiente", "Estacionamiento", "Patio"],
         ubicacion: "El Carmen, Temuco, Chile",
+        video: "https://youtu.be/UEYgnQmd_uc",
         entorno: "Sector residencial tranquilo, con buen acceso a avenidas principales.",
         cerca: [["🛒", "Supermercado", "5 min en auto"], ["🏬", "Centro comercial", "12 min en auto"], ["🏫", "Colegios", "5 min en auto"], ["🌳", "Áreas verdes", "8 min a pie"]]
       },
@@ -429,6 +436,8 @@
         <iframe class="mapa" title="Mapa de ${p.titulo}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen
           src="https://www.google.com/maps?q=${encodeURIComponent(p.ubicacion)}&z=15&output=embed"></iframe>
         <a class="mapa-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.ubicacion)}">📍 ${p.ubicacion} · Abrir en Google Maps</a>
+        ${ytId(p.video) ? `<h4 class="m-sh">Vista aérea del sector</h4>
+        <div class="video-wrap"><iframe src="https://www.youtube.com/embed/${ytId(p.video)}?rel=0" title="Video del sector de ${p.titulo}" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>` : ""}
         <p class="m-txt" style="margin-top:10px">${p.entorno}</p>
         <ul class="cerca">${p.cerca.map(([ico, nom, dist]) => `<li><span class="c-ico">${ico}</span><span class="c-n">${nom}</span><span class="c-d">${dist}</span></li>`).join("")}</ul>
         <p class="ejemplo" style="margin-top:8px">Distancias aproximadas</p>
