@@ -100,7 +100,7 @@
     .chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
     .chip{border:1px solid var(--borde);border-radius:20px;padding:5px 12px;font-size:.82rem;background:var(--gris-suave)}
     .fotos-v{display:grid;gap:12px}
-    .fotos-v img{width:100%;height:auto;display:block;border-radius:10px;border:1px solid var(--borde);background:#e2e8f0}
+    .fotos-v img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;border-radius:10px;border:1px solid var(--borde);background:#e2e8f0}
     .m-cta{text-align:center;margin-top:24px}
     .mapa{width:100%;height:260px;border:1px solid var(--borde);border-radius:12px;display:block;background:#e2e8f0}
     .mapa-link{display:inline-block;margin-top:8px;font-size:.84rem;font-weight:600;color:var(--azul);text-decoration:none}
@@ -121,7 +121,7 @@
 <body>
   <header>
     <div class="wrap">
-      <img src="file_00000000aebc820eace43edb29d545e2.png" alt="Realtor SpA" class="logo-img" />
+      <img src="file_00000000aebc820eace43edb29d545e2.png" alt="Realtor SpA" class="logo-img" decoding="async" />
       <nav>
         <a href="#buscar">Inicio</a>
         <a href="#servicios">Servicios</a>
@@ -192,8 +192,8 @@
       <p class="sub">Si tu propiedad lo necesita, te ofrecemos prepararla antes de publicarla. Y en arriendos, gestionamos las reparaciones con cargo a la garantía.</p>
       <!-- Reemplaza ambas fotos por las reales (antes y después) y borra la clase "filtro-ejemplo" y la línea "Fotos de ejemplo" -->
       <div class="ba" id="ba">
-        <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=1000&q=80" alt="Propiedad después de la preparación" />
-        <img class="antes filtro-ejemplo" src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=1000&q=80" alt="Propiedad antes de la preparación" />
+        <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=1000&q=80" alt="Propiedad después de la preparación" loading="lazy" decoding="async" />
+        <img class="antes filtro-ejemplo" src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=1000&q=80" alt="Propiedad antes de la preparación" loading="lazy" decoding="async" />
         <span class="etq a">Antes</span><span class="etq d">Después</span>
         <div class="linea"></div>
         <input type="range" min="0" max="100" value="50" aria-label="Deslizar para comparar antes y después" />
@@ -224,7 +224,7 @@
         </a>
       </div>
       <div>
-        <img src="https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=900&q=80" alt="Departamento tipo studio para renta corta" class="foto-servicio" />
+        <img src="https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=900&q=80" alt="Departamento tipo studio para renta corta" class="foto-servicio" loading="lazy" decoding="async" />
       </div>
     </div>
   </section>
@@ -242,7 +242,7 @@
 
   <div class="modal" id="modal" aria-hidden="true">
     <div class="modal-panel" id="modalPanel" role="dialog" aria-modal="true" aria-label="Detalle de la propiedad">
-      <div class="modal-top"><button type="button" class="volver" id="cerrar">← Volver</button><img class="modal-logo" src="file_00000000aebc820eace43edb29d545e2.png" alt="Realtor SpA" /><span></span></div>
+      <div class="modal-top"><button type="button" class="volver" id="cerrar">← Volver</button><img class="modal-logo" src="file_00000000aebc820eace43edb29d545e2.png" alt="Realtor SpA" decoding="async" /><span></span></div>
       <div class="modal-body" id="modalBody"></div>
     </div>
   </div>
@@ -257,6 +257,7 @@
     });
 
     // Fotos de ejemplo. Para cada propiedad real agrega:  fotos: ["url1", "url2", ...]
+    // Opcionalmente puedes agregar fotosMovil: ["url_movil_1", "url_movil_2", ...] si generas versiones más livianas para celular
     const FOTOS_EJEMPLO = [
       "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=1000&q=80",
       "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=1000&q=80",
@@ -357,10 +358,10 @@
         dots.innerHTML = "";
         return;
       }
-      grid.innerHTML = lista.map((p) => `
+      grid.innerHTML = lista.map((p, idx) => `
         <article class="prop-card" data-i="${PROPIEDADES.indexOf(p)}" tabindex="0" role="button" aria-label="Ver detalles de ${p.titulo}">
           <div class="prop-img-wrap">
-            <img src="${p.img}" alt="${p.titulo}" loading="lazy" />
+            <img src="${p.img}" alt="${p.titulo}" width="400" height="250" ${idx < 3 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" />
             <span class="prop-badge">${p.op === "venta" ? "VENTA" : "ARRIENDO"}</span>
           </div>
           <div class="prop-body">
@@ -414,13 +415,19 @@
     const modalPanel = document.getElementById("modalPanel");
     const modalBody = document.getElementById("modalBody");
 
+    function renderFotoGaleria(f, altTexto, fotoMovil) {
+      const srcsetAttr = fotoMovil ? ` srcset="${fotoMovil} 800w, ${f} 1600w" sizes="(max-width: 760px) 92vw, 644px"` : "";
+      return `<img src="${f}"${srcsetAttr} alt="${altTexto}" width="1200" height="750" loading="lazy" decoding="async" />`;
+    }
+
     function mostrar(i) {
       const p = PROPIEDADES[i];
       const fotos = p.fotos || [p.img, ...FOTOS_EJEMPLO];
+      const fotosMovil = Array.isArray(p.fotosMovil) ? p.fotosMovil : [];
       const msg = `Hola, quiero más información de: ${p.titulo} (${p.precio}).`;
       modalBody.innerHTML = `
         <div class="hero" id="heroFoto" role="button" tabindex="0" aria-label="Ver todas las fotos">
-          <img src="${p.img}" alt="${p.titulo}" />
+          <img src="${p.img}" alt="${p.titulo}" width="1200" height="750" fetchpriority="high" decoding="async" />
           <span class="hero-btn">📷 Ver fotos ↓</span>
         </div>
         <span class="m-badge">${p.op === "venta" ? "Venta" : "Arriendo"} · ${p.cat}</span>
@@ -443,7 +450,7 @@
         <p class="ejemplo" style="margin-top:8px">Distancias aproximadas</p>
 
         <h3 class="m-h" id="fotosInicio">Fotos</h3>
-        <div class="fotos-v">${fotos.map((f, n) => `<img src="${f}" alt="${p.titulo} - foto ${n + 1}" loading="lazy" />`).join("")}</div>
+        <div class="fotos-v">${fotos.map((f, n) => renderFotoGaleria(f, `${p.titulo} - foto ${n + 1}`, fotosMovil[n])).join("")}</div>
         ${p.fotos ? "" : '<p class="ejemplo" style="margin-top:8px">Fotos de ejemplo</p>'}
 
         <div class="m-cta">
