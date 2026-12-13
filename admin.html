@@ -45,6 +45,15 @@ small{color:var(--suave);font-size:.74rem}
 label.chk{display:flex;gap:10px;align-items:center;margin-top:14px;padding:10px 12px;border:1px solid #fde68a;background:#fffbeb;border-radius:8px;font-size:.9rem;cursor:pointer}
 label.chk input{width:auto;margin:0}
 .estrella{color:var(--dorado)}
+/* Iconos junto a los campos y casillas de características */
+.lic{display:flex;align-items:center;gap:6px}
+.lic svg,.x svg{width:18px;height:18px;flex:none;stroke:var(--azul);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.xgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:6px}
+.x{display:flex;align-items:center;gap:8px;margin:0;padding:9px 10px;border:1px solid var(--borde);border-radius:8px;background:#fff;font-size:.82rem;font-weight:500;color:var(--texto);cursor:pointer}
+.x input{width:auto;margin:0;padding:0;flex:none}
+.x span{flex:1;min-width:0}
+.x:has(input:checked){border-color:var(--dorado);background:#fffbeb}
+@media(min-width:600px){.xgrid{grid-template-columns:repeat(3,1fr)}}
 #msg{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--azul);color:#fff;padding:10px 18px;border-radius:8px;font-size:.86rem;display:none;z-index:10;max-width:90%;text-align:center}
 @media(max-width:600px){.fila{grid-template-columns:1fr}.fila3{grid-template-columns:1fr 1fr}.item{flex-wrap:wrap}.item .bt{width:100%;justify-content:flex-start}}
 </style>
@@ -85,17 +94,23 @@ label.chk input{width:auto;margin:0}
     </div>
     <label class="chk"><input type="checkbox" id="destacada"> ⭐ Destacada en portada (aparece en el carrusel)</label>
 
-    <label>Características (se muestran en casilleros; deja vacío lo que no aplique)</label>
+    <label>Características principales (se muestran en casilleros con icono; deja vacío lo que no aplique)</label>
     <div class="fila3">
-      <div><label>Dormitorios</label><input id="dorm" inputmode="numeric" placeholder="3"></div>
-      <div><label>Baños</label><input id="banos" inputmode="numeric" placeholder="2"></div>
-      <div><label>m² totales</label><input id="m2" inputmode="decimal" placeholder="120"></div>
-      <div><label>m² construidos</label><input id="m2c" inputmode="decimal" placeholder="85"></div>
-      <div><label>Estacionamientos</label><input id="estac" inputmode="numeric" placeholder="1"></div>
-      <div><label>Bodegas</label><input id="bodega" inputmode="numeric" placeholder="1"></div>
-      <div><label>Piso</label><input id="piso" placeholder="8"></div>
+      <div><label class="lic" data-ic="dorm">Dormitorios</label><input id="dorm" inputmode="numeric" placeholder="3"></div>
+      <div><label class="lic" data-ic="banos">Baños</label><input id="banos" inputmode="numeric" placeholder="2"></div>
+      <div><label class="lic" data-ic="area">m² totales</label><input id="m2" inputmode="decimal" placeholder="120"></div>
+      <div><label class="lic" data-ic="area">m² construidos</label><input id="m2c" inputmode="decimal" placeholder="85"></div>
+      <div><label class="lic" data-ic="auto">Estacionamientos</label><input id="estac" inputmode="numeric" placeholder="1"></div>
+      <div><label class="lic" data-ic="caja">Bodegas</label><input id="bodega" inputmode="numeric" placeholder="1"></div>
+      <div><label class="lic" data-ic="edif">Piso</label><input id="piso" placeholder="8"></div>
     </div>
     <small>Usa solo números (en m² el punto es de miles: 5.000). El sitio escribe solo "2 Dormitorios", "1 Baño", etc.</small>
+
+    <label>Más características (marca las que apliquen)</label>
+    <div class="xgrid" id="xgrid"></div>
+    <label>Otras características (texto libre, una por línea)</label>
+    <textarea id="otras" style="min-height:60px" placeholder="Cocina independiente"></textarea>
+    <small>Las que escribas aquí se muestran con un icono de visto.</small>
 
     <label>Resumen para la tarjeta (opcional)</label>
     <input id="meta" placeholder="3 dorm · 2 baños · 120 m²">
@@ -125,6 +140,7 @@ label.chk input{width:auto;margin:0}
   </div>
 </div>
 <div id="msg"></div>
+<script src="iconos.js"></script>
 <script src="propiedades.js"></script>
 
 <script>
@@ -133,6 +149,10 @@ const KEY="realtor_propiedades",KEYMAX="realtor_max_destacadas";
 let props=[],editando=-1,MAX=6;
 const $=id=>document.getElementById(id);
 $("cat").innerHTML=CATS.map(c=>`<option>${c}</option>`).join("");
+
+// Iconos junto a los campos principales y casillas de características
+document.querySelectorAll("[data-ic]").forEach(l=>l.insertAdjacentHTML("afterbegin",ICON_BASE[l.dataset.ic]||""));
+$("xgrid").innerHTML=CARACTERISTICAS.map(c=>`<label class="x"><input type="checkbox" value="${c.k}">${c.i}<span>${c.t}</span></label>`).join("");
 
 try{props=JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){props=[]}
 const delSitio=()=>typeof PROPIEDADES!=="undefined"&&Array.isArray(PROPIEDADES)?JSON.parse(JSON.stringify(PROPIEDADES)):null;
@@ -190,9 +210,11 @@ $("maxDest").addEventListener("change",()=>{
 });
 
 const CAMPOS=["op","cat","titulo","precio","meta","desc","ubicacion","video","entorno","img","dorm","banos","m2","m2c","estac","bodega","piso"];
+const marcas=()=>document.querySelectorAll("#xgrid input");
 function limpiar(){
   CAMPOS.forEach(c=>{$(c).value=c==="op"?"venta":c==="cat"?CATS[0]:""});
-  ["cerca","fotos"].forEach(c=>$(c).value="");
+  ["cerca","fotos","otras"].forEach(c=>$(c).value="");
+  marcas().forEach(x=>x.checked=false);
   $("destacada").checked=false;
   editando=-1;$("formTitulo").textContent="Nueva propiedad";
 }
@@ -200,6 +222,11 @@ function cargar(i){
   const p=props[i];editando=i;
   CAMPOS.forEach(c=>$(c).value=String(p[c]??""));
   $("destacada").checked=!!p.destacada;
+  // Características: las conocidas se marcan; el resto queda como texto libre
+  const marc=new Set(),otras=[];
+  (p.caract||[]).forEach(c=>{const s=String(c).trim();if(!s)return;const f=buscarCaract(s);if(f)marc.add(f.k);else otras.push(s)});
+  marcas().forEach(x=>x.checked=marc.has(x.value));
+  $("otras").value=otras.join("\n");
   $("cerca").value=(p.cerca||[]).map(x=>x.join(" | ")).join("\n");
   $("fotos").value=(p.fotos||[]).join("\n");
   $("formTitulo").textContent="Editando: "+p.titulo;
@@ -213,6 +240,8 @@ $("guardar").addEventListener("click",()=>{
     if(contarDest(editando)>=MAX){aviso("Ya tienes "+MAX+" destacadas. Desmarca otra primero.");return}
     p.destacada=true;
   }
+  const car=[...document.querySelectorAll("#xgrid input:checked")].map(x=>x.value).concat(lineas($("otras").value));
+  if(car.length)p.caract=car;
   p.cerca=lineas($("cerca").value).map(l=>{const [a,b,c]=l.split("|").map(x=>x.trim());return [a||"📍",b||"",c||""]}).filter(x=>x[1]);
   const f=lineas($("fotos").value);
   if(f.length)p.fotos=f;
