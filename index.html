@@ -64,25 +64,23 @@
     .lista-check{list-style:none;margin:12px 0 18px;display:grid;gap:7px;font-size:.88rem}
     .lista-check li::before{content:"✓ ";color:var(--dorado);font-weight:700}
     .foto-servicio{width:100%;height:210px;object-fit:cover;border-radius:12px;border:1px solid var(--borde);box-shadow:0 4px 14px rgba(11,37,69,.1)}
-    .tarjetas-2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px;text-align:left}
+    .tarjetas-3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:6px;text-align:left}
     .card-mini{border:1px solid var(--borde);border-radius:10px;padding:16px;background:#fff;box-shadow:0 2px 8px rgba(11,37,69,.04)}
-    .card-mini strong{display:block;color:var(--azul);font-size:.92rem;margin-bottom:4px}
-    .card-mini span{font-size:.82rem;color:var(--suave)}
+    .card-mini strong{display:block;color:var(--azul);font-size:.95rem;margin-bottom:6px}
+    .card-mini span{font-size:.84rem;color:var(--suave);display:block}
     footer{text-align:center;padding:28px 18px;font-size:.82rem;color:var(--suave);background:var(--gris-suave)}
     .footer-marca{font-family:var(--serif);font-weight:700;color:var(--azul);letter-spacing:.08em;margin-bottom:4px;font-size:1rem}
     .redes{display:flex;justify-content:center;gap:16px;margin:10px 0}
     .redes a{color:var(--suave);display:inline-flex}
     .redes a:hover{color:var(--dorado)}
     .redes svg{width:20px;height:20px;fill:currentColor}
-    .ba{position:relative;aspect-ratio:16/10;max-width:520px;margin:0 auto 8px;border-radius:12px;overflow:hidden;border:1px solid var(--borde);box-shadow:0 4px 14px rgba(11,37,69,.1);--pos:50%;user-select:none;-webkit-user-select:none;background:#e2e8f0}
-    .ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-    .ba .antes{clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
-    .filtro-ejemplo{filter:grayscale(.7) brightness(.75) contrast(.9)}
-    .ba .linea{position:absolute;top:0;bottom:0;left:var(--pos);width:3px;background:#fff;transform:translateX(-50%);box-shadow:0 0 6px rgba(0,0,0,.4);pointer-events:none}
-    .ba .linea::after{content:"⇄";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:34px;height:34px;border-radius:50%;background:#fff;color:var(--azul);display:grid;place-items:center;font-size:.95rem;box-shadow:0 2px 8px rgba(0,0,0,.3)}
-    .ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
-    .ba .etq{position:absolute;top:10px;padding:3px 9px;border-radius:5px;font-size:.68rem;font-weight:800;background:rgba(255,255,255,.95);color:var(--azul);text-transform:uppercase;pointer-events:none}
-    .ba .etq.a{left:10px}.ba .etq.d{right:10px}
+    /* Foto dividida: antes / después (fija) */
+    .split{position:relative;display:grid;grid-template-columns:1fr 1fr;aspect-ratio:16/10;max-width:520px;margin:0 auto 22px;border-radius:12px;overflow:hidden;border:1px solid var(--borde);box-shadow:0 4px 14px rgba(11,37,69,.1);background:#e2e8f0}
+    .split::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:3px;background:#fff;transform:translateX(-50%);box-shadow:0 0 6px rgba(0,0,0,.35);z-index:3}
+    .mitad{position:relative;display:grid;place-items:center;background:#e2e8f0;overflow:hidden}
+    .mitad .ph{font-size:.8rem;font-weight:600;color:var(--suave)}
+    .mitad img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+    .mitad .etq{position:absolute;top:10px;left:10px;z-index:2;padding:3px 9px;border-radius:5px;font-size:.68rem;font-weight:800;background:rgba(255,255,255,.95);color:var(--azul);text-transform:uppercase}
     .ejemplo{font-size:.72rem;color:var(--suave);margin-bottom:6px}
     .modal{display:none;position:fixed;inset:0;z-index:100;background:rgba(11,37,69,.55)}
     .modal.abierto{display:block}
@@ -144,7 +142,7 @@
     @media (prefers-reduced-motion:reduce){img.fade{transition:none}}
     @media(max-width:760px){.prop-card{flex-basis:78%}.flecha.izq{left:-6px}.flecha.der{right:-6px}}
     @media(min-width:760px){.modal-panel{inset:24px auto 24px 50%;width:700px;transform:translateX(-50%);border-radius:14px}}
-    @media(max-width:680px){.cat-grid{grid-template-columns:repeat(2,1fr)}.dos-col,.tarjetas-2{grid-template-columns:1fr}}
+    @media(max-width:680px){.cat-grid{grid-template-columns:repeat(2,1fr)}.dos-col,.tarjetas-3{grid-template-columns:1fr}}
   </style>
 </head>
 <body>
@@ -215,22 +213,29 @@
   </section>
 
   <section class="bloque centro" id="servicios">
-    <div class="wrap" style="max-width:780px">
-      <div class="kicker">Gestión Integral</div>
-      <h2>Tu propiedad lista para vender o arrendar</h2>
-      <p class="sub">Si tu propiedad lo necesita, te ofrecemos prepararla antes de publicarla. Y en arriendos, gestionamos las reparaciones con cargo a la garantía.</p>
-      <!-- Reemplaza ambas fotos por las reales (antes y después) y borra la clase "filtro-ejemplo" y la línea "Fotos de ejemplo" -->
-      <div class="ba" id="ba">
-        <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=1000&q=80" alt="Propiedad después de la preparación" />
-        <img class="antes filtro-ejemplo" src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=1000&q=80" alt="Propiedad antes de la preparación" />
-        <span class="etq a">Antes</span><span class="etq d">Después</span>
-        <div class="linea"></div>
-        <input type="range" min="0" max="100" value="50" aria-label="Deslizar para comparar antes y después" />
+    <div class="wrap" style="max-width:860px">
+      <div class="kicker">Servicios adicionales</div>
+      <h2>Todo lo que tu propiedad puede necesitar</h2>
+      <p class="sub">Además de vender o arrendar tu propiedad, te ofrecemos servicios opcionales. Tú eliges cuáles necesitas.</p>
+
+      <!-- Fotos: sube bano-antes.webp y bano-despues.webp a la carpeta fotos/servicios/ -->
+      <div class="split" role="img" aria-label="Baño antes y después de la preparación">
+        <div class="mitad">
+          <span class="ph">Foto del antes</span>
+          <img class="fade" src="fotos/servicios/bano-antes.webp" alt="Baño antes de la preparación" loading="lazy" onload="this.classList.add('ok')" onerror="this.style.display='none'" />
+          <span class="etq">Antes</span>
+        </div>
+        <div class="mitad">
+          <span class="ph">Foto del después</span>
+          <img class="fade" src="fotos/servicios/bano-despues.webp" alt="Baño después de la preparación" loading="lazy" onload="this.classList.add('ok')" onerror="this.style.display='none'" />
+          <span class="etq">Después</span>
+        </div>
       </div>
-      <p class="ejemplo">Fotos de ejemplo</p>
-      <div class="tarjetas-2">
-        <div class="card-mini"><strong>🔧 Preparación previa</strong><span>Si tu propiedad lo necesita, te asesoramos y coordinamos los arreglos (pintura, reparaciones menores y presentación de la propiedad) para vender o arrendar mejor. Lo acordamos contigo según cada caso.</span></div>
-        <div class="card-mini"><strong>🛡️ Respaldo en arriendo</strong><span>Gestionamos las reparaciones con cargo a la garantía, para que recibas tu propiedad en las mismas condiciones en que la entregaste.</span></div>
+
+      <div class="tarjetas-3">
+        <div class="card-mini"><strong>🔧 Preparación previa</strong><span>Antes de publicar, te asesoramos y coordinamos los arreglos que tu propiedad necesite, como pintura, reparaciones menores y presentación, para venderla o arrendarla mejor. Lo acordamos contigo según cada caso.</span></div>
+        <div class="card-mini"><strong>🏠 Administración de arriendo</strong><span>Cobramos la renta cada mes y te la depositamos. Si el arrendatario se atrasa, lo contactamos y hacemos seguimiento hasta regularizar el pago. Si durante el arriendo la propiedad necesita alguna reparación, la coordinamos.</span></div>
+        <div class="card-mini"><strong>🛡️ Garantía de arriendo</strong><span>Al terminar el arriendo, gestionamos las reparaciones de los daños con cargo a la garantía, para que recibas tu propiedad en las mismas condiciones en que la entregaste.</span></div>
       </div>
     </div>
   </section>
@@ -282,7 +287,7 @@
     <div class="gal-lista" id="galLista"></div>
   </div>
 
-  <script src="propiedades.js?v=3"></script>
+  <script src="propiedades.js?v=4"></script>
   <script>
     // ⚠️ Cambia por tu número real de WhatsApp (código país + número, sin + ni espacios)
     const WHATSAPP = "56900000000";
@@ -304,6 +309,8 @@
     const FADE = `onload="this.classList.add('ok')" onerror="this.classList.add('ok')"`;
 
     let opActiva = "", catActiva = "";
+    // Máximo de destacadas en portada (lo define el admin dentro de propiedades.js)
+    const MAX_PORTADA = typeof MAX_DESTACADAS !== "undefined" ? MAX_DESTACADAS : 6;
     const grid = $("gridDestacadas");
     const dots = $("dots");
 
@@ -322,7 +329,8 @@
       let lista = PROPIEDADES.filter((p) => (!opActiva || p.op === opActiva) && (!catActiva || p.cat === catActiva));
 
       if (!opActiva && !catActiva) {
-        lista = PROPIEDADES.slice();
+        lista = PROPIEDADES.filter((p) => p.destacada).slice(0, MAX_PORTADA);
+        if (!lista.length) lista = PROPIEDADES.slice(0, MAX_PORTADA);
         titulo.textContent = "Propiedades Destacadas";
         sub.textContent = "Selección inicial de propiedades en venta y arriendo";
       } else {
@@ -385,10 +393,6 @@
       });
     });
 
-    document.querySelectorAll(".ba input").forEach((i) => {
-      i.addEventListener("input", () => i.parentElement.style.setProperty("--pos", i.value + "%"));
-    });
-
     // ---------- Ventana de detalle de propiedad ----------
     const modal = $("modal");
     const modalPanel = $("modalPanel");
@@ -438,14 +442,16 @@
       pAct = p;
       const lista = (p.fotos && p.fotos.length ? p.fotos : [p.img, ...FOTOS_EJEMPLO]).map(parseFoto);
 
-      // Agrupar fotos por categoría (Cocina y Cocina 2 quedan juntas)
+      // Agrupar fotos por nombre (distingue mayúsculas): Cocina 1, Cocina 2 → "Cocina"
       const grupos = [];
       lista.forEach((f) => {
-        f.g = f.g || f.n.replace(/\s*\d+$/, "") || "Fotos";
+        f.g = f.g || f.n.replace(/\s*\d+$/, "").trim() || "Fotos";
         let x = grupos.find((y) => y.g === f.g);
         if (!x) { x = { g: f.g, fs: [] }; grupos.push(x); }
+        f.num = +((f.n.match(/(\d+)$/) || [])[1] || 1);
         x.fs.push(f);
       });
+      grupos.forEach((x) => x.fs.sort((a, b) => a.num - b.num));
       // La pestaña "Todas" va primero; las categorías después
       gruposAct = [{ g: "Todas", fs: lista }, ...grupos];
 
