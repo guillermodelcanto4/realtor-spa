@@ -1,4 +1,3 @@
-
 const PROPIEDADES = [
   {
     titulo: "Casa Sector El Carmen", op: "venta", cat: "Casa", precio: "4.200 UF", meta: "3 Dorm. · 2 Baños · Temuco",
