@@ -1,233 +1,214 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="robots" content="noindex,nofollow" />
-  <title>Administrar propiedades · Realtor SpA</title>
-  <style>
-    :root{--azul:#0b2545;--azul-claro:#134074;--dorado:#c6973f;--texto:#1e293b;--suave:#64748b;--borde:#e2e8f0;--gris:#f8fafc}
-    *{box-sizing:border-box;margin:0;padding:0}
-    body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--gris);color:var(--texto);line-height:1.5;padding-bottom:40px}
-    .top{background:#fff;border-bottom:1px solid var(--borde);padding:14px 16px;position:sticky;top:0;z-index:5}
-    .top h1{font-size:1.05rem;color:var(--azul)}
-    .wrap{max-width:640px;margin:0 auto;padding:16px}
-    .card{background:#fff;border:1px solid var(--borde);border-radius:12px;padding:16px;margin-bottom:16px}
-    h2{font-size:1rem;color:var(--azul);margin-bottom:10px}
-    label{display:block;font-size:.8rem;font-weight:600;margin:12px 0 4px}
-    .hint{font-size:.74rem;color:var(--suave);font-weight:400}
-    input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--borde);border-radius:8px;font:inherit;font-size:.9rem;background:#fff;color:var(--texto)}
-    textarea{min-height:84px;resize:vertical}
-    .fila{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-    .btn{border:none;border-radius:8px;padding:11px 16px;font-weight:600;font-size:.88rem;cursor:pointer;background:var(--azul);color:#fff}
-    .btn:hover{background:var(--azul-claro)}
-    .btn.sec{background:#fff;color:var(--azul);border:1px solid var(--borde)}
-    .btn.rojo{background:#fff;color:#b91c1c;border:1px solid #fecaca}
-    .btn.sm{padding:6px 10px;font-size:.78rem}
-    .acciones{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
-    .item{display:flex;gap:10px;align-items:center;border:1px solid var(--borde);border-radius:10px;padding:8px;margin-bottom:8px}
-    .item img{width:64px;height:48px;object-fit:cover;border-radius:6px;background:#e2e8f0;flex:none}
-    .item .info{flex:1;min-width:0}
-    .item .t{font-weight:700;font-size:.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-    .item .s{font-size:.76rem;color:var(--suave)}
-    .item .bt{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;max-width:130px}
-    .msg{font-size:.84rem;font-weight:600;color:#15803d;margin-top:10px;min-height:1.2em}
-    .pasos{font-size:.84rem;color:var(--suave);padding-left:18px;display:grid;gap:4px}
-    #prev{max-width:160px;border-radius:8px;margin-top:8px;display:none}
-    code{background:var(--gris);border:1px solid var(--borde);border-radius:4px;padding:0 4px;font-size:.8rem}
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex,nofollow" />
+<title>Admin · Realtor SpA</title>
+<style>
+:root{--azul:#0b2545;--azul-claro:#134074;--dorado:#c6973f;--texto:#1e293b;--suave:#64748b;--borde:#e2e8f0;--gris:#f8fafc}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--gris);color:var(--texto);line-height:1.45}
+header{background:var(--azul);color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;position:sticky;top:0;z-index:5}
+header h1{font-size:1.05rem}
+.wrap{max-width:860px;margin:0 auto;padding:18px}
+.card{background:#fff;border:1px solid var(--borde);border-radius:12px;padding:16px;margin-bottom:16px;box-shadow:0 2px 8px rgba(11,37,69,.05)}
+h2{color:var(--azul);font-size:1.05rem;margin-bottom:10px}
+label{display:block;font-size:.8rem;font-weight:600;color:var(--azul);margin:10px 0 4px}
+input,select,textarea{width:100%;padding:9px 10px;border:1px solid var(--borde);border-radius:8px;font:inherit;font-size:.9rem;background:#fff}
+textarea{min-height:80px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--dorado);border-color:var(--dorado)}
+.fila{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+small{color:var(--suave);font-size:.74rem}
+.btn{border:none;border-radius:8px;padding:9px 16px;font-weight:600;font-size:.86rem;cursor:pointer;background:var(--azul);color:#fff}
+.btn:hover{background:var(--azul-claro)}
+.btn.sec{background:#fff;color:var(--azul);border:1px solid var(--borde)}
+.btn.sec:hover{background:#f0f6ff}
+.btn.oro{background:var(--dorado)}
+.btn.rojo{background:#fff;color:#b91c1c;border:1px solid #fecaca}
+.acciones{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.item{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--borde)}
+.item:last-child{border:none}
+.item img{width:64px;height:48px;object-fit:cover;border-radius:6px;background:#e2e8f0;flex:none}
+.item .info{flex:1;min-width:0}
+.item .t{font-weight:700;font-size:.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item .m{font-size:.78rem;color:var(--suave)}
+.item .bt{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.item .bt button{padding:5px 9px;font-size:.76rem}
+.aviso{background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:10px 12px;font-size:.82rem;margin-bottom:14px}
+#msg{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--azul);color:#fff;padding:10px 18px;border-radius:8px;font-size:.86rem;display:none;z-index:10}
+@media(max-width:600px){.fila{grid-template-columns:1fr}.item{flex-wrap:wrap}.item .bt{width:100%;justify-content:flex-start}}
+</style>
 </head>
 <body>
-  <div class="top"><h1>Administrar propiedades · Realtor SpA</h1></div>
-  <div class="wrap">
+<header>
+  <h1>Realtor SpA · Administrar propiedades</h1>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <button class="btn sec" id="desdeSitio">↻ Cargar desde el sitio</button>
+    <label class="btn sec" style="margin:0;cursor:pointer">Cargar propiedades.js<input type="file" id="importar" accept=".js,.json" hidden></label>
+    <button class="btn oro" id="exportar">⬇ Descargar propiedades.js</button>
+  </div>
+</header>
 
-    <div class="card">
-      <h2>Cómo funciona</h2>
-      <ol class="pasos">
-        <li>Agrega o edita propiedades más abajo.</li>
-        <li>Toca <b>Descargar propiedades.js</b>.</li>
-        <li>En GitHub, sube ese archivo y reemplaza el <code>propiedades.js</code> del repositorio.</li>
-        <li>Las fotos súbelas a la carpeta <code>fotos/</code> del repositorio y escribe su ruta, por ejemplo <code>fotos/casa-carmen/1.jpg</code>.</li>
-      </ol>
-    </div>
-
-    <div class="card">
-      <h2>Mis propiedades (<span id="n">0</span>)</h2>
-      <div id="lista"></div>
-      <div class="acciones">
-        <button type="button" class="btn" id="descargar">Descargar propiedades.js</button>
-        <button type="button" class="btn sec" id="copiar">Copiar contenido</button>
-        <button type="button" class="btn rojo" id="descartar">Descartar cambios</button>
-      </div>
-      <div class="msg" id="msg"></div>
-    </div>
-
-    <div class="card">
-      <h2 id="formTitulo">Nueva propiedad</h2>
-      <form id="form">
-        <div class="fila">
-          <div><label for="op">Operación</label>
-            <select id="op"><option value="venta">Venta</option><option value="arriendo">Arriendo</option></select></div>
-          <div><label for="cat">Tipo</label>
-            <select id="cat"><option>Casa</option><option>Departamento</option><option>Oficina</option><option>Comercial</option><option>Bodega</option><option>Estacionamiento</option><option>Parcela</option><option>Sitio</option></select></div>
-        </div>
-
-        <label for="titulo">Título</label>
-        <input id="titulo" required placeholder="Casa Sector El Carmen" />
-
-        <label for="precio">Precio</label>
-        <input id="precio" required placeholder="4.200 UF   o   $450.000 / mes" />
-
-        <label for="meta">Datos clave <span class="hint">(separados por coma)</span></label>
-        <input id="meta" placeholder="3 Dorm., 2 Baños, 120 m², Temuco" />
-
-        <label for="desc">Descripción</label>
-        <textarea id="desc" placeholder="Breve descripción de la propiedad"></textarea>
-
-        <label for="caract">Características <span class="hint">(una por línea)</span></label>
-        <textarea id="caract" placeholder="Living-comedor amplio&#10;Estacionamiento&#10;Patio"></textarea>
-
-        <label for="ubicacion">Ubicación para el mapa <span class="hint">(dirección o sector)</span></label>
-        <input id="ubicacion" placeholder="El Carmen, Temuco, Chile" />
-
-        <label for="video">Video con dron <span class="hint">(link de YouTube, opcional)</span></label>
-        <input id="video" placeholder="https://youtu.be/..." />
-
-        <label for="entorno">Descripción del entorno</label>
-        <textarea id="entorno" placeholder="Sector residencial tranquilo, con buen acceso a avenidas principales."></textarea>
-
-        <label for="cerca">Lo que hay cerca <span class="hint">(una por línea: emoji | lugar | distancia)</span></label>
-        <textarea id="cerca" placeholder="🛒 | Supermercado | 5 min en auto&#10;🏬 | Centro comercial | 12 min en auto"></textarea>
-
-        <label for="img">Foto principal <span class="hint">(ruta o link)</span></label>
-        <input id="img" required placeholder="fotos/casa-carmen/1.jpg" />
-        <img id="prev" alt="Vista previa de la foto principal" />
-
-        <label for="fotos">Otras fotos <span class="hint">(una por línea)</span></label>
-        <textarea id="fotos" placeholder="fotos/casa-carmen/2.jpg&#10;fotos/casa-carmen/3.jpg"></textarea>
-
-        <div class="acciones">
-          <button type="submit" class="btn">Guardar propiedad</button>
-          <button type="button" class="btn sec" id="cancelar" style="display:none">Cancelar edición</button>
-        </div>
-      </form>
-    </div>
-
+<div class="wrap">
+  <div class="aviso">
+    <b>Cómo funciona:</b> aquí agregas, editas y ordenas propiedades. Los cambios se guardan en este navegador. Al terminar, pulsa <b>Descargar propiedades.js</b> y reemplaza ese archivo en la carpeta de tu sitio. Si ya tienes un <code>propiedades.js</code>, cárgalo primero con el botón de arriba.
   </div>
 
-  <script src="propiedades.js"></script>
-  <script>
-    const KEY = "realtor_admin_borrador";
-    const base = typeof PROPIEDADES !== "undefined" ? PROPIEDADES : [];
-    let lista = null;
-    try { lista = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
-    if (!Array.isArray(lista)) lista = JSON.parse(JSON.stringify(base));
-    let editando = -1;
+  <div class="card">
+    <h2>Propiedades (<span id="cuenta">0</span>)</h2>
+    <div id="lista"></div>
+  </div>
 
-    const $ = (id) => document.getElementById(id);
-    const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-    const lineas = (t) => t.split("\n").map((x) => x.trim()).filter(Boolean);
-    const guardarBorrador = () => { try { localStorage.setItem(KEY, JSON.stringify(lista)); } catch (e) {} };
-    let tm;
-    function aviso(t) { $("msg").textContent = t; clearTimeout(tm); tm = setTimeout(() => { $("msg").textContent = ""; }, 7000); }
+  <div class="card">
+    <h2 id="formTitulo">Nueva propiedad</h2>
+    <div class="fila">
+      <div><label>Operación</label><select id="op"><option value="venta">Venta</option><option value="arriendo">Arriendo</option></select></div>
+      <div><label>Categoría</label><select id="cat"></select></div>
+    </div>
+    <div class="fila">
+      <div><label>Título</label><input id="titulo" placeholder="Casa en Pedro de Valdivia"></div>
+      <div><label>Precio</label><input id="precio" placeholder="UF 4.500  ·  $450.000 /mes"></div>
+    </div>
+    <label>Datos rápidos</label>
+    <input id="meta" placeholder="3 dorm · 2 baños · 120 m²">
+    <small>Sepáralos con " · " (espacio, punto medio, espacio). Se muestran como etiquetas.</small>
+    <label>Descripción</label>
+    <textarea id="desc"></textarea>
+    <label>Características (una por línea)</label>
+    <textarea id="caract" placeholder="Estacionamiento techado&#10;Calefacción central"></textarea>
+    <label>Ubicación (para el mapa)</label>
+    <input id="ubicacion" placeholder="Av. Alemania 1234, Temuco, Chile">
+    <label>Video aéreo de YouTube (opcional)</label>
+    <input id="video" placeholder="https://youtu.be/xxxxxxxxxxx">
+    <label>Descripción del entorno</label>
+    <textarea id="entorno"></textarea>
+    <label>Lugares cercanos (uno por línea: icono | nombre | distancia)</label>
+    <textarea id="cerca" placeholder="🛒 | Supermercado Unimarc | 400 m&#10;🏫 | Colegio Alemán | 900 m"></textarea>
+    <label>Foto principal (portada)</label>
+    <input id="img" placeholder="https://... o fotos/casa1/portada.jpg">
+    <label>Fotos de la galería (una por línea)</label>
+    <textarea id="fotos" style="min-height:110px" placeholder="fotos/casa1/1.jpg&#10;fotos/casa1/2.jpg"></textarea>
+    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:6px">
+      <label class="btn sec" style="margin:0;cursor:pointer">📷 Elegir fotos del computador<input type="file" id="elegir" accept="image/*" multiple hidden></label>
+      <small>Agrega las rutas <code>fotos/nombre.jpg</code>. Recuerda copiar esos archivos a la carpeta <b>fotos</b> de tu sitio.</small>
+    </div>
+    <div class="acciones">
+      <button class="btn" id="guardar">Guardar propiedad</button>
+      <button class="btn sec" id="cancelar">Limpiar formulario</button>
+    </div>
+  </div>
+</div>
+<div id="msg"></div>
+<script src="propiedades.js"></script>
 
-    function pintar() {
-      $("n").textContent = lista.length;
-      $("lista").innerHTML = lista.length ? lista.map((p, i) => `
-        <div class="item">
-          <img src="${esc(p.img)}" alt="" onerror="this.style.visibility='hidden'" />
-          <div class="info"><div class="t">${esc(p.titulo)}</div><div class="s">${p.op === "venta" ? "Venta" : "Arriendo"} · ${esc(p.precio)}</div></div>
-          <div class="bt">
-            <button type="button" class="btn sec sm" data-a="up" data-i="${i}" aria-label="Subir">↑</button>
-            <button type="button" class="btn sec sm" data-a="down" data-i="${i}" aria-label="Bajar">↓</button>
-            <button type="button" class="btn sec sm" data-a="ed" data-i="${i}">Editar</button>
-            <button type="button" class="btn rojo sm" data-a="del" data-i="${i}">Eliminar</button>
-          </div>
-        </div>`).join("") : '<p class="hint">Aún no hay propiedades.</p>';
-    }
+<script>
+const CATS=["Casa","Departamento","Oficina","Comercial","Bodega","Estacionamiento","Parcela","Sitio"];
+const KEY="realtor_propiedades";
+let props=[],editando=-1;
+const $=id=>document.getElementById(id);
+$("cat").innerHTML=CATS.map(c=>`<option>${c}</option>`).join("");
 
-    function vistaImg() {
-      const v = $("img").value.trim(), el = $("prev");
-      if (v) { el.src = v; el.style.display = "block"; } else { el.style.display = "none"; }
-    }
-    $("prev").onerror = () => { $("prev").style.display = "none"; };
-    $("img").addEventListener("input", vistaImg);
+try{props=JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){props=[]}
+const delSitio=()=>typeof PROPIEDADES!=="undefined"&&Array.isArray(PROPIEDADES)?JSON.parse(JSON.stringify(PROPIEDADES)):null;
+if(!props.length&&delSitio()){props=delSitio();try{localStorage.setItem(KEY,JSON.stringify(props))}catch(e){}}
 
-    function limpiar() {
-      $("form").reset();
-      editando = -1;
-      $("formTitulo").textContent = "Nueva propiedad";
-      $("cancelar").style.display = "none";
-      vistaImg();
-    }
+const guardarLS=()=>{try{localStorage.setItem(KEY,JSON.stringify(props))}catch(e){aviso("No se pudo guardar en el navegador")}};
+function aviso(t){const m=$("msg");m.textContent=t;m.style.display="block";clearTimeout(m._t);m._t=setTimeout(()=>m.style.display="none",2600)}
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const lineas=s=>s.split("\n").map(x=>x.trim()).filter(Boolean);
 
-    function editar(i) {
-      const p = lista[i]; editando = i;
-      $("op").value = p.op; $("cat").value = p.cat; $("titulo").value = p.titulo || ""; $("precio").value = p.precio || "";
-      $("meta").value = (p.meta || "").split(" · ").join(", "); $("desc").value = p.desc || "";
-      $("caract").value = (p.caract || []).join("\n"); $("ubicacion").value = p.ubicacion || ""; $("video").value = p.video || "";
-      $("entorno").value = p.entorno || ""; $("cerca").value = (p.cerca || []).map((c) => c.join(" | ")).join("\n");
-      $("img").value = p.img || ""; $("fotos").value = (p.fotos || []).filter((f) => f !== p.img).join("\n");
-      $("formTitulo").textContent = "Editando: " + p.titulo;
-      $("cancelar").style.display = "inline-block";
-      vistaImg();
-      $("form").scrollIntoView({ behavior: "smooth", block: "start" });
-    }
+function pintar(){
+  $("cuenta").textContent=props.length;
+  $("lista").innerHTML=props.length?props.map((p,i)=>`
+    <div class="item">
+      <img src="${esc(p.img)}" alt="" onerror="this.style.visibility='hidden'">
+      <div class="info"><div class="t">${esc(p.titulo)}</div><div class="m">${p.op==="venta"?"Venta":"Arriendo"} · ${esc(p.cat)} · ${esc(p.precio)}</div></div>
+      <div class="bt">
+        <button class="btn sec" data-a="up" data-i="${i}" ${i===0?"disabled":""}>↑</button>
+        <button class="btn sec" data-a="down" data-i="${i}" ${i===props.length-1?"disabled":""}>↓</button>
+        <button class="btn sec" data-a="edit" data-i="${i}">Editar</button>
+        <button class="btn rojo" data-a="del" data-i="${i}">Borrar</button>
+      </div>
+    </div>`).join(""):`<p class="m" style="color:var(--suave);font-size:.88rem">Aún no hay propiedades. Agrega la primera abajo o carga tu propiedades.js.</p>`;
+}
 
-    $("lista").addEventListener("click", (e) => {
-      const b = e.target.closest("button"); if (!b) return;
-      const i = +b.dataset.i, a = b.dataset.a;
-      if (a === "ed") return editar(i);
-      if (a === "up" || a === "down") {
-        const j = a === "up" ? i - 1 : i + 1;
-        if (j < 0 || j >= lista.length) return;
-        [lista[i], lista[j]] = [lista[j], lista[i]];
-        if (editando === i) editando = j; else if (editando === j) editando = i;
-        guardarBorrador(); return pintar();
-      }
-      if (a === "del") {
-        if (!b.dataset.s) {
-          b.dataset.s = "1"; b.textContent = "¿Seguro?";
-          setTimeout(() => { b.dataset.s = ""; b.textContent = "Eliminar"; }, 3000);
-          return;
-        }
-        lista.splice(i, 1);
-        if (editando === i) limpiar(); else if (editando > i) editando--;
-        guardarBorrador(); pintar(); aviso("Propiedad eliminada. Recuerda descargar y subir el archivo.");
-      }
-    });
+$("lista").addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  const i=+b.dataset.i,a=b.dataset.a;
+  if(a==="up"&&i>0)[props[i-1],props[i]]=[props[i],props[i-1]];
+  else if(a==="down"&&i<props.length-1)[props[i+1],props[i]]=[props[i],props[i+1]];
+  else if(a==="del"){if(!confirm("¿Borrar esta propiedad?"))return;props.splice(i,1);if(editando===i)limpiar()}
+  else if(a==="edit"){cargar(i);return}
+  guardarLS();pintar();
+});
 
-    $("form").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const img = $("img").value.trim();
-      const extras = lineas($("fotos").value).filter((f) => f !== img);
-      const p = {
-        titulo: $("titulo").value.trim(), op: $("op").value, cat: $("cat").value, precio: $("precio").value.trim(),
-        meta: $("meta").value.split(",").map((x) => x.trim()).filter(Boolean).join(" · "),
-        img,
-        desc: $("desc").value.trim(),
-        caract: lineas($("caract").value),
-        ubicacion: $("ubicacion").value.trim() || "Temuco, Chile",
-        entorno: $("entorno").value.trim(),
-        cerca: lineas($("cerca").value).map((l) => l.split("|").map((x) => x.trim())).filter((a) => a.length >= 2)
-          .map((a) => (a.length === 2 ? ["📍", a[0], a[1]] : [a[0], a[1], a[2]])),
-        fotos: [img, ...extras]
-      };
-      const v = $("video").value.trim(); if (v) p.video = v;
-      if (editando >= 0) lista[editando] = p; else lista.push(p);
-      guardarBorrador(); pintar(); limpiar();
-      aviso("Guardada. Ahora descarga el archivo y súbelo a GitHub.");
-    });
-    $("cancelar").addEventListener("click", limpiar);
+const CAMPOS=["op","cat","titulo","precio","meta","desc","ubicacion","video","entorno","img"];
+function limpiar(){
+  CAMPOS.forEach(c=>{$(c).value=c==="op"?"venta":c==="cat"?CATS[0]:""});
+  ["caract","cerca","fotos"].forEach(c=>$(c).value="");
+  editando=-1;$("formTitulo").textContent="Nueva propiedad";
+}
+function cargar(i){
+  const p=props[i];editando=i;
+  CAMPOS.forEach(c=>$(c).value=p[c]||"");
+  $("caract").value=(p.caract||[]).join("\n");
+  $("cerca").value=(p.cerca||[]).map(x=>x.join(" | ")).join("\n");
+  $("fotos").value=(p.fotos||[]).join("\n");
+  $("formTitulo").textContent="Editando: "+p.titulo;
+  $("formTitulo").scrollIntoView({behavior:"smooth"});
+}
 
-    const texto = () => "// Lista de propiedades de Realtor SpA.\n// Generado desde admin.html. Súbelo a GitHub reemplazando propiedades.js\nconst PROPIEDADES = " + JSON.stringify(lista, null, 2) + ";\n";
+$("guardar").addEventListener("click",()=>{
+  const p={};CAMPOS.forEach(c=>p[c]=$(c).value.trim());
+  if(!p.titulo||!p.precio||!p.img){aviso("Faltan título, precio o foto principal");return}
+  p.caract=lineas($("caract").value);
+  p.cerca=lineas($("cerca").value).map(l=>{const [a,b,c]=l.split("|").map(x=>x.trim());return [a||"📍",b||"",c||""]}).filter(x=>x[1]);
+  const f=lineas($("fotos").value);
+  if(f.length)p.fotos=f;
+  Object.keys(p).forEach(k=>{if(p[k]===""||p[k]===undefined)delete p[k]});
+  if(editando>=0)props[editando]=p;else props.push(p);
+  guardarLS();pintar();limpiar();aviso("Propiedad guardada ✓");
+});
+$("cancelar").addEventListener("click",limpiar);
 
-    $("descargar").addEventListener("click", () => {
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(new Blob([texto()], { type: "text/javascript" }));
-      a.download = "propiedades.js"; document.body.appendChild(a); a.click(); a.remove();
-      aviso("Descargado: propiedades.js. Ahora súbelo a GitHub.");
-    });
+$("elegir").addEventListener("change",e=>{
+  const nombres=[...e.target.files].map(f=>"fotos/"+f.name);
+  $("fotos").value=(($("fotos").value.trim()?$("fotos").value.trim()+"\n":"")+nombres.join("\n"));
+  if(!$("img").value&&nombres[0])$("img").value=nombres[0];
+  e.target.value="";aviso(nombres.length+" foto(s) agregadas");
+});
 
-    $("copiar").addEventListener("click", async () => {
-      try { await navigator.clipboard.writeText(
+$("exportar").addEventListener("click",()=>{
+  const txt="// Generado desde admin.html\nconst PROPIEDADES = "+JSON.stringify(props,null,2)+";\n";
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([txt],{type:"text/javascript"}));
+  a.download="propiedades.js";a.click();URL.revokeObjectURL(a.href);
+  aviso("Descargado. Reemplaza el archivo en tu sitio");
+});
+
+$("importar").addEventListener("change",e=>{
+  const f=e.target.files[0];if(!f)return;
+  const r=new FileReader();
+  r.onload=()=>{
+    try{
+      const arr=new Function(r.result.replace(/(const|let|var)\s+PROPIEDADES\s*=/,"return ")+"")();
+      if(!Array.isArray(arr))throw 0;
+      if(props.length&&!confirm("Esto reemplaza las propiedades actuales del administrador. ¿Continuar?"))return;
+      props=arr;guardarLS();pintar();limpiar();aviso(arr.length+" propiedades cargadas");
+    }catch(err){aviso("No pude leer ese archivo")}
+  };
+  r.readAsText(f);e.target.value="";
+});
+
+$("desdeSitio").addEventListener("click",()=>{
+  const s=delSitio();
+  if(!s){aviso("No encontré un propiedades.js válido junto a admin.html");return}
+  if(props.length&&!confirm("Esto reemplaza lo que tienes aquí por lo que está en el sitio. ¿Continuar?"))return;
+  props=s;guardarLS();pintar();limpiar();aviso(s.length+" propiedades cargadas desde el sitio");
+});
+
+pintar();
+</script>
+</body>
+</html>
