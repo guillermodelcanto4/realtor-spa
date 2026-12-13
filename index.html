@@ -33,8 +33,9 @@
     .carrusel{position:relative;margin-top:18px}
     .destacadas-grid{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;text-align:left;padding:4px 2px 10px;scrollbar-width:none}
     .destacadas-grid::-webkit-scrollbar{display:none}
-    .prop-card{flex:0 0 calc((100% - 32px)/3);scroll-snap-align:start;border:1px solid var(--borde);border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 2px 8px rgba(11,37,69,.06);transition:.2s}
+    .prop-card{flex:0 0 calc((100% - 32px)/3);scroll-snap-align:start;border:1px solid var(--borde);border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 2px 8px rgba(11,37,69,.06);transition:.2s;cursor:pointer}
     .prop-card:hover{transform:translateY(-2px);border-color:#cbd5e1}
+    .prop-card:focus-visible{outline:2px solid var(--dorado);outline-offset:2px}
     .prop-img-wrap{position:relative;height:140px;background:#e2e8f0}
     .prop-img-wrap img{width:100%;height:100%;object-fit:cover;display:block}
     .prop-badge{position:absolute;top:8px;left:8px;background:rgba(255,255,255,.95);color:var(--azul);font-size:.68rem;font-weight:800;padding:3px 8px;border-radius:5px;text-transform:uppercase}
@@ -42,6 +43,7 @@
     .prop-precio{font-weight:800;color:var(--azul);font-size:.98rem;margin-bottom:2px}
     .prop-titulo{font-weight:700;font-size:.9rem;margin-bottom:3px}
     .prop-meta{font-size:.78rem;color:var(--suave)}
+    .prop-ver{margin-top:8px;font-size:.75rem;font-weight:700;color:var(--dorado)}
     .flecha{position:absolute;top:42%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;border:1px solid var(--borde);background:#fff;color:var(--azul);font-size:1.2rem;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.12);z-index:2;line-height:1}
     .flecha:hover{background:#f0f6ff}
     .flecha.izq{left:-14px}.flecha.der{right:-14px}
@@ -78,19 +80,12 @@
     .ba .etq{position:absolute;top:10px;padding:3px 9px;border-radius:5px;font-size:.68rem;font-weight:800;background:rgba(255,255,255,.95);color:var(--azul);text-transform:uppercase;pointer-events:none}
     .ba .etq.a{left:10px}.ba .etq.d{right:10px}
     .ejemplo{font-size:.72rem;color:var(--suave);margin-bottom:6px}
-    .prop-card{cursor:pointer}
-    .prop-card:focus-visible{outline:2px solid var(--dorado);outline-offset:2px}
-    .prop-ver{margin-top:8px;font-size:.75rem;font-weight:700;color:var(--dorado)}
     .modal{display:none;position:fixed;inset:0;z-index:100;background:rgba(11,37,69,.55)}
     .modal.abierto{display:block}
     .modal-panel{position:absolute;inset:0;background:#fff;overflow-y:auto;-webkit-overflow-scrolling:touch}
-    .modal-top{position:sticky;top:0;z-index:2;background:#fff;border-bottom:1px solid var(--borde);padding:8px 16px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;box-shadow:0 2px 10px rgba(11,37,69,.05)}
+    .modal-top{position:sticky;top:0;z-index:4;background:#fff;border-bottom:1px solid var(--borde);padding:8px 16px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;box-shadow:0 2px 10px rgba(11,37,69,.05)}
     .modal-logo{height:56px;width:auto;max-width:100%;object-fit:contain;display:block}
     .volver{background:none;border:none;color:var(--azul);font-weight:700;font-size:.95rem;cursor:pointer;padding:6px 0;justify-self:start}
-    .hero{position:relative;border-radius:12px;overflow:hidden;cursor:pointer;margin-bottom:14px;border:1px solid var(--borde);background:#e2e8f0}
-    .hero img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
-    .hero-btn{position:absolute;left:10px;bottom:10px;background:rgba(11,37,69,.85);color:#fff;font-size:.78rem;font-weight:700;padding:6px 12px;border-radius:20px}
-    #fotosInicio{scroll-margin-top:90px}
     .modal-body{padding:18px 18px 36px;text-align:left;max-width:680px;margin:0 auto}
     .m-badge{display:inline-block;background:#f0f6ff;color:var(--azul);font-size:.7rem;font-weight:800;padding:3px 9px;border-radius:5px;text-transform:uppercase;margin-bottom:8px}
     .m-precio{font-size:1.5rem;font-weight:800;color:var(--azul);line-height:1.2}
@@ -99,9 +94,6 @@
     .m-txt{font-size:.92rem;color:var(--texto)}
     .chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
     .chip{border:1px solid var(--borde);border-radius:20px;padding:5px 12px;font-size:.82rem;background:var(--gris-suave)}
-    .fotos-v{display:grid;gap:12px}
-    .fotos-v img{width:100%;height:auto;display:block;border-radius:10px;border:1px solid var(--borde);background:#e2e8f0}
-    .m-cta{text-align:center;margin-top:24px}
     .mapa{width:100%;height:260px;border:1px solid var(--borde);border-radius:12px;display:block;background:#e2e8f0}
     .mapa-link{display:inline-block;margin-top:8px;font-size:.84rem;font-weight:600;color:var(--azul);text-decoration:none}
     .mapa-link:hover{color:var(--dorado)}
@@ -110,9 +102,27 @@
     .c-ico{font-size:1.1rem}
     .c-n{flex:1}
     .c-d{color:var(--suave);font-size:.8rem;white-space:nowrap}
-    .m-sh{font-size:.9rem;color:var(--azul);margin:18px 0 8px}
     .video-wrap{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;border:1px solid var(--borde);background:#000}
     .video-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+    /* Vista de detalle nueva */
+    .gal-hero{position:relative;border-radius:14px;overflow:hidden;cursor:pointer;background:#e2e8f0;margin-bottom:10px}
+    .gal-hero img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
+    .gal-count{position:absolute;left:10px;bottom:10px;background:rgba(11,37,69,.85);color:#fff;font-size:.78rem;font-weight:700;padding:6px 12px;border-radius:20px}
+    .tira{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:14px;scrollbar-width:none}
+    .tira::-webkit-scrollbar{display:none}
+    .mini{position:relative;flex:0 0 92px;height:76px;border-radius:10px;overflow:hidden;border:2px solid transparent;padding:0;background:#e2e8f0;cursor:pointer}
+    .mini.activo{border-color:var(--dorado)}
+    .mini img{width:100%;height:100%;object-fit:cover;display:block}
+    .mini span{position:absolute;inset:auto 0 0 0;padding:12px 4px 3px;font-size:.68rem;font-weight:700;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.7));text-align:center;line-height:1.1}
+    .barra{position:sticky;bottom:0;display:flex;gap:10px;background:#fff;border-top:1px solid var(--borde);padding:10px 18px calc(10px + env(safe-area-inset-bottom,0px));margin:24px -18px -36px;box-shadow:0 -2px 10px rgba(11,37,69,.08);z-index:3}
+    .barra button{flex:1;padding:13px 8px;border-radius:10px;font-weight:700;font-size:.92rem;cursor:pointer;background:var(--azul);color:#fff;border:2px solid #25d366}
+    .lazy-btn{width:100%;padding:12px;border:1px solid var(--borde);border-radius:10px;background:var(--gris-suave);color:var(--azul);font-weight:600;font-size:.88rem;cursor:pointer;margin-top:10px}
+    .visor{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.94);display:none;flex-direction:column;align-items:center;justify-content:center}
+    .visor.abierto{display:flex}
+    .visor img{max-width:100%;max-height:78vh;object-fit:contain}
+    .visor-cap{color:#fff;font-size:.85rem;margin-top:10px}
+    .visor button{position:absolute;background:rgba(255,255,255,.18);color:#fff;border:none;width:42px;height:42px;border-radius:50%;font-size:1.4rem;cursor:pointer}
+    .v-x{top:14px;right:14px}.v-p{left:10px;top:50%;transform:translateY(-50%)}.v-n{right:10px;top:50%;transform:translateY(-50%)}
     @media(max-width:760px){.prop-card{flex-basis:78%}.flecha.izq{left:-6px}.flecha.der{right:-6px}}
     @media(min-width:760px){.modal-panel{inset:24px auto 24px 50%;width:700px;transform:translateX(-50%);border-radius:14px}}
     @media(max-width:680px){.cat-grid{grid-template-columns:repeat(2,1fr)}.dos-col,.tarjetas-2{grid-template-columns:1fr}}
@@ -247,6 +257,14 @@
     </div>
   </div>
 
+  <div class="visor" id="visor">
+    <button type="button" class="v-x" id="vX" aria-label="Cerrar">✕</button>
+    <button type="button" class="v-p" id="vP" aria-label="Anterior">‹</button>
+    <img id="vImg" alt="" />
+    <div class="visor-cap" id="vCap"></div>
+    <button type="button" class="v-n" id="vN" aria-label="Siguiente">›</button>
+  </div>
+
   <script src="propiedades.js"></script>
   <script>
     // ⚠️ Cambia por tu número real de WhatsApp (código país + número, sin + ni espacios)
@@ -257,19 +275,19 @@
       a.target = "_blank"; a.rel = "noopener";
     });
 
-    // Fotos de ejemplo. Para cada propiedad real agrega:  fotos: ["url1", "url2", ...]
+    // Fotos de ejemplo para propiedades que no tienen galería propia
     const FOTOS_EJEMPLO = [
       "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=1000&q=80",
       "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=1000&q=80",
       "https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=1000&q=80"
     ];
 
-    // Acepta links de YouTube en cualquier formato (youtu.be, watch?v=, shorts, embed)
     const ytId = (u) => { const m = (u || "").match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/); return m ? m[1] : null; };
+    const $ = (id) => document.getElementById(id);
 
     let opActiva = "", catActiva = "";
-    const grid = document.getElementById("gridDestacadas");
-    const dots = document.getElementById("dots");
+    const grid = $("gridDestacadas");
+    const dots = $("dots");
 
     function paso() {
       const c = grid.querySelector(".prop-card");
@@ -281,8 +299,8 @@
     }
 
     function pintarDestacadas() {
-      const titulo = document.getElementById("tituloDestacadas");
-      const sub = document.getElementById("subDestacadas");
+      const titulo = $("tituloDestacadas");
+      const sub = $("subDestacadas");
       let lista = PROPIEDADES.filter((p) => (!opActiva || p.op === opActiva) && (!catActiva || p.cat === catActiva));
 
       if (!opActiva && !catActiva) {
@@ -321,8 +339,8 @@
       const i = e.target.dataset.i;
       if (i !== undefined) grid.scrollTo({ left: i * paso() });
     });
-    document.getElementById("prev").addEventListener("click", () => grid.scrollBy({ left: -paso() }));
-    document.getElementById("next").addEventListener("click", () => grid.scrollBy({ left: paso() }));
+    $("prev").addEventListener("click", () => grid.scrollBy({ left: -paso() }));
+    $("next").addEventListener("click", () => grid.scrollBy({ left: paso() }));
     grid.addEventListener("scroll", actualizarDots);
 
     document.querySelectorAll(".op-btn").forEach((btn) => {
@@ -330,7 +348,7 @@
         const val = btn.dataset.op;
         opActiva = opActiva === val ? "" : val;
         document.querySelectorAll(".op-btn").forEach((b) => b.classList.toggle("activo", b.dataset.op === opActiva));
-        document.getElementById("catGrid").classList.toggle("visible", !!opActiva);
+        $("catGrid").classList.toggle("visible", !!opActiva);
         if (!opActiva) {
           catActiva = "";
           document.querySelectorAll(".cat-btn").forEach((b) => b.classList.remove("activo"));
@@ -353,61 +371,92 @@
     });
 
     // ---------- Ventana de detalle de propiedad ----------
-    const modal = document.getElementById("modal");
-    const modalPanel = document.getElementById("modalPanel");
-    const modalBody = document.getElementById("modalBody");
+    const modal = $("modal");
+    const modalPanel = $("modalPanel");
+    const modalBody = $("modalBody");
+    const visor = $("visor");
+    let fotosAct = [], idx = 0, pAct = null;
+
+    // "Nombre | ruta" o solo "ruta"
+    const parseFoto = (f) => { const k = f.indexOf("|"); return k < 0 ? { n: "", u: f.trim() } : { n: f.slice(0, k).trim(), u: f.slice(k + 1).trim() }; };
+
+    function setFoto(k) {
+      const N = fotosAct.length;
+      idx = (k + N) % N;
+      const f = fotosAct[idx];
+      const g = $("galImg"); if (g) g.src = f.u;
+      const c = $("galN"); if (c) c.textContent = `📷 Ver fotos (${idx + 1}/${N})`;
+      document.querySelectorAll(".mini").forEach((m, j) => m.classList.toggle("activo", j === idx));
+      $("vImg").src = f.u;
+      $("vCap").textContent = `${f.n || "Foto " + (idx + 1)} · ${idx + 1}/${N}`;
+    }
+    $("vX").onclick = () => visor.classList.remove("abierto");
+    $("vP").onclick = () => setFoto(idx - 1);
+    $("vN").onclick = () => setFoto(idx + 1);
+    let tx = 0;
+    visor.addEventListener("touchstart", (e) => { tx = e.touches[0].clientX; }, { passive: true });
+    visor.addEventListener("touchend", (e) => { const d = e.changedTouches[0].clientX - tx; if (Math.abs(d) > 50) setFoto(idx + (d < 0 ? 1 : -1)); });
 
     function mostrar(i) {
       const p = PROPIEDADES[i];
-      const fotos = p.fotos || [p.img, ...FOTOS_EJEMPLO];
-      const msg = `Hola, quiero más información de: ${p.titulo} (${p.precio}).`;
+      pAct = p;
+      fotosAct = (p.fotos && p.fotos.length ? p.fotos : [p.img, ...FOTOS_EJEMPLO]).map(parseFoto);
+      idx = 0;
+      const ub = p.ubicacion || "Temuco, Chile";
       modalBody.innerHTML = `
-        <div class="hero" id="heroFoto" role="button" tabindex="0" aria-label="Ver todas las fotos">
-          <img src="${p.img}" alt="${p.titulo}" />
-          <span class="hero-btn">📷 Ver fotos ↓</span>
+        <div class="gal-hero" id="galHero" role="button" tabindex="0" aria-label="Ver fotos">
+          <img id="galImg" src="${fotosAct[0].u}" alt="${p.titulo}"><span class="gal-count" id="galN"></span>
         </div>
+        <div class="tira">${fotosAct.map((f, j) => `<button type="button" class="mini${j ? "" : " activo"}" data-j="${j}" aria-label="${f.n || "Foto " + (j + 1)}"><img src="${f.u}" alt="" loading="lazy">${f.n ? `<span>${f.n}</span>` : ""}</button>`).join("")}</div>
         <span class="m-badge">${p.op === "venta" ? "Venta" : "Arriendo"} · ${p.cat}</span>
         <div class="m-precio">${p.precio}</div>
         <div class="m-titulo">${p.titulo}</div>
-
+        <div class="chips">${p.meta.split(" · ").map((m) => `<span class="chip">${m}</span>`).join("")}</div>
         <h3 class="m-h">Información de la propiedad</h3>
         <p class="m-txt">${p.desc || ""}</p>
-        <div class="chips">${p.meta.split(" · ").map((m) => `<span class="chip">${m}</span>`).join("")}</div>
         <ul class="lista-check">${(p.caract || []).map((c) => `<li>${c}</li>`).join("")}</ul>
-
         <h3 class="m-h">Ubicación y entorno</h3>
-        <iframe class="mapa" title="Mapa de ${p.titulo}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen
-          src="https://www.google.com/maps?q=${encodeURIComponent((p.ubicacion || "Temuco, Chile"))}&z=15&output=embed"></iframe>
-        <a class="mapa-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent((p.ubicacion || "Temuco, Chile"))}">📍 ${(p.ubicacion || "Temuco, Chile")} · Abrir en Google Maps</a>
-        ${ytId(p.video) ? `<h4 class="m-sh">Vista aérea del sector</h4>
-        <div class="video-wrap"><iframe src="https://www.youtube.com/embed/${ytId(p.video)}?rel=0" title="Video del sector de ${p.titulo}" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>` : ""}
-        <p class="m-txt" style="margin-top:10px">${p.entorno || ""}</p>
+        <button type="button" class="lazy-btn" data-lazy="mapa">📍 Ver mapa · ${ub}</button><div id="mapaBox"></div>
+        ${ytId(p.video) ? `<button type="button" class="lazy-btn" data-lazy="video">🎥 Ver vista aérea del sector</button><div id="videoBox"></div>` : ""}
+        <p class="m-txt" style="margin-top:12px">${p.entorno || ""}</p>
         <ul class="cerca">${(p.cerca || []).map(([ico, nom, dist]) => `<li><span class="c-ico">${ico}</span><span class="c-n">${nom}</span><span class="c-d">${dist}</span></li>`).join("")}</ul>
         <p class="ejemplo" style="margin-top:8px">Distancias aproximadas</p>
-
-        <h3 class="m-h" id="fotosInicio">Fotos</h3>
-        <div class="fotos-v">${fotos.map((f, n) => `<img src="${f}" alt="${p.titulo} - foto ${n + 1}" loading="lazy" />`).join("")}</div>
-        ${p.fotos ? "" : '<p class="ejemplo" style="margin-top:8px">Fotos de ejemplo</p>'}
-
-        <div class="m-cta">
-          <a class="btn-wsp" target="_blank" rel="noopener" href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}">
-            <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.8 14.2c-.2.7-1.4 1.3-1.9 1.3-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5-4.5-.1-.2-1.2-1.6-1.2-3s.8-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.7 1.2 1.5 1.9 1 .9 1.9 1.2 2.2 1.3.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.3z"/></svg>
-            Contactar por esta propiedad
-          </a>
+        ${p.fotos ? "" : '<p class="ejemplo">Fotos de ejemplo</p>'}
+        <div class="barra">
+          <button type="button" data-b="contacto">Contactar por WhatsApp</button>
         </div>`;
-      const hero = document.getElementById("heroFoto");
-      const irAFotos = () => document.getElementById("fotosInicio").scrollIntoView({ behavior: "smooth", block: "start" });
-      hero.addEventListener("click", irAFotos);
-      hero.addEventListener("keydown", (e) => {
-        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); irAFotos(); }
-      });
+      setFoto(0);
       modal.classList.add("abierto");
       modal.setAttribute("aria-hidden", "false");
       document.body.style.overflow = "hidden";
       modalPanel.scrollTop = 0;
     }
 
+    modalBody.addEventListener("click", (e) => {
+      const mini = e.target.closest(".mini");
+      if (mini) { setFoto(+mini.dataset.j); return; }
+      if (e.target.closest("#galHero")) { setFoto(idx); visor.classList.add("abierto"); return; }
+      if (e.target.closest("[data-b]")) {
+        const t = `Hola, quiero más información de: ${pAct.titulo} (${pAct.precio}).`;
+        window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t)}`, "_blank");
+        return;
+      }
+      const lz = e.target.closest("[data-lazy]");
+      if (!lz) return;
+      const ub = encodeURIComponent(pAct.ubicacion || "Temuco, Chile");
+      if (lz.dataset.lazy === "mapa") {
+        $("mapaBox").innerHTML = `<iframe class="mapa" style="margin-top:10px" title="Mapa" allowfullscreen src="https://www.google.com/maps?q=${ub}&z=15&output=embed"></iframe><a class="mapa-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${ub}">Abrir en Google Maps</a>`;
+      } else {
+        $("videoBox").innerHTML = `<div class="video-wrap" style="margin-top:10px"><iframe src="https://www.youtube.com/embed/${ytId(pAct.video)}?rel=0&autoplay=1" title="Video del sector" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`;
+      }
+      lz.remove();
+    });
+    modalBody.addEventListener("keydown", (e) => {
+      if ((e.key === "Enter" || e.key === " ") && e.target.id === "galHero") { e.preventDefault(); setFoto(idx); visor.classList.add("abierto"); }
+    });
+
     function ocultar() {
+      visor.classList.remove("abierto");
       modal.classList.remove("abierto");
       modal.setAttribute("aria-hidden", "true");
       document.body.style.overflow = "";
@@ -441,9 +490,17 @@
       const c = e.target.closest(".prop-card");
       if (c && c.dataset.i !== undefined) { e.preventDefault(); abrir(+c.dataset.i); }
     });
-    document.getElementById("cerrar").addEventListener("click", cerrar);
+    $("cerrar").addEventListener("click", cerrar);
     modal.addEventListener("click", (e) => { if (e.target === modal) cerrar(); });
-    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && modal.classList.contains("abierto")) cerrar(); });
+    document.addEventListener("keydown", (e) => {
+      if (visor.classList.contains("abierto")) {
+        if (e.key === "Escape") visor.classList.remove("abierto");
+        if (e.key === "ArrowLeft") setFoto(idx - 1);
+        if (e.key === "ArrowRight") setFoto(idx + 1);
+        return;
+      }
+      if (e.key === "Escape" && modal.classList.contains("abierto")) cerrar();
+    });
     window.addEventListener("popstate", revisarHash);
 
     pintarDestacadas();
