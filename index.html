@@ -247,6 +247,7 @@
     </div>
   </div>
 
+  <script src="propiedades.js"></script>
   <script>
     // ⚠️ Cambia por tu número real de WhatsApp (código país + número, sin + ni espacios)
     const WHATSAPP = "56900000000";
@@ -265,64 +266,6 @@
 
     // Acepta links de YouTube en cualquier formato (youtu.be, watch?v=, shorts, embed)
     const ytId = (u) => { const m = (u || "").match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/); return m ? m[1] : null; };
-
-    const PROPIEDADES = [
-      {
-        titulo: "Casa Sector El Carmen", op: "venta", cat: "Casa", precio: "4.200 UF", meta: "3 Dorm. · 2 Baños · Temuco",
-        img: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80",
-        desc: "Casa familiar en un sector residencial de Temuco, con espacios luminosos y buena conectividad.",
-        caract: ["Living-comedor amplio", "Cocina independiente", "Estacionamiento", "Patio"],
-        ubicacion: "El Carmen, Temuco, Chile",
-        video: "https://youtu.be/UEYgnQmd_uc",
-        entorno: "Sector residencial tranquilo, con buen acceso a avenidas principales.",
-        cerca: [["🛒", "Supermercado", "5 min en auto"], ["🏬", "Centro comercial", "12 min en auto"], ["🏫", "Colegios", "5 min en auto"], ["🌳", "Áreas verdes", "8 min a pie"]]
-      },
-      {
-        titulo: "Depto. Avenida Alemania", op: "arriendo", cat: "Departamento", precio: "$450.000 / mes", meta: "2 Dorm. · 2 Baños · Temuco",
-        img: "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=800&q=80",
-        desc: "Departamento bien ubicado, cerca de servicios, comercio y transporte.",
-        caract: ["Living-comedor", "Cocina equipada", "2 dormitorios", "2 baños"],
-        ubicacion: "Avenida Alemania, Temuco, Chile",
-        entorno: "Zona conectada, con comercio y servicios a pasos.",
-        cerca: [["🛒", "Supermercado", "4 min a pie"], ["🚌", "Transporte público", "2 min a pie"], ["☕", "Cafés y restaurantes", "5 min a pie"], ["🏬", "Centro comercial", "10 min en auto"]]
-      },
-      {
-        titulo: "Casa Condominio Los Conquistadores", op: "venta", cat: "Casa", precio: "5.150 UF", meta: "3 Dorm. · 3 Baños · Temuco",
-        img: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80",
-        desc: "Casa en condominio, pensada para vivir con tranquilidad y seguridad.",
-        caract: ["Condominio", "Estacionamiento", "Patio", "3 baños"],
-        ubicacion: "Los Conquistadores, Temuco, Chile",
-        entorno: "Entorno residencial de condominios, tranquilo y bien conectado.",
-        cerca: [["🛒", "Supermercado", "6 min en auto"], ["🏫", "Colegios", "7 min en auto"], ["🏬", "Centro comercial", "12 min en auto"], ["🚗", "Centro de Temuco", "15 min en auto"]]
-      },
-      {
-        titulo: "Oficina Centro Comercial", op: "arriendo", cat: "Oficina", precio: "$480.000 / mes", meta: "45 m² · 1 Baño · Temuco",
-        img: "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80",
-        desc: "Oficina en un punto céntrico, ideal para atender clientes o instalar tu equipo.",
-        caract: ["45 m²", "Baño privado", "Buena luz natural"],
-        ubicacion: "Centro, Temuco, Chile",
-        entorno: "En pleno centro, con servicios y transporte cerca.",
-        cerca: [["🏦", "Bancos y servicios", "2 min a pie"], ["🚌", "Transporte público", "3 min a pie"], ["🍽️", "Restaurantes", "3 min a pie"], ["🅿️", "Estacionamientos", "5 min a pie"]]
-      },
-      {
-        titulo: "Local Comercial Eje Principal", op: "arriendo", cat: "Comercial", precio: "$950.000 / mes", meta: "92 m² · 2 Baños · Temuco",
-        img: "https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=800&q=80",
-        desc: "Local comercial en un eje de alto tránsito, con buena visibilidad para tu negocio.",
-        caract: ["92 m²", "2 baños", "Vitrina a la calle"],
-        ubicacion: "Centro, Temuco, Chile",
-        entorno: "Eje comercial con alto flujo de personas y buena visibilidad.",
-        cerca: [["🚶", "Alto flujo peatonal", "en la puerta"], ["🏦", "Bancos", "3 min a pie"], ["🚌", "Transporte público", "2 min a pie"], ["🅿️", "Estacionamientos", "5 min a pie"]]
-      },
-      {
-        titulo: "Parcela 5.000 m² con Rol Propio", op: "venta", cat: "Parcela", precio: "2.350 UF", meta: "5.000 m² · Acceso expedito · Temuco",
-        img: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=800&q=80",
-        desc: "Parcela con rol propio y acceso expedito, para construir tu proyecto o inversión.",
-        caract: ["5.000 m²", "Rol propio", "Acceso expedito"],
-        ubicacion: "Temuco, Chile",
-        entorno: "Entorno tranquilo, a una distancia cómoda de la ciudad.",
-        cerca: [["🚗", "Centro de Temuco", "20 min en auto"], ["🛒", "Supermercado", "15 min en auto"], ["⛽", "Servicentro", "10 min en auto"], ["🛣️", "Ruta principal", "5 min en auto"]]
-      }
-    ];
 
     let opActiva = "", catActiva = "";
     const grid = document.getElementById("gridDestacadas");
@@ -428,18 +371,18 @@
         <div class="m-titulo">${p.titulo}</div>
 
         <h3 class="m-h">Información de la propiedad</h3>
-        <p class="m-txt">${p.desc}</p>
+        <p class="m-txt">${p.desc || ""}</p>
         <div class="chips">${p.meta.split(" · ").map((m) => `<span class="chip">${m}</span>`).join("")}</div>
-        <ul class="lista-check">${p.caract.map((c) => `<li>${c}</li>`).join("")}</ul>
+        <ul class="lista-check">${(p.caract || []).map((c) => `<li>${c}</li>`).join("")}</ul>
 
         <h3 class="m-h">Ubicación y entorno</h3>
         <iframe class="mapa" title="Mapa de ${p.titulo}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen
-          src="https://www.google.com/maps?q=${encodeURIComponent(p.ubicacion)}&z=15&output=embed"></iframe>
-        <a class="mapa-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.ubicacion)}">📍 ${p.ubicacion} · Abrir en Google Maps</a>
+          src="https://www.google.com/maps?q=${encodeURIComponent((p.ubicacion || "Temuco, Chile"))}&z=15&output=embed"></iframe>
+        <a class="mapa-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent((p.ubicacion || "Temuco, Chile"))}">📍 ${(p.ubicacion || "Temuco, Chile")} · Abrir en Google Maps</a>
         ${ytId(p.video) ? `<h4 class="m-sh">Vista aérea del sector</h4>
         <div class="video-wrap"><iframe src="https://www.youtube.com/embed/${ytId(p.video)}?rel=0" title="Video del sector de ${p.titulo}" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>` : ""}
-        <p class="m-txt" style="margin-top:10px">${p.entorno}</p>
-        <ul class="cerca">${p.cerca.map(([ico, nom, dist]) => `<li><span class="c-ico">${ico}</span><span class="c-n">${nom}</span><span class="c-d">${dist}</span></li>`).join("")}</ul>
+        <p class="m-txt" style="margin-top:10px">${p.entorno || ""}</p>
+        <ul class="cerca">${(p.cerca || []).map(([ico, nom, dist]) => `<li><span class="c-ico">${ico}</span><span class="c-n">${nom}</span><span class="c-d">${dist}</span></li>`).join("")}</ul>
         <p class="ejemplo" style="margin-top:8px">Distancias aproximadas</p>
 
         <h3 class="m-h" id="fotosInicio">Fotos</h3>
