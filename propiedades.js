@@ -1,5 +1,29 @@
 const PROPIEDADES = [
   {
+    titulo: "Casa de Prueba (Ejemplo)", op: "venta", cat: "Casa", precio: "3.900 UF", meta: "3 Dorm. · 2 Baños · Temuco",
+    img: "fotos/casa-prueba/fachada.webp",
+    fotos: [
+      "Fachada | fotos/casa-prueba/fachada.webp",
+      "Plano 2D | fotos/casa-prueba/plano.webp",
+      "Vista aérea | fotos/casa-prueba/vista-aerea.webp",
+      "Living-comedor | fotos/casa-prueba/living.webp",
+      "Sala de estar | fotos/casa-prueba/sala.webp",
+      "Cocina | fotos/casa-prueba/cocina.webp",
+      "Cocina 2 | fotos/casa-prueba/cocina2.webp",
+      "Dormitorio principal | fotos/casa-prueba/dormitorio1.webp",
+      "Dormitorio 2 | fotos/casa-prueba/dormitorio2.webp",
+      "Baño | fotos/casa-prueba/bano.webp",
+      "Vista del sector | fotos/casa-prueba/sector1.webp",
+      "Sector 2 | fotos/casa-prueba/sector2.webp",
+      "Desde arriba | fotos/casa-prueba/desde-arriba.webp"
+    ],
+    desc: "Propiedad de ejemplo para probar el diseño. Casa de un piso con espacios luminosos, cocina moderna, patio y estacionamiento.",
+    caract: ["Living-comedor amplio", "Cocina moderna", "Sala de estar", "Patio", "Estacionamiento", "Sala de lavado"],
+    ubicacion: "Temuco, Chile",
+    entorno: "Sector residencial tranquilo, con buen acceso a servicios y avenidas principales.",
+    cerca: [["🛒", "Supermercado", "5 min en auto"], ["🏫", "Colegios", "6 min en auto"], ["🚌", "Transporte público", "3 min a pie"], ["🌳", "Áreas verdes", "8 min a pie"]]
+  },
+  {
     titulo: "Casa Sector El Carmen", op: "venta", cat: "Casa", precio: "4.200 UF", meta: "3 Dorm. · 2 Baños · Temuco",
     img: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80",
     desc: "Casa familiar en un sector residencial de Temuco, con espacios luminosos y buena conectividad.",
