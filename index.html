@@ -32,10 +32,6 @@
     .cat-grid.visible{display:grid}
     .cat-btn{background:#fff;border:1px solid var(--borde);border-radius:8px;padding:10px 8px;font-size:.84rem;color:var(--texto);cursor:pointer;font-weight:500;transition:.2s}
     .cat-btn:hover,.cat-btn.activo{border-color:var(--dorado);background:#fffbeb;color:var(--azul);font-weight:600}
-    .extra-filtros{display:flex;justify-content:center;margin-top:4px}
-    .vid-btn{background:#fff;border:1px solid var(--borde);border-radius:20px;padding:8px 18px;font-size:.84rem;font-weight:600;color:var(--azul);cursor:pointer;transition:.2s;box-shadow:0 2px 6px rgba(11,37,69,.05)}
-    .vid-btn:hover{border-color:var(--dorado);background:#fffbeb}
-    .vid-btn.activo{background:var(--azul);border-color:var(--azul);color:#fff}
     #destacadas{background:var(--gris-suave)}
     .carrusel{position:relative;margin-top:18px}
     .destacadas-grid{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;text-align:left;padding:4px 2px 10px;scrollbar-width:none}
@@ -117,26 +113,31 @@
     .yt img{width:100%;height:100%;object-fit:cover;display:block}
     .yt-play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:rgba(11,37,69,.85);color:#fff;display:grid;place-items:center;font-size:1.6rem;padding-left:4px;border:2px solid #fff}
     .yt-tag{position:absolute;left:10px;bottom:10px;background:rgba(11,37,69,.85);color:#fff;font-size:.78rem;font-weight:700;padding:6px 12px;border-radius:20px}
-    /* Vista de detalle */
+    /* Vista de detalle: foto principal + miniaturas por categoría */
     .gal-hero{position:relative;border-radius:14px;overflow:hidden;cursor:pointer;background:#e2e8f0;margin-bottom:10px}
     .gal-hero img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
     .gal-count{position:absolute;left:10px;bottom:10px;background:rgba(11,37,69,.85);color:#fff;font-size:.78rem;font-weight:700;padding:6px 12px;border-radius:20px}
-    .tira{display:flex;gap:10px;align-items:flex-end;overflow-x:auto;padding-bottom:6px;margin-bottom:14px;scrollbar-width:none}
+    .tira{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;margin-bottom:14px;scrollbar-width:none}
     .tira::-webkit-scrollbar{display:none}
-    .grupo{flex:0 0 auto;display:flex;flex-direction:column;gap:4px}
-    .grupo-t{font-size:.7rem;font-weight:800;color:var(--azul);text-transform:uppercase;letter-spacing:.04em;padding-left:4px}
-    .grupo-f{display:flex;gap:6px;padding:4px;border:1px solid var(--borde);border-radius:12px;background:var(--gris-suave)}
-    .mini{position:relative;flex:0 0 92px;height:76px;border-radius:10px;overflow:hidden;border:2px solid transparent;padding:0;background:#e2e8f0;cursor:pointer}
-    .mini.activo{border-color:var(--dorado)}
-    .mini img{width:100%;height:100%;object-fit:cover;display:block}
+    .cat-mini{position:relative;flex:0 0 118px;height:88px;border-radius:12px;overflow:hidden;border:none;padding:0;background:#e2e8f0;cursor:pointer}
+    .cat-mini img{width:100%;height:100%;object-fit:cover;display:block}
+    .cat-t{position:absolute;inset:auto 0 0 0;padding:18px 7px 6px;font-size:.78rem;font-weight:700;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.75));text-align:left;line-height:1.1}
     .barra{position:sticky;bottom:0;display:flex;gap:10px;background:#fff;border-top:1px solid var(--borde);padding:10px 18px calc(10px + env(safe-area-inset-bottom,0px));margin:24px -18px -36px;box-shadow:0 -2px 10px rgba(11,37,69,.08);z-index:3}
     .barra button{flex:1;padding:13px 8px;border-radius:10px;font-weight:700;font-size:.92rem;cursor:pointer;background:var(--azul);color:#fff;border:2px solid #25d366}
-    .visor{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.94);display:none;flex-direction:column;align-items:center;justify-content:center}
-    .visor.abierto{display:flex}
-    .visor img{max-width:100%;max-height:78vh;object-fit:contain}
-    .visor-cap{color:#fff;font-size:.85rem;margin-top:10px}
-    .visor button{position:absolute;background:rgba(255,255,255,.18);color:#fff;border:none;width:42px;height:42px;border-radius:50%;font-size:1.4rem;cursor:pointer}
-    .v-x{top:14px;right:14px}.v-p{left:10px;top:50%;transform:translateY(-50%)}.v-n{right:10px;top:50%;transform:translateY(-50%)}
+    /* Página de galería (pestañas por categoría, fotos en vertical) */
+    .galeria{position:fixed;inset:0;z-index:200;background:#fff;display:none;flex-direction:column}
+    .galeria.abierto{display:flex}
+    .gal-top{display:flex;align-items:center;gap:12px;padding:10px 16px;border-bottom:1px solid var(--borde);background:#fff}
+    .gal-tit{font-family:var(--serif);font-weight:700;color:var(--azul);font-size:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .gal-tabs{display:flex;overflow-x:auto;border-bottom:1px solid var(--borde);background:#fff;scrollbar-width:none}
+    .gal-tabs::-webkit-scrollbar{display:none}
+    .tab{flex:0 0 auto;padding:14px 16px;background:none;border:none;border-bottom:3px solid transparent;font-weight:600;font-size:.9rem;color:var(--suave);white-space:nowrap;cursor:pointer;font-family:inherit}
+    .tab.activo{color:var(--azul);border-bottom-color:var(--dorado)}
+    .gal-lista{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;background:#fff}
+    .gal-in{max-width:760px;margin:0 auto;padding-bottom:24px}
+    .gal-foto{position:relative;margin:0 0 8px;background:#e2e8f0;min-height:220px}
+    .gal-foto img{width:100%;height:auto;display:block}
+    .gal-etq{position:absolute;left:10px;bottom:10px;background:rgba(11,37,69,.85);color:#fff;font-size:.74rem;font-weight:700;padding:4px 10px;border-radius:14px}
     /* Fundido suave de fotos */
     img.fade{opacity:0;transition:opacity .5s ease}
     img.fade.ok{opacity:1}
@@ -176,9 +177,6 @@
         <button type="button" class="cat-btn" data-cat="Estacionamiento">Estacionamiento</button>
         <button type="button" class="cat-btn" data-cat="Parcela">Parcela</button>
         <button type="button" class="cat-btn" data-cat="Sitio">Sitio</button>
-      </div>
-      <div class="extra-filtros">
-        <button type="button" class="vid-btn" id="vidBtn" aria-pressed="false">🎥 Solo con video aéreo</button>
       </div>
     </div>
   </section>
@@ -278,15 +276,13 @@
     </div>
   </div>
 
-  <div class="visor" id="visor">
-    <button type="button" class="v-x" id="vX" aria-label="Cerrar">✕</button>
-    <button type="button" class="v-p" id="vP" aria-label="Anterior">‹</button>
-    <img id="vImg" alt="" />
-    <div class="visor-cap" id="vCap"></div>
-    <button type="button" class="v-n" id="vN" aria-label="Siguiente">›</button>
+  <div class="galeria" id="galeria" role="dialog" aria-modal="true" aria-label="Galería de fotos">
+    <div class="gal-top"><button type="button" class="volver" id="galX">← Volver</button><div class="gal-tit" id="galTit"></div></div>
+    <div class="gal-tabs" id="galTabs"></div>
+    <div class="gal-lista" id="galLista"></div>
   </div>
 
-  <script src="propiedades.js?v=2"></script>
+  <script src="propiedades.js?v=3"></script>
   <script>
     // ⚠️ Cambia por tu número real de WhatsApp (código país + número, sin + ni espacios)
     const WHATSAPP = "56900000000";
@@ -307,7 +303,7 @@
     const $ = (id) => document.getElementById(id);
     const FADE = `onload="this.classList.add('ok')" onerror="this.classList.add('ok')"`;
 
-    let opActiva = "", catActiva = "", soloVideo = false;
+    let opActiva = "", catActiva = "";
     const grid = $("gridDestacadas");
     const dots = $("dots");
 
@@ -323,13 +319,9 @@
     function pintarDestacadas() {
       const titulo = $("tituloDestacadas");
       const sub = $("subDestacadas");
-      let lista = PROPIEDADES.filter((p) =>
-        (!opActiva || p.op === opActiva) &&
-        (!catActiva || p.cat === catActiva) &&
-        (!soloVideo || ytId(p.video))
-      );
+      let lista = PROPIEDADES.filter((p) => (!opActiva || p.op === opActiva) && (!catActiva || p.cat === catActiva));
 
-      if (!opActiva && !catActiva && !soloVideo) {
+      if (!opActiva && !catActiva) {
         lista = PROPIEDADES.slice();
         titulo.textContent = "Propiedades Destacadas";
         sub.textContent = "Selección inicial de propiedades en venta y arriendo";
@@ -340,7 +332,7 @@
 
       grid.scrollLeft = 0;
       if (lista.length === 0) {
-        grid.innerHTML = `<div class="vacio"><div class="prop-titulo">No hay propiedades con ese filtro por ahora</div><div class="prop-meta">Toca nuevamente un botón activo para quitar el filtro.</div></div>`;
+        grid.innerHTML = `<div class="vacio"><div class="prop-titulo">No hay propiedades con ese filtro por ahora</div><div class="prop-meta">Toca nuevamente el botón activo para ver las destacadas.</div></div>`;
         dots.innerHTML = "";
         return;
       }
@@ -393,13 +385,6 @@
       });
     });
 
-    $("vidBtn").addEventListener("click", () => {
-      soloVideo = !soloVideo;
-      $("vidBtn").classList.toggle("activo", soloVideo);
-      $("vidBtn").setAttribute("aria-pressed", soloVideo);
-      pintarDestacadas();
-    });
-
     document.querySelectorAll(".ba input").forEach((i) => {
       i.addEventListener("input", () => i.parentElement.style.setProperty("--pos", i.value + "%"));
     });
@@ -408,37 +393,45 @@
     const modal = $("modal");
     const modalPanel = $("modalPanel");
     const modalBody = $("modalBody");
-    const visor = $("visor");
-    let fotosAct = [], idx = 0, pAct = null;
+    const galeria = $("galeria");
+    let gruposAct = [], pAct = null;
 
     // "Nombre | ruta" o "Nombre | ruta | Grupo" o solo "ruta"
     const parseFoto = (f) => { const p = f.split("|").map((s) => s.trim()); return p.length < 2 ? { n: "", u: p[0], g: "" } : { n: p[0], u: p[1], g: p[2] || "" }; };
 
-    function setFoto(k) {
-      const N = fotosAct.length;
-      idx = (k + N) % N;
-      const f = fotosAct[idx];
-      const g = $("galImg");
-      if (g) {
-        if (g.getAttribute("src") !== f.u) {
-          g.classList.remove("ok");
-          g.onload = g.onerror = () => g.classList.add("ok");
-          g.src = f.u;
-        } else {
-          g.classList.add("ok");
-        }
-      }
-      const c = $("galN"); if (c) c.textContent = `📷 Ver fotos (${idx + 1}/${N})`;
-      document.querySelectorAll(".mini").forEach((m, j) => m.classList.toggle("activo", j === idx));
-      $("vImg").src = f.u;
-      $("vCap").textContent = `${f.n || "Foto " + (idx + 1)} · ${idx + 1}/${N}`;
+    // ---------- Galería por categorías (fotos en vertical) ----------
+    function pintarGaleria(gi) {
+      const x = gruposAct[gi];
+      if (!x) return;
+      document.querySelectorAll("#galTabs .tab").forEach((t, j) => {
+        t.classList.toggle("activo", j === gi);
+        if (j === gi) t.scrollIntoView({ inline: "center", block: "nearest" });
+      });
+      $("galLista").innerHTML = `<div class="gal-in">${x.fs.map((f) => `
+        <figure class="gal-foto">
+          <img class="fade" src="${f.u}" alt="${f.n || x.g}" loading="lazy" onload="this.classList.add('ok');this.parentNode.style.minHeight='0'" onerror="this.classList.add('ok')">
+          ${f.n ? `<figcaption class="gal-etq">${f.n}</figcaption>` : ""}
+        </figure>`).join("")}</div>`;
+      $("galLista").scrollTop = 0;
     }
-    $("vX").onclick = () => visor.classList.remove("abierto");
-    $("vP").onclick = () => setFoto(idx - 1);
-    $("vN").onclick = () => setFoto(idx + 1);
-    let tx = 0;
-    visor.addEventListener("touchstart", (e) => { tx = e.touches[0].clientX; }, { passive: true });
-    visor.addEventListener("touchend", (e) => { const d = e.changedTouches[0].clientX - tx; if (Math.abs(d) > 50) setFoto(idx + (d < 0 ? 1 : -1)); });
+
+    function abrirGaleria(gi) {
+      try { history.pushState({ gal: true }, "", location.href); } catch (e) {}
+      $("galTit").textContent = pAct.titulo;
+      $("galTabs").innerHTML = gruposAct.map((x, j) => `<button type="button" class="tab" data-g="${j}">${x.g} (${x.fs.length})</button>`).join("");
+      galeria.classList.add("abierto");
+      pintarGaleria(gi);
+    }
+    function ocultarGaleria() { galeria.classList.remove("abierto"); }
+    function cerrarGaleria() {
+      if (history.state && history.state.gal) history.back();
+      else ocultarGaleria();
+    }
+    $("galTabs").addEventListener("click", (e) => {
+      const t = e.target.closest(".tab");
+      if (t) pintarGaleria(+t.dataset.g);
+    });
+    $("galX").addEventListener("click", cerrarGaleria);
 
     function mostrar(i) {
       const p = PROPIEDADES[i];
@@ -448,24 +441,26 @@
       // Agrupar fotos por categoría (Cocina y Cocina 2 quedan juntas)
       const grupos = [];
       lista.forEach((f) => {
-        f.g = f.g || f.n.replace(/\s*\d+$/, "");
-        let x = f.g ? grupos.find((y) => y.g === f.g) : null;
+        f.g = f.g || f.n.replace(/\s*\d+$/, "") || "Fotos";
+        let x = grupos.find((y) => y.g === f.g);
         if (!x) { x = { g: f.g, fs: [] }; grupos.push(x); }
         x.fs.push(f);
       });
-      fotosAct = grupos.flatMap((x) => x.fs);
-      let k = 0;
-      const tira = grupos.map((x) => {
-        const minis = x.fs.map((f) => { const j = k++; return `<button type="button" class="mini${j ? "" : " activo"}" data-j="${j}" aria-label="${f.n || "Foto " + (j + 1)}"><img class="fade" src="${f.u}" alt="" loading="lazy" ${FADE}></button>`; }).join("");
-        return x.g ? `<div class="grupo"><div class="grupo-t">${x.g}${x.fs.length > 1 ? " · " + x.fs.length : ""}</div><div class="grupo-f">${minis}</div></div>` : minis;
-      }).join("");
+      // La pestaña "Todas" va primero; las categorías después
+      gruposAct = [{ g: "Todas", fs: lista }, ...grupos];
 
-      idx = 0;
+      // Una miniatura por categoría, solo con el nombre
+      const tira = grupos.map((x, gi) => `
+        <button type="button" class="cat-mini" data-g="${gi + 1}" aria-label="Ver fotos: ${x.g}">
+          <img class="fade" src="${x.fs[0].u}" alt="" loading="lazy" ${FADE}>
+          <span class="cat-t">${x.g}</span>
+        </button>`).join("");
+
       const ub = p.ubicacion || "Temuco, Chile";
       const vid = ytId(p.video);
       modalBody.innerHTML = `
-        <div class="gal-hero" id="galHero" role="button" tabindex="0" aria-label="Ver fotos">
-          <img class="fade" id="galImg" src="${fotosAct[0].u}" alt="${p.titulo}" ${FADE}><span class="gal-count" id="galN"></span>
+        <div class="gal-hero" id="galHero" role="button" tabindex="0" aria-label="Ver todas las fotos">
+          <img class="fade" src="${lista[0].u}" alt="${p.titulo}" ${FADE}><span class="gal-count">📷 Ver todas las fotos (${lista.length})</span>
         </div>
         <div class="tira">${tira}</div>
         <span class="m-badge">${p.op === "venta" ? "Venta" : "Arriendo"} · ${p.cat}</span>
@@ -486,7 +481,6 @@
         <div class="barra">
           <button type="button" data-b="contacto">Contactar por WhatsApp</button>
         </div>`;
-      setFoto(0);
       modal.classList.add("abierto");
       modal.setAttribute("aria-hidden", "false");
       document.body.style.overflow = "hidden";
@@ -494,9 +488,9 @@
     }
 
     modalBody.addEventListener("click", (e) => {
-      const mini = e.target.closest(".mini");
-      if (mini) { setFoto(+mini.dataset.j); return; }
-      if (e.target.closest("#galHero")) { setFoto(idx); visor.classList.add("abierto"); return; }
+      const cm = e.target.closest(".cat-mini");
+      if (cm) { abrirGaleria(+cm.dataset.g); return; }
+      if (e.target.closest("#galHero")) { abrirGaleria(0); return; }
       if (e.target.closest("[data-b]")) {
         const t = `Hola, quiero más información de: ${pAct.titulo} (${pAct.precio}).`;
         window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t)}`, "_blank", "noopener");
@@ -508,11 +502,11 @@
       }
     });
     modalBody.addEventListener("keydown", (e) => {
-      if ((e.key === "Enter" || e.key === " ") && e.target.id === "galHero") { e.preventDefault(); setFoto(idx); visor.classList.add("abierto"); }
+      if ((e.key === "Enter" || e.key === " ") && e.target.id === "galHero") { e.preventDefault(); abrirGaleria(0); }
     });
 
     function ocultar() {
-      visor.classList.remove("abierto");
+      ocultarGaleria();
       modal.classList.remove("abierto");
       modal.setAttribute("aria-hidden", "true");
       document.body.style.overflow = "";
@@ -549,15 +543,14 @@
     $("cerrar").addEventListener("click", cerrar);
     modal.addEventListener("click", (e) => { if (e.target === modal) cerrar(); });
     document.addEventListener("keydown", (e) => {
-      if (visor.classList.contains("abierto")) {
-        if (e.key === "Escape") visor.classList.remove("abierto");
-        if (e.key === "ArrowLeft") setFoto(idx - 1);
-        if (e.key === "ArrowRight") setFoto(idx + 1);
-        return;
-      }
-      if (e.key === "Escape" && modal.classList.contains("abierto")) cerrar();
+      if (e.key !== "Escape") return;
+      if (galeria.classList.contains("abierto")) { cerrarGaleria(); return; }
+      if (modal.classList.contains("abierto")) cerrar();
     });
-    window.addEventListener("popstate", revisarHash);
+    window.addEventListener("popstate", () => {
+      if (galeria.classList.contains("abierto")) { ocultarGaleria(); return; }
+      revisarHash();
+    });
 
     pintarDestacadas();
     if (location.hash.startsWith("#propiedad-")) revisarHash();
