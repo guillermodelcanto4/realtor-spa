@@ -46,7 +46,7 @@
     .prop-body{padding:12px}
     .prop-precio{font-family:var(--serif);font-weight:700;color:var(--azul);font-size:1.08rem;margin-bottom:2px}
     .prop-titulo{font-weight:700;font-size:.9rem;margin-bottom:3px}
-    .prop-meta{font-size:.78rem;color:var(--suave)}
+    .prop-meta{font-size:.78rem;color:var(--suave);min-height:1.2em}
     .prop-ver{margin-top:8px;font-size:.75rem;font-weight:700;color:var(--dorado)}
     .flecha{position:absolute;top:42%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;border:1px solid var(--borde);background:#fff;color:var(--azul);font-size:1.2rem;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.12);z-index:2;line-height:1}
     .flecha:hover{background:#f0f6ff}
@@ -96,6 +96,26 @@
     .m-txt{font-size:.92rem;color:var(--texto)}
     .chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
     .chip{border:1px solid var(--borde);border-radius:20px;padding:5px 12px;font-size:.82rem;background:var(--gris-suave)}
+    /* Casilleros de características */
+    .datos{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:6px 0 4px}
+    .dato{display:flex;align-items:center;gap:10px;padding:11px 12px;border:1px solid var(--borde);border-radius:10px;background:#fff;font-size:.86rem;font-weight:500;color:var(--texto)}
+    .dato svg{width:20px;height:20px;flex:none;stroke:var(--azul);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    @media(min-width:520px){.datos{grid-template-columns:repeat(3,1fr)}}
+    /* Cuadro de consulta por WhatsApp */
+    .consulta{margin:24px 0 4px;padding:16px;border:1px solid var(--borde);border-radius:14px;background:#fff;box-shadow:0 4px 14px rgba(11,37,69,.08)}
+    .consulta h3{font-family:var(--serif);color:var(--azul);font-size:1.15rem;margin-bottom:2px}
+    .consulta .c-sub{font-size:.84rem;color:var(--suave);margin-bottom:6px}
+    .consulta label{display:block;font-size:.78rem;font-weight:600;color:var(--azul);margin:12px 0 4px}
+    .consulta input,.consulta textarea{width:100%;padding:10px 12px;border:1px solid var(--borde);border-radius:8px;font:inherit;font-size:.9rem;background:#fff;color:var(--texto)}
+    .consulta textarea{min-height:92px;resize:vertical}
+    .consulta input:focus,.consulta textarea:focus{outline:2px solid var(--dorado);border-color:var(--dorado)}
+    .consulta input.error{border-color:#b91c1c}
+    .consulta .err{display:none;color:#b91c1c;font-size:.76rem;margin-top:4px}
+    .consulta .err.visible{display:block}
+    .consulta .enviar{margin-top:14px;width:100%;padding:13px 10px;border:none;border-radius:10px;background:var(--azul);color:#fff;font-weight:700;font-size:.92rem;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+    .consulta .enviar:hover{background:var(--azul-claro)}
+    .consulta .enviar svg{width:18px;height:18px;fill:currentColor}
+    .consulta .nota{margin-top:8px;font-size:.72rem;color:var(--suave);text-align:center}
     .mapa{width:100%;height:260px;border:1px solid var(--borde);border-radius:12px;display:block;background:#e2e8f0}
     .mapa-link{display:inline-block;margin-top:8px;font-size:.84rem;font-weight:600;color:var(--azul);text-decoration:none}
     .mapa-link:hover{color:var(--dorado)}
@@ -218,24 +238,27 @@
       <h2>Todo lo que tu propiedad puede necesitar</h2>
       <p class="sub">Además de vender o arrendar tu propiedad, te ofrecemos servicios opcionales. Tú eliges cuáles necesitas.</p>
 
-      <!-- Fotos: sube bano-antes.webp y bano-despues.webp a la carpeta fotos/servicios/ -->
-      <div class="split" role="img" aria-label="Baño antes y después de la preparación">
-        <div class="mitad">
-          <span class="ph">Foto del antes</span>
-          <img class="fade" src="fotos/servicios/bano-antes.webp" alt="Baño antes de la preparación" loading="lazy" onload="this.classList.add('ok')" onerror="this.style.display='none'" />
-          <span class="etq">Antes</span>
-        </div>
-        <div class="mitad">
-          <span class="ph">Foto del después</span>
-          <img class="fade" src="fotos/servicios/bano-despues.webp" alt="Baño después de la preparación" loading="lazy" onload="this.classList.add('ok')" onerror="this.style.display='none'" />
-          <span class="etq">Después</span>
-        </div>
-      </div>
+      <div style="max-width:560px;margin:0 auto;text-align:left">
+        <div class="card-mini" style="margin-bottom:22px"><strong>🏠 Administración de arriendo</strong><span>Cobramos la renta cada mes y te la depositamos. Si el arrendatario se atrasa, lo contactamos y hacemos seguimiento hasta regularizar el pago. Si durante el arriendo la propiedad necesita alguna reparación, la coordinamos.</span></div>
 
-      <div class="tarjetas-3">
-        <div class="card-mini"><strong>🔧 Preparación previa</strong><span>Antes de publicar, te asesoramos y coordinamos los arreglos que tu propiedad necesite, como pintura, reparaciones menores y presentación, para venderla o arrendarla mejor. Lo acordamos contigo según cada caso.</span></div>
-        <div class="card-mini"><strong>🏠 Administración de arriendo</strong><span>Cobramos la renta cada mes y te la depositamos. Si el arrendatario se atrasa, lo contactamos y hacemos seguimiento hasta regularizar el pago. Si durante el arriendo la propiedad necesita alguna reparación, la coordinamos.</span></div>
-        <div class="card-mini"><strong>🛡️ Garantía de arriendo</strong><span>Al terminar el arriendo, gestionamos las reparaciones de los daños con cargo a la garantía, para que recibas tu propiedad en las mismas condiciones en que la entregaste.</span></div>
+        <!-- Fotos: sube bano-antes.webp y bano-despues.webp a la carpeta fotos/servicios/ -->
+        <div class="split" style="max-width:100%" role="img" aria-label="Baño antes y después de la preparación">
+          <div class="mitad">
+            <span class="ph">Foto del antes</span>
+            <img class="fade" src="fotos/servicios/bano-antes.webp" alt="Baño antes de la preparación" loading="lazy" onload="this.classList.add('ok')" onerror="this.style.display='none'" />
+            <span class="etq">Antes</span>
+          </div>
+          <div class="mitad">
+            <span class="ph">Foto del después</span>
+            <img class="fade" src="fotos/servicios/bano-despues.webp" alt="Baño después de la preparación" loading="lazy" onload="this.classList.add('ok')" onerror="this.style.display='none'" />
+            <span class="etq">Después</span>
+          </div>
+        </div>
+
+        <div class="tarjetas-3" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
+          <div class="card-mini"><strong>🔧 Preparación previa</strong><span>Antes de publicar, te asesoramos y coordinamos los arreglos que tu propiedad necesite, como pintura, reparaciones menores y presentación, para venderla o arrendarla mejor. Lo acordamos contigo según cada caso.</span></div>
+          <div class="card-mini"><strong>🛡️ Garantía de arriendo</strong><span>Al terminar el arriendo, gestionamos las reparaciones de los daños con cargo a la garantía, para que recibas tu propiedad en las mismas condiciones en que la entregaste.</span></div>
+        </div>
       </div>
     </div>
   </section>
@@ -287,7 +310,7 @@
     <div class="gal-lista" id="galLista"></div>
   </div>
 
-  <script src="propiedades.js?v=4"></script>
+  <script src="propiedades.js?v=5"></script>
   <script>
     // ⚠️ Cambia por tu número real de WhatsApp (código país + número, sin + ni espacios)
     const WHATSAPP = "56900000000";
@@ -307,6 +330,43 @@
     const ytId = (u) => { const m = (u || "").match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/); return m ? m[1] : null; };
     const $ = (id) => document.getElementById(id);
     const FADE = `onload="this.classList.add('ok')" onerror="this.classList.add('ok')"`;
+
+    // ---------- Características (casilleros) ----------
+    const IC = {
+      dorm: '<svg viewBox="0 0 24 24"><path d="M3 18V7"/><path d="M3 13h18v5"/><path d="M21 13v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="10" r="1.6"/></svg>',
+      banos: '<svg viewBox="0 0 24 24"><path d="M4 12h16v3a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/><path d="M6 12V6a2 2 0 0 1 3.5-1.3"/><path d="M7 19l-1 2M17 19l1 2"/></svg>',
+      area: '<svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>',
+      auto: '<svg viewBox="0 0 24 24"><path d="M5 16v-5l2-5h10l2 5v5z"/><path d="M5 12h14"/><circle cx="8" cy="16" r="1.5"/><circle cx="16" cy="16" r="1.5"/></svg>',
+      caja: '<svg viewBox="0 0 24 24"><path d="M3 7l9-4 9 4-9 4z"/><path d="M3 7v10l9 4 9-4V7"/><path d="M12 11v10"/></svg>',
+      edif: '<svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="1"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2"/></svg>'
+    };
+    const tieneVal = (v) => v !== undefined && v !== null && String(v).trim() !== "";
+    const toNum = (v) => { const s = String(v).trim().replace(/\./g, "").replace(",", "."); return /^\d+(\.\d+)?$/.test(s) ? parseFloat(s) : null; };
+    const miles = (n) => { const [a, b] = String(n).split("."); return a.replace(/\B(?=(\d{3})+(?!\d))/g, ".") + (b ? "," + b : ""); };
+    const cant = (v, s, pl) => { const n = toNum(v); return n === null ? String(v).trim() : `${miles(n)} ${n === 1 ? s : pl}`; };
+    const m2f = (v, suf) => { const n = toNum(v); return n === null ? String(v).trim() : `${miles(n)} m²${suf ? " " + suf : ""}`; };
+
+    function datosProp(p) {
+      const d = [];
+      if (tieneVal(p.dorm)) d.push([IC.dorm, cant(p.dorm, "Dormitorio", "Dormitorios")]);
+      if (tieneVal(p.banos)) d.push([IC.banos, cant(p.banos, "Baño", "Baños")]);
+      if (tieneVal(p.m2)) d.push([IC.area, m2f(p.m2, "totales")]);
+      if (tieneVal(p.m2c)) d.push([IC.area, m2f(p.m2c, "construidos")]);
+      if (tieneVal(p.estac)) d.push([IC.auto, cant(p.estac, "Estacionamiento", "Estacionamientos")]);
+      if (tieneVal(p.bodega)) d.push([IC.caja, cant(p.bodega, "Bodega", "Bodegas")]);
+      if (tieneVal(p.piso)) { const n = toNum(p.piso); d.push([IC.edif, n === null ? String(p.piso).trim() : "Piso " + n]); }
+      return d;
+    }
+
+    // Resumen corto de la tarjeta: usa "meta" si existe; si no, lo arma con los datos
+    function metaCard(p) {
+      if (p.meta) return p.meta;
+      const t = [];
+      if (tieneVal(p.dorm)) t.push(cant(p.dorm, "Dorm.", "Dorm."));
+      if (tieneVal(p.banos)) t.push(cant(p.banos, "Baño", "Baños"));
+      if (tieneVal(p.m2)) t.push(m2f(p.m2, ""));
+      return t.join(" · ");
+    }
 
     let opActiva = "", catActiva = "";
     // Máximo de destacadas en portada (lo define el admin dentro de propiedades.js)
@@ -354,7 +414,7 @@
           <div class="prop-body">
             <div class="prop-precio">${p.precio}</div>
             <div class="prop-titulo">${p.titulo}</div>
-            <div class="prop-meta">${p.meta}</div>
+            <div class="prop-meta">${metaCard(p)}</div>
             <div class="prop-ver">Ver detalles →</div>
           </div>
         </article>`).join("");
@@ -398,7 +458,7 @@
     const modalPanel = $("modalPanel");
     const modalBody = $("modalBody");
     const galeria = $("galeria");
-    let gruposAct = [], pAct = null;
+    let gruposAct = [], pAct = null, pIdx = 0;
 
     // "Nombre | ruta" o "Nombre | ruta | Grupo" o solo "ruta"
     const parseFoto = (f) => { const p = f.split("|").map((s) => s.trim()); return p.length < 2 ? { n: "", u: p[0], g: "" } : { n: p[0], u: p[1], g: p[2] || "" }; };
@@ -439,7 +499,7 @@
 
     function mostrar(i) {
       const p = PROPIEDADES[i];
-      pAct = p;
+      pAct = p; pIdx = i;
       const lista = (p.fotos && p.fotos.length ? p.fotos : [p.img, ...FOTOS_EJEMPLO]).map(parseFoto);
 
       // Agrupar fotos por nombre (distingue mayúsculas): Cocina 1, Cocina 2 → "Cocina"
@@ -462,6 +522,8 @@
           <span class="cat-t">${x.g}</span>
         </button>`).join("");
 
+      const datos = datosProp(p);
+      const chips = !datos.length && p.meta ? `<div class="chips">${p.meta.split(" · ").map((m) => `<span class="chip">${m}</span>`).join("")}</div>` : "";
       const ub = p.ubicacion || "Temuco, Chile";
       const vid = ytId(p.video);
       modalBody.innerHTML = `
@@ -472,10 +534,20 @@
         <span class="m-badge">${p.op === "venta" ? "Venta" : "Arriendo"} · ${p.cat}</span>
         <div class="m-precio">${p.precio}</div>
         <div class="m-titulo">${p.titulo}</div>
-        <div class="chips">${p.meta.split(" · ").map((m) => `<span class="chip">${m}</span>`).join("")}</div>
-        <h3 class="m-h">Información de la propiedad</h3>
-        <p class="m-txt">${p.desc || ""}</p>
-        <ul class="lista-check">${(p.caract || []).map((c) => `<li>${c}</li>`).join("")}</ul>
+        ${chips}
+        ${datos.length ? `<h3 class="m-h">Características</h3><div class="datos">${datos.map(([ic, t]) => `<div class="dato">${ic}<span>${t}</span></div>`).join("")}</div>` : ""}
+        ${p.desc ? `<h3 class="m-h">Información de la propiedad</h3><p class="m-txt">${p.desc}</p>` : ""}
+        <form class="consulta" id="formConsulta" novalidate>
+          <h3>¿Te interesa esta propiedad?</h3>
+          <p class="c-sub">Escríbenos por WhatsApp y te respondemos con la información de esta propiedad.</p>
+          <label for="cNombre">Nombre completo</label>
+          <input id="cNombre" type="text" autocomplete="name" placeholder="Tu nombre">
+          <div class="err" id="cErr">Escribe tu nombre para continuar.</div>
+          <label for="cMsg">Mensaje</label>
+          <textarea id="cMsg">Me interesa recibir más información sobre ${p.titulo} (${p.precio}).</textarea>
+          <button type="submit" class="enviar"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.8 14.2c-.2.7-1.4 1.3-1.9 1.3-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5-4.5-.1-.2-1.2-1.6-1.2-3s.8-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.7 1.2 1.5 1.9 1 .9 1.9 1.2 2.2 1.3.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.3z"/></svg>Consultar por esta propiedad</button>
+          <div class="nota">Se abrirá WhatsApp con tu mensaje listo para enviar.</div>
+        </form>
         <h3 class="m-h">Ubicación y entorno</h3>
         <iframe class="mapa" loading="lazy" title="Mapa de ${ub}" allowfullscreen referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=${encodeURIComponent(ub)}&z=15&output=embed"></iframe>
         <a class="mapa-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(ub)}">📍 Abrir en Google Maps · ${ub}</a>
@@ -509,6 +581,26 @@
     });
     modalBody.addEventListener("keydown", (e) => {
       if ((e.key === "Enter" || e.key === " ") && e.target.id === "galHero") { e.preventDefault(); abrirGaleria(0); }
+    });
+
+    // Cuadro de consulta: el mensaje llega por WhatsApp desde el número del cliente
+    modalBody.addEventListener("submit", (e) => {
+      if (e.target.id !== "formConsulta") return;
+      e.preventDefault();
+      const nombre = $("cNombre").value.trim();
+      if (!nombre) {
+        $("cNombre").classList.add("error");
+        $("cErr").classList.add("visible");
+        $("cNombre").focus();
+        return;
+      }
+      const msg = $("cMsg").value.trim() || `Me interesa recibir más información sobre ${pAct.titulo} (${pAct.precio}).`;
+      const url = location.href.split("#")[0] + "#propiedad-" + pIdx;
+      const t = `Hola, soy ${nombre}. ${msg}\n\nVer propiedad: ${url}`;
+      window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t)}`, "_blank", "noopener");
+    });
+    modalBody.addEventListener("input", (e) => {
+      if (e.target.id === "cNombre") { e.target.classList.remove("error"); $("cErr").classList.remove("visible"); }
     });
 
     function ocultar() {
