@@ -1,565 +1,267 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Realtor SpA</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
-  <style>
-    :root{--azul:#0b2545;--azul-claro:#134074;--dorado:#c6973f;--texto:#1e293b;--suave:#64748b;--borde:#e2e8f0;--fondo:#fff;--gris-suave:#f8fafc;--serif:"Playfair Display",Georgia,"Times New Roman",serif}
-    *{box-sizing:border-box;margin:0;padding:0}
-    html{scroll-behavior:smooth}
-    body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--fondo);color:var(--texto);line-height:1.5}
-    .wrap{max-width:980px;margin:0 auto;padding:0 18px}
-    header{background:#fff;border-bottom:1px solid var(--borde);padding:18px 0 12px;text-align:center;box-shadow:0 2px 10px rgba(11,37,69,.05)}
-    .logo-img{height:clamp(150px,34vw,210px);width:auto;max-width:90%;object-fit:contain;margin:0 auto 10px;display:block}
-    nav{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;font-size:.88rem}
-    nav a{color:var(--texto);text-decoration:none;font-weight:500}
-    nav a:hover{color:var(--dorado)}
-    .bloque{padding:42px 0;border-bottom:1px solid #f1f5f9}
-    .centro{text-align:center}
-    h1,h2{color:var(--azul);font-weight:700;font-family:var(--serif);letter-spacing:.005em}
-    h1{font-size:clamp(1.7rem,4vw,2.25rem);margin-bottom:6px}
-    h2{font-size:clamp(1.35rem,3vw,1.8rem);margin-bottom:6px}
-    .sub{color:var(--suave);font-size:.92rem;margin-bottom:22px}
-    .op-grid{display:grid;grid-template-columns:repeat(2,minmax(140px,230px));gap:12px;justify-content:center;margin-bottom:16px}
-    .op-btn{background:#fff;border:1px solid var(--borde);border-radius:10px;padding:14px 12px;cursor:pointer;font-weight:700;color:var(--azul);font-size:.82rem;letter-spacing:.03em;transition:.2s;box-shadow:0 2px 6px rgba(11,37,69,.05)}
-    .op-btn:hover,.op-btn.activo{border-color:var(--azul);background:#f0f6ff}
-    .op-btn span{display:block;font-size:1.2rem;margin-bottom:4px}
-    .cat-grid{display:none;grid-template-columns:repeat(4,1fr);gap:10px;max-width:760px;margin:0 auto 14px}
-    .cat-grid.visible{display:grid}
-    .cat-btn{background:#fff;border:1px solid var(--borde);border-radius:8px;padding:10px 8px;font-size:.84rem;color:var(--texto);cursor:pointer;font-weight:500;transition:.2s}
-    .cat-btn:hover,.cat-btn.activo{border-color:var(--dorado);background:#fffbeb;color:var(--azul);font-weight:600}
-    #destacadas{background:var(--gris-suave)}
-    .carrusel{position:relative;margin-top:18px}
-    .destacadas-grid{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;text-align:left;padding:4px 2px 10px;scrollbar-width:none}
-    .destacadas-grid::-webkit-scrollbar{display:none}
-    .prop-card{flex:0 0 calc((100% - 32px)/3);scroll-snap-align:start;border:1px solid var(--borde);border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 2px 8px rgba(11,37,69,.06);transition:.2s;cursor:pointer}
-    .prop-card:hover{transform:translateY(-2px);border-color:#cbd5e1}
-    .prop-card:focus-visible{outline:2px solid var(--dorado);outline-offset:2px}
-    .prop-img-wrap{position:relative;height:140px;background:#e2e8f0}
-    .prop-img-wrap img{width:100%;height:100%;object-fit:cover;display:block}
-    .prop-badge{position:absolute;top:8px;left:8px;background:rgba(255,255,255,.95);color:var(--azul);font-size:.68rem;font-weight:800;padding:3px 8px;border-radius:5px;text-transform:uppercase}
-    .prop-drone{position:absolute;top:8px;right:8px;background:rgba(11,37,69,.9);color:#fff;font-size:.66rem;font-weight:700;padding:3px 8px;border-radius:5px;border:1px solid var(--dorado);letter-spacing:.02em}
-    .prop-body{padding:12px}
-    .prop-precio{font-family:var(--serif);font-weight:700;color:var(--azul);font-size:1.08rem;margin-bottom:2px}
-    .prop-titulo{font-weight:700;font-size:.9rem;margin-bottom:3px}
-    .prop-meta{font-size:.78rem;color:var(--suave)}
-    .prop-ver{margin-top:8px;font-size:.75rem;font-weight:700;color:var(--dorado)}
-    .flecha{position:absolute;top:42%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;border:1px solid var(--borde);background:#fff;color:var(--azul);font-size:1.2rem;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.12);z-index:2;line-height:1}
-    .flecha:hover{background:#f0f6ff}
-    .flecha.izq{left:-14px}.flecha.der{right:-14px}
-    .dots{display:flex;justify-content:center;gap:7px;margin-top:10px}
-    .dot{width:8px;height:8px;border-radius:50%;background:#cbd5e1;border:none;cursor:pointer;padding:0}
-    .dot.activo{background:var(--azul)}
-    .vacio{flex:1 0 100%;border:1px solid var(--borde);border-radius:12px;background:#fff;padding:18px;text-align:center}
-    .captacion-box{max-width:660px;margin:0 auto;text-align:center}
-    .kicker{font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--dorado);margin-bottom:6px}
-    .btn-wsp{background:var(--azul);color:#fff;border:none;padding:11px 22px;border-radius:7px;font-weight:600;font-size:.88rem;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
-    .btn-wsp:hover{background:var(--azul-claro)}
-    .btn-wsp svg{width:16px;height:16px;fill:currentColor}
-    .dos-col{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:center}
-    .lista-check{list-style:none;margin:12px 0 18px;display:grid;gap:7px;font-size:.88rem}
-    .lista-check li::before{content:"✓ ";color:var(--dorado);font-weight:700}
-    .foto-servicio{width:100%;height:210px;object-fit:cover;border-radius:12px;border:1px solid var(--borde);box-shadow:0 4px 14px rgba(11,37,69,.1)}
-    .tarjetas-3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:6px;text-align:left}
-    .card-mini{border:1px solid var(--borde);border-radius:10px;padding:16px;background:#fff;box-shadow:0 2px 8px rgba(11,37,69,.04)}
-    .card-mini strong{display:block;color:var(--azul);font-size:.95rem;margin-bottom:6px}
-    .card-mini span{font-size:.84rem;color:var(--suave);display:block}
-    footer{text-align:center;padding:28px 18px;font-size:.82rem;color:var(--suave);background:var(--gris-suave)}
-    .footer-marca{font-family:var(--serif);font-weight:700;color:var(--azul);letter-spacing:.08em;margin-bottom:4px;font-size:1rem}
-    .redes{display:flex;justify-content:center;gap:16px;margin:10px 0}
-    .redes a{color:var(--suave);display:inline-flex}
-    .redes a:hover{color:var(--dorado)}
-    .redes svg{width:20px;height:20px;fill:currentColor}
-    /* Foto dividida: antes / después (fija) */
-    .split{position:relative;display:grid;grid-template-columns:1fr 1fr;aspect-ratio:16/10;max-width:520px;margin:0 auto 22px;border-radius:12px;overflow:hidden;border:1px solid var(--borde);box-shadow:0 4px 14px rgba(11,37,69,.1);background:#e2e8f0}
-    .split::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:3px;background:#fff;transform:translateX(-50%);box-shadow:0 0 6px rgba(0,0,0,.35);z-index:3}
-    .mitad{position:relative;display:grid;place-items:center;background:#e2e8f0;overflow:hidden}
-    .mitad .ph{font-size:.8rem;font-weight:600;color:var(--suave)}
-    .mitad img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-    .mitad .etq{position:absolute;top:10px;left:10px;z-index:2;padding:3px 9px;border-radius:5px;font-size:.68rem;font-weight:800;background:rgba(255,255,255,.95);color:var(--azul);text-transform:uppercase}
-    .ejemplo{font-size:.72rem;color:var(--suave);margin-bottom:6px}
-    .modal{display:none;position:fixed;inset:0;z-index:100;background:rgba(11,37,69,.55)}
-    .modal.abierto{display:block}
-    .modal-panel{position:absolute;inset:0;background:#fff;overflow-y:auto;-webkit-overflow-scrolling:touch}
-    .modal-top{position:sticky;top:0;z-index:4;background:#fff;border-bottom:1px solid var(--borde);padding:8px 16px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;box-shadow:0 2px 10px rgba(11,37,69,.05)}
-    .modal-logo{height:56px;width:auto;max-width:100%;object-fit:contain;display:block}
-    .volver{background:none;border:none;color:var(--azul);font-weight:700;font-size:.95rem;cursor:pointer;padding:6px 0;justify-self:start}
-    .modal-body{padding:18px 18px 36px;text-align:left;max-width:680px;margin:0 auto}
-    .m-badge{display:inline-block;background:#f0f6ff;color:var(--azul);font-size:.7rem;font-weight:800;padding:3px 9px;border-radius:5px;text-transform:uppercase;margin-bottom:8px}
-    .m-precio{font-family:var(--serif);font-size:1.7rem;font-weight:700;color:var(--azul);line-height:1.2}
-    .m-titulo{font-family:var(--serif);font-size:1.2rem;font-weight:600;margin-top:2px;color:var(--texto)}
-    .m-h{font-family:var(--serif);font-size:1.1rem;color:var(--azul);margin:24px 0 8px}
-    .m-txt{font-size:.92rem;color:var(--texto)}
-    .chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
-    .chip{border:1px solid var(--borde);border-radius:20px;padding:5px 12px;font-size:.82rem;background:var(--gris-suave)}
-    .mapa{width:100%;height:260px;border:1px solid var(--borde);border-radius:12px;display:block;background:#e2e8f0}
-    .mapa-link{display:inline-block;margin-top:8px;font-size:.84rem;font-weight:600;color:var(--azul);text-decoration:none}
-    .mapa-link:hover{color:var(--dorado)}
-    .cerca{list-style:none;display:grid;gap:8px;margin-top:12px}
-    .cerca li{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--borde);border-radius:10px;font-size:.88rem;background:#fff}
-    .c-ico{font-size:1.1rem}
-    .c-n{flex:1}
-    .c-d{color:var(--suave);font-size:.8rem;white-space:nowrap}
-    .video-wrap{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;border:1px solid var(--borde);background:#000}
-    .video-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-    /* Miniatura de YouTube */
-    .yt{position:relative;display:block;width:100%;aspect-ratio:16/9;margin-top:10px;padding:0;border:1px solid var(--borde);border-radius:12px;overflow:hidden;background:#000;cursor:pointer}
-    .yt img{width:100%;height:100%;object-fit:cover;display:block}
-    .yt-play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:rgba(11,37,69,.85);color:#fff;display:grid;place-items:center;font-size:1.6rem;padding-left:4px;border:2px solid #fff}
-    .yt-tag{position:absolute;left:10px;bottom:10px;background:rgba(11,37,69,.85);color:#fff;font-size:.78rem;font-weight:700;padding:6px 12px;border-radius:20px}
-    /* Vista de detalle: foto principal + miniaturas por categoría */
-    .gal-hero{position:relative;border-radius:14px;overflow:hidden;cursor:pointer;background:#e2e8f0;margin-bottom:10px}
-    .gal-hero img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
-    .gal-count{position:absolute;left:10px;bottom:10px;background:rgba(11,37,69,.85);color:#fff;font-size:.78rem;font-weight:700;padding:6px 12px;border-radius:20px}
-    .tira{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;margin-bottom:14px;scrollbar-width:none}
-    .tira::-webkit-scrollbar{display:none}
-    .cat-mini{position:relative;flex:0 0 118px;height:88px;border-radius:12px;overflow:hidden;border:none;padding:0;background:#e2e8f0;cursor:pointer}
-    .cat-mini img{width:100%;height:100%;object-fit:cover;display:block}
-    .cat-t{position:absolute;inset:auto 0 0 0;padding:18px 7px 6px;font-size:.78rem;font-weight:700;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.75));text-align:left;line-height:1.1}
-    .barra{position:sticky;bottom:0;display:flex;gap:10px;background:#fff;border-top:1px solid var(--borde);padding:10px 18px calc(10px + env(safe-area-inset-bottom,0px));margin:24px -18px -36px;box-shadow:0 -2px 10px rgba(11,37,69,.08);z-index:3}
-    .barra button{flex:1;padding:13px 8px;border-radius:10px;font-weight:700;font-size:.92rem;cursor:pointer;background:var(--azul);color:#fff;border:2px solid #25d366}
-    /* Página de galería (pestañas por categoría, fotos en vertical) */
-    .galeria{position:fixed;inset:0;z-index:200;background:#fff;display:none;flex-direction:column}
-    .galeria.abierto{display:flex}
-    .gal-top{display:flex;align-items:center;gap:12px;padding:10px 16px;border-bottom:1px solid var(--borde);background:#fff}
-    .gal-tit{font-family:var(--serif);font-weight:700;color:var(--azul);font-size:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-    .gal-tabs{display:flex;overflow-x:auto;border-bottom:1px solid var(--borde);background:#fff;scrollbar-width:none}
-    .gal-tabs::-webkit-scrollbar{display:none}
-    .tab{flex:0 0 auto;padding:14px 16px;background:none;border:none;border-bottom:3px solid transparent;font-weight:600;font-size:.9rem;color:var(--suave);white-space:nowrap;cursor:pointer;font-family:inherit}
-    .tab.activo{color:var(--azul);border-bottom-color:var(--dorado)}
-    .gal-lista{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;background:#fff}
-    .gal-in{max-width:760px;margin:0 auto;padding-bottom:24px}
-    .gal-foto{position:relative;margin:0 0 8px;background:#e2e8f0;min-height:220px}
-    .gal-foto img{width:100%;height:auto;display:block}
-    .gal-etq{position:absolute;left:10px;bottom:10px;background:rgba(11,37,69,.85);color:#fff;font-size:.74rem;font-weight:700;padding:4px 10px;border-radius:14px}
-    /* Fundido suave de fotos */
-    img.fade{opacity:0;transition:opacity .5s ease}
-    img.fade.ok{opacity:1}
-    @media (prefers-reduced-motion:reduce){img.fade{transition:none}}
-    @media(max-width:760px){.prop-card{flex-basis:78%}.flecha.izq{left:-6px}.flecha.der{right:-6px}}
-    @media(min-width:760px){.modal-panel{inset:24px auto 24px 50%;width:700px;transform:translateX(-50%);border-radius:14px}}
-    @media(max-width:680px){.cat-grid{grid-template-columns:repeat(2,1fr)}.dos-col,.tarjetas-3{grid-template-columns:1fr}}
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex,nofollow" />
+<title>Admin · Realtor SpA</title>
+<style>
+:root{--azul:#0b2545;--azul-claro:#134074;--dorado:#c6973f;--texto:#1e293b;--suave:#64748b;--borde:#e2e8f0;--gris:#f8fafc}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--gris);color:var(--texto);line-height:1.45}
+header{background:var(--azul);color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;position:sticky;top:0;z-index:5}
+header h1{font-size:1.05rem}
+.wrap{max-width:860px;margin:0 auto;padding:18px}
+.card{background:#fff;border:1px solid var(--borde);border-radius:12px;padding:16px;margin-bottom:16px;box-shadow:0 2px 8px rgba(11,37,69,.05)}
+h2{color:var(--azul);font-size:1.05rem;margin-bottom:10px}
+label{display:block;font-size:.8rem;font-weight:600;color:var(--azul);margin:10px 0 4px}
+input,select,textarea{width:100%;padding:9px 10px;border:1px solid var(--borde);border-radius:8px;font:inherit;font-size:.9rem;background:#fff}
+textarea{min-height:80px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--dorado);border-color:var(--dorado)}
+.fila{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fila3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+small{color:var(--suave);font-size:.74rem}
+.btn{border:none;border-radius:8px;padding:9px 16px;font-weight:600;font-size:.86rem;cursor:pointer;background:var(--azul);color:#fff}
+.btn:hover{background:var(--azul-claro)}
+.btn.sec{background:#fff;color:var(--azul);border:1px solid var(--borde)}
+.btn.sec:hover{background:#f0f6ff}
+.btn.oro{background:var(--dorado)}
+.btn.rojo{background:#fff;color:#b91c1c;border:1px solid #fecaca}
+.acciones{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.item{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--borde)}
+.item:last-child{border:none}
+.item img{width:64px;height:48px;object-fit:cover;border-radius:6px;background:#e2e8f0;flex:none}
+.item .info{flex:1;min-width:0}
+.item .t{font-weight:700;font-size:.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item .m{font-size:.78rem;color:var(--suave)}
+.item .bt{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.item .bt button{padding:5px 9px;font-size:.76rem}
+.aviso{background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:10px 12px;font-size:.82rem;margin-bottom:14px}
+.dest-bar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:0 0 12px;padding:10px 12px;background:#fffbeb;border:1px solid #fde68a;border-radius:8px;font-size:.86rem}
+.dest-bar label{margin:0;display:flex;align-items:center;gap:8px}
+.dest-bar input{width:70px;padding:6px 8px}
+.cont{font-weight:800;color:var(--azul)}
+.cont.lleno{color:#b91c1c}
+label.chk{display:flex;gap:10px;align-items:center;margin-top:14px;padding:10px 12px;border:1px solid #fde68a;background:#fffbeb;border-radius:8px;font-size:.9rem;cursor:pointer}
+label.chk input{width:auto;margin:0}
+.estrella{color:var(--dorado)}
+#msg{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--azul);color:#fff;padding:10px 18px;border-radius:8px;font-size:.86rem;display:none;z-index:10;max-width:90%;text-align:center}
+@media(max-width:600px){.fila{grid-template-columns:1fr}.fila3{grid-template-columns:1fr 1fr}.item{flex-wrap:wrap}.item .bt{width:100%;justify-content:flex-start}}
+</style>
 </head>
 <body>
-  <header>
-    <div class="wrap">
-      <img src="file_00000000aebc820eace43edb29d545e2.png" alt="Realtor SpA" class="logo-img" />
-      <nav>
-        <a href="#buscar">Inicio</a>
-        <a href="#servicios">Servicios</a>
-        <a href="#captacion">Nosotros</a>
-        <a href="#captacion">Contacto</a>
-      </nav>
-    </div>
-  </header>
+<header>
+  <h1>Realtor SpA · Administrar propiedades</h1>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <button class="btn sec" id="desdeSitio">↻ Cargar desde el sitio</button>
+    <label class="btn sec" style="margin:0;cursor:pointer">Cargar propiedades.js<input type="file" id="importar" accept=".js,.json" hidden></label>
+    <button class="btn oro" id="exportar">⬇ Descargar propiedades.js</button>
+  </div>
+</header>
 
-  <section class="bloque centro" id="buscar">
-    <div class="wrap">
-      <h1>¿Qué propiedad buscas?</h1>
-      <p class="sub">Encuentra tu próximo hogar o inversión con Realtor SpA</p>
-      <div class="op-grid">
-        <button type="button" class="op-btn" data-op="venta"><span>🏠</span>PROPIEDADES EN VENTA</button>
-        <button type="button" class="op-btn" data-op="arriendo"><span>🏢</span>PROPIEDADES EN ARRIENDO</button>
-      </div>
-      <div class="cat-grid" id="catGrid">
-        <button type="button" class="cat-btn" data-cat="Casa">Casa</button>
-        <button type="button" class="cat-btn" data-cat="Departamento">Departamento</button>
-        <button type="button" class="cat-btn" data-cat="Oficina">Oficina</button>
-        <button type="button" class="cat-btn" data-cat="Comercial">Comercial</button>
-        <button type="button" class="cat-btn" data-cat="Bodega">Bodega</button>
-        <button type="button" class="cat-btn" data-cat="Estacionamiento">Estacionamiento</button>
-        <button type="button" class="cat-btn" data-cat="Parcela">Parcela</button>
-        <button type="button" class="cat-btn" data-cat="Sitio">Sitio</button>
-      </div>
-    </div>
-  </section>
-
-  <section class="bloque centro" id="destacadas">
-    <div class="wrap">
-      <div class="kicker">Oportunidades Destacadas</div>
-      <h2 id="tituloDestacadas">Propiedades Destacadas</h2>
-      <p class="sub" id="subDestacadas">Selección inicial de propiedades en venta y arriendo</p>
-      <div class="carrusel">
-        <button type="button" class="flecha izq" id="prev" aria-label="Anterior">‹</button>
-        <div class="destacadas-grid" id="gridDestacadas"></div>
-        <button type="button" class="flecha der" id="next" aria-label="Siguiente">›</button>
-      </div>
-      <div class="dots" id="dots"></div>
-    </div>
-  </section>
-
-  <section class="bloque" id="captacion">
-    <div class="wrap captacion-box">
-      <h2>¿Necesitas vender o arrendar tu propiedad?</h2>
-      <p class="sub" style="font-size:1rem">No esperamos a que alguien pase y vea el letrero. Con video aéreo, fotos profesionales y publicidad en portales y redes, llevamos tu propiedad a quienes la están buscando.</p>
-
-      <ul class="lista-check" style="max-width:440px;margin:0 auto 22px;text-align:left">
-        <li>Fotos profesionales y video con dron del entorno</li>
-        <li>Publicidad segmentada en portales y redes sociales</li>
-        <li>Respuesta rápida a cada interesado por WhatsApp</li>
-        <li>Informe para ti con visitas y consultas de tu propiedad</li>
-      </ul>
-
-      <a class="btn-wsp wsp" data-msg="Hola, quiero vender o arrendar mi propiedad con Realtor SpA." href="#">
-        <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.8 14.2c-.2.7-1.4 1.3-1.9 1.3-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5-4.5-.1-.2-1.2-1.6-1.2-3s.8-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.7 1.2 1.5 1.9 1 .9 1.9 1.2 2.2 1.3.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.3z"/></svg>
-        Contactar para vender o arrendar
-      </a>
-    </div>
-  </section>
-
-  <section class="bloque centro" id="servicios">
-    <div class="wrap" style="max-width:860px">
-      <div class="kicker">Servicios adicionales</div>
-      <h2>Todo lo que tu propiedad puede necesitar</h2>
-      <p class="sub">Además de vender o arrendar tu propiedad, te ofrecemos servicios opcionales. Tú eliges cuáles necesitas.</p>
-
-      <!-- Fotos: sube bano-antes.webp y bano-despues.webp a la carpeta fotos/servicios/ -->
-      <div class="split" role="img" aria-label="Baño antes y después de la preparación">
-        <div class="mitad">
-          <span class="ph">Foto del antes</span>
-          <img class="fade" src="fotos/servicios/bano-antes.webp" alt="Baño antes de la preparación" loading="lazy" onload="this.classList.add('ok')" onerror="this.style.display='none'" />
-          <span class="etq">Antes</span>
-        </div>
-        <div class="mitad">
-          <span class="ph">Foto del después</span>
-          <img class="fade" src="fotos/servicios/bano-despues.webp" alt="Baño después de la preparación" loading="lazy" onload="this.classList.add('ok')" onerror="this.style.display='none'" />
-          <span class="etq">Después</span>
-        </div>
-      </div>
-
-      <div class="tarjetas-3">
-        <div class="card-mini"><strong>🔧 Preparación previa</strong><span>Antes de publicar, te asesoramos y coordinamos los arreglos que tu propiedad necesite, como pintura, reparaciones menores y presentación, para venderla o arrendarla mejor. Lo acordamos contigo según cada caso.</span></div>
-        <div class="card-mini"><strong>🏠 Administración de arriendo</strong><span>Cobramos la renta cada mes y te la depositamos. Si el arrendatario se atrasa, lo contactamos y hacemos seguimiento hasta regularizar el pago. Si durante el arriendo la propiedad necesita alguna reparación, la coordinamos.</span></div>
-        <div class="card-mini"><strong>🛡️ Garantía de arriendo</strong><span>Al terminar el arriendo, gestionamos las reparaciones de los daños con cargo a la garantía, para que recibas tu propiedad en las mismas condiciones en que la entregaste.</span></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="bloque" id="renta-corta">
-    <div class="wrap dos-col">
-      <div>
-        <div class="kicker">Renta Corta</div>
-        <h2>¿Tu propiedad podría rendir más arrendándola por días?</h2>
-        <p class="sub" style="margin-bottom:10px">La renta corta es arrendar tu propiedad por noches o semanas, como en Airbnb o Booking, en lugar de un contrato mensual. Evaluamos si la tuya tiene potencial y, si lo tiene, nos encargamos de todo.</p>
-        <ul class="lista-check">
-          <li>Publicación y gestión en Airbnb, Booking y otras plataformas</li>
-          <li>Atención y recepción de huéspedes</li>
-          <li>Limpieza y lavandería entre cada estadía</li>
-          <li>Ajuste de tarifas según temporada y demanda</li>
-        </ul>
-        <a class="btn-wsp wsp" data-msg="Hola, quiero evaluar si mi propiedad tiene potencial para renta corta." href="#">
-          <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.8 14.2c-.2.7-1.4 1.3-1.9 1.3-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5-4.5-.1-.2-1.2-1.6-1.2-3s.8-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.7 1.2 1.5 1.9 1 .9 1.9 1.2 2.2 1.3.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.3z"/></svg>
-          Evaluar mi propiedad
-        </a>
-      </div>
-      <div>
-        <img src="https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=900&q=80" alt="Departamento tipo studio para renta corta" class="foto-servicio fade" loading="lazy" onload="this.classList.add('ok')" onerror="this.classList.add('ok')" />
-      </div>
-    </div>
-  </section>
-
-  <footer>
-    <div class="footer-marca">REALTOR SPA</div>
-    <div>Propiedades · Administración · Renta Corta · Gestión Integral</div>
-    <div class="redes">
-      <a href="https://instagram.com/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm5 3.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9zm0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM17.5 6a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/></svg></a>
-      <a href="https://tiktok.com/" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M16.6 2h-3.2v13.2a2.9 2.9 0 1 1-2-2.76V9.2a6.1 6.1 0 1 0 5.2 6V8.6a7.3 7.3 0 0 0 4.2 1.3V6.7A4.3 4.3 0 0 1 16.6 2z"/></svg></a>
-      <a class="wsp" data-msg="Hola, quiero más información." href="#" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.8 14.2c-.2.7-1.4 1.3-1.9 1.3-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5-4.5-.1-.2-1.2-1.6-1.2-3s.8-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.7 1.2 1.5 1.9 1 .9 1.9 1.2 2.2 1.3.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.3z"/></svg></a>
-    </div>
-    <div>© 2026 Realtor SpA. Todos los derechos reservados. Temuco, Chile</div>
-  </footer>
-
-  <div class="modal" id="modal" aria-hidden="true">
-    <div class="modal-panel" id="modalPanel" role="dialog" aria-modal="true" aria-label="Detalle de la propiedad">
-      <div class="modal-top"><button type="button" class="volver" id="cerrar">← Volver</button><img class="modal-logo" src="file_00000000aebc820eace43edb29d545e2.png" alt="Realtor SpA" /><span></span></div>
-      <div class="modal-body" id="modalBody"></div>
-    </div>
+<div class="wrap">
+  <div class="aviso">
+    <b>Cómo funciona:</b> aquí agregas, editas y ordenas propiedades. Los cambios se guardan en este navegador. Al terminar, pulsa <b>Descargar propiedades.js</b> y reemplaza ese archivo en tu sitio. Si ya tienes un <code>propiedades.js</code>, cárgalo primero con el botón de arriba.
   </div>
 
-  <div class="galeria" id="galeria" role="dialog" aria-modal="true" aria-label="Galería de fotos">
-    <div class="gal-top"><button type="button" class="volver" id="galX">← Volver</button><div class="gal-tit" id="galTit"></div></div>
-    <div class="gal-tabs" id="galTabs"></div>
-    <div class="gal-lista" id="galLista"></div>
+  <div class="card">
+    <h2>Propiedades (<span id="cuenta">0</span>)</h2>
+    <div class="dest-bar">
+      <span>⭐ Destacadas en portada: <span class="cont" id="contDest">0 / 6</span></span>
+      <label>Máximo en el carrusel <input type="number" id="maxDest" min="1" max="12" value="6"></label>
+    </div>
+    <div id="lista"></div>
   </div>
 
-  <script src="propiedades.js?v=4"></script>
-  <script>
-    // ⚠️ Cambia por tu número real de WhatsApp (código país + número, sin + ni espacios)
-    const WHATSAPP = "56900000000";
+  <div class="card">
+    <h2 id="formTitulo">Nueva propiedad</h2>
+    <div class="fila">
+      <div><label>Operación</label><select id="op"><option value="venta">Venta</option><option value="arriendo">Arriendo</option></select></div>
+      <div><label>Categoría</label><select id="cat"></select></div>
+    </div>
+    <div class="fila">
+      <div><label>Título</label><input id="titulo" placeholder="Casa en Pedro de Valdivia"></div>
+      <div><label>Precio</label><input id="precio" placeholder="UF 4.500  ·  $450.000 /mes"></div>
+    </div>
+    <label class="chk"><input type="checkbox" id="destacada"> ⭐ Destacada en portada (aparece en el carrusel)</label>
 
-    document.querySelectorAll(".wsp").forEach((a) => {
-      a.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(a.dataset.msg)}`;
-      a.target = "_blank"; a.rel = "noopener";
-    });
+    <label>Características (se muestran en casilleros; deja vacío lo que no aplique)</label>
+    <div class="fila3">
+      <div><label>Dormitorios</label><input id="dorm" inputmode="numeric" placeholder="3"></div>
+      <div><label>Baños</label><input id="banos" inputmode="numeric" placeholder="2"></div>
+      <div><label>m² totales</label><input id="m2" inputmode="decimal" placeholder="120"></div>
+      <div><label>m² construidos</label><input id="m2c" inputmode="decimal" placeholder="85"></div>
+      <div><label>Estacionamientos</label><input id="estac" inputmode="numeric" placeholder="1"></div>
+      <div><label>Bodegas</label><input id="bodega" inputmode="numeric" placeholder="1"></div>
+      <div><label>Piso</label><input id="piso" placeholder="8"></div>
+    </div>
+    <small>Usa solo números (en m² el punto es de miles: 5.000). El sitio escribe solo "2 Dormitorios", "1 Baño", etc.</small>
 
-    // Fotos de ejemplo para propiedades que no tienen galería propia
-    const FOTOS_EJEMPLO = [
-      "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=1000&q=80",
-      "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=1000&q=80",
-      "https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=1000&q=80"
-    ];
+    <label>Resumen para la tarjeta (opcional)</label>
+    <input id="meta" placeholder="3 dorm · 2 baños · 120 m²">
+    <small>Si lo dejas vacío, se arma solo con los datos de arriba.</small>
+    <label>Descripción</label>
+    <textarea id="desc"></textarea>
+    <label>Ubicación (para el mapa)</label>
+    <input id="ubicacion" placeholder="Av. Alemania 1234, Temuco, Chile">
+    <label>Video aéreo de YouTube (opcional)</label>
+    <input id="video" placeholder="https://youtu.be/xxxxxxxxxxx">
+    <label>Descripción del entorno</label>
+    <textarea id="entorno"></textarea>
+    <label>Lugares cercanos (uno por línea: icono | nombre | distancia)</label>
+    <textarea id="cerca" placeholder="🛒 | Supermercado Unimarc | 400 m&#10;🏫 | Colegio Alemán | 900 m"></textarea>
+    <label>Foto principal (portada)</label>
+    <input id="img" placeholder="https://... o fotos/casa1/portada.jpg">
+    <label>Fotos de la galería (una por línea: Nombre | ruta)</label>
+    <textarea id="fotos" style="min-height:110px" placeholder="Cocina 1 | fotos/casa1/cocina1.webp&#10;Cocina 2 | fotos/casa1/cocina2.webp"></textarea>
+    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:6px">
+      <label class="btn sec" style="margin:0;cursor:pointer">📷 Elegir fotos del computador<input type="file" id="elegir" accept="image/*" multiple hidden></label>
+      <small>Agrega las rutas <code>fotos/nombre.jpg</code>. Recuerda copiar esos archivos a la carpeta <b>fotos</b> de tu sitio.</small>
+    </div>
+    <div class="acciones">
+      <button class="btn" id="guardar">Guardar propiedad</button>
+      <button class="btn sec" id="cancelar">Limpiar formulario</button>
+    </div>
+  </div>
+</div>
+<div id="msg"></div>
+<script src="propiedades.js"></script>
 
-    const ytId = (u) => { const m = (u || "").match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/); return m ? m[1] : null; };
-    const $ = (id) => document.getElementById(id);
-    const FADE = `onload="this.classList.add('ok')" onerror="this.classList.add('ok')"`;
+<script>
+const CATS=["Casa","Departamento","Oficina","Comercial","Bodega","Estacionamiento","Parcela","Sitio"];
+const KEY="realtor_propiedades",KEYMAX="realtor_max_destacadas";
+let props=[],editando=-1,MAX=6;
+const $=id=>document.getElementById(id);
+$("cat").innerHTML=CATS.map(c=>`<option>${c}</option>`).join("");
 
-    let opActiva = "", catActiva = "";
-    // Máximo de destacadas en portada (lo define el admin dentro de propiedades.js)
-    const MAX_PORTADA = typeof MAX_DESTACADAS !== "undefined" ? MAX_DESTACADAS : 6;
-    const grid = $("gridDestacadas");
-    const dots = $("dots");
+try{props=JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){props=[]}
+const delSitio=()=>typeof PROPIEDADES!=="undefined"&&Array.isArray(PROPIEDADES)?JSON.parse(JSON.stringify(PROPIEDADES)):null;
+const maxSitio=()=>typeof MAX_DESTACADAS!=="undefined"&&+MAX_DESTACADAS>0?+MAX_DESTACADAS:null;
+try{MAX=+localStorage.getItem(KEYMAX)||maxSitio()||6}catch(e){MAX=maxSitio()||6}
+if(!props.length&&delSitio()){props=delSitio();const ms=maxSitio();if(ms)MAX=ms}
 
-    function paso() {
-      const c = grid.querySelector(".prop-card");
-      return c ? c.offsetWidth + 16 : grid.clientWidth;
-    }
-    function actualizarDots() {
-      const i = Math.round(grid.scrollLeft / paso());
-      dots.querySelectorAll(".dot").forEach((d, n) => d.classList.toggle("activo", n === i));
-    }
+const guardarLS=()=>{try{localStorage.setItem(KEY,JSON.stringify(props));localStorage.setItem(KEYMAX,String(MAX))}catch(e){aviso("No se pudo guardar en el navegador")}};
+function aviso(t){const m=$("msg");m.textContent=t;m.style.display="block";clearTimeout(m._t);m._t=setTimeout(()=>m.style.display="none",3200)}
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const lineas=s=>s.split("\n").map(x=>x.trim()).filter(Boolean);
+const contarDest=excl=>props.filter((p,k)=>p.destacada&&k!==excl).length;
 
-    function pintarDestacadas() {
-      const titulo = $("tituloDestacadas");
-      const sub = $("subDestacadas");
-      let lista = PROPIEDADES.filter((p) => (!opActiva || p.op === opActiva) && (!catActiva || p.cat === catActiva));
+function pintar(){
+  $("cuenta").textContent=props.length;
+  const nd=contarDest(-1);
+  $("contDest").textContent=nd+" / "+MAX;
+  $("contDest").classList.toggle("lleno",nd>=MAX);
+  $("maxDest").value=MAX;
+  $("lista").innerHTML=props.length?props.map((p,i)=>`
+    <div class="item">
+      <img src="${esc(p.img)}" alt="" onerror="this.style.visibility='hidden'">
+      <div class="info"><div class="t">${p.destacada?'<span class="estrella">⭐</span> ':''}${esc(p.titulo)}</div><div class="m">${p.op==="venta"?"Venta":"Arriendo"} · ${esc(p.cat)} · ${esc(p.precio)}</div></div>
+      <div class="bt">
+        <button class="btn sec" data-a="up" data-i="${i}" ${i===0?"disabled":""}>↑</button>
+        <button class="btn sec" data-a="down" data-i="${i}" ${i===props.length-1?"disabled":""}>↓</button>
+        <button class="btn sec" data-a="star" data-i="${i}">${p.destacada?"⭐ Quitar":"☆ Destacar"}</button>
+        <button class="btn sec" data-a="edit" data-i="${i}">Editar</button>
+        <button class="btn rojo" data-a="del" data-i="${i}">Borrar</button>
+      </div>
+    </div>`).join(""):`<p style="color:var(--suave);font-size:.88rem">Aún no hay propiedades. Agrega la primera abajo o carga tu propiedades.js.</p>`;
+}
 
-      if (!opActiva && !catActiva) {
-        lista = PROPIEDADES.filter((p) => p.destacada).slice(0, MAX_PORTADA);
-        if (!lista.length) lista = PROPIEDADES.slice(0, MAX_PORTADA);
-        titulo.textContent = "Propiedades Destacadas";
-        sub.textContent = "Selección inicial de propiedades en venta y arriendo";
-      } else {
-        titulo.textContent = "Propiedades Filtradas";
-        sub.textContent = `Mostrando ${lista.length} ${lista.length === 1 ? "resultado" : "resultados"}`;
-      }
+$("lista").addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  const i=+b.dataset.i,a=b.dataset.a;
+  if(a==="up"&&i>0){[props[i-1],props[i]]=[props[i],props[i-1]]}
+  else if(a==="down"&&i<props.length-1){[props[i+1],props[i]]=[props[i],props[i+1]]}
+  else if(a==="del"){if(!confirm("¿Borrar esta propiedad?"))return;props.splice(i,1);if(editando===i)limpiar()}
+  else if(a==="star"){
+    if(!props[i].destacada&&contarDest(-1)>=MAX){aviso("Ya tienes "+MAX+" destacadas. Quita una primero.");return}
+    if(props[i].destacada)delete props[i].destacada;else props[i].destacada=true;
+    if(editando===i)$("destacada").checked=!!props[i].destacada;
+  }
+  else if(a==="edit"){cargar(i);return}
+  guardarLS();pintar();
+});
 
-      grid.scrollLeft = 0;
-      if (lista.length === 0) {
-        grid.innerHTML = `<div class="vacio"><div class="prop-titulo">No hay propiedades con ese filtro por ahora</div><div class="prop-meta">Toca nuevamente el botón activo para ver las destacadas.</div></div>`;
-        dots.innerHTML = "";
-        return;
-      }
-      grid.innerHTML = lista.map((p) => `
-        <article class="prop-card" data-i="${PROPIEDADES.indexOf(p)}" tabindex="0" role="button" aria-label="Ver detalles de ${p.titulo}">
-          <div class="prop-img-wrap">
-            <img class="fade" src="${p.img}" alt="${p.titulo}" loading="lazy" ${FADE} />
-            <span class="prop-badge">${p.op === "venta" ? "VENTA" : "ARRIENDO"}</span>
-            ${ytId(p.video) ? '<span class="prop-drone">🎥 Vista aérea</span>' : ""}
-          </div>
-          <div class="prop-body">
-            <div class="prop-precio">${p.precio}</div>
-            <div class="prop-titulo">${p.titulo}</div>
-            <div class="prop-meta">${p.meta}</div>
-            <div class="prop-ver">Ver detalles →</div>
-          </div>
-        </article>`).join("");
+$("maxDest").addEventListener("change",()=>{
+  let n=Math.round(+$("maxDest").value);
+  if(!n||n<1)n=1;if(n>12)n=12;
+  const nd=contarDest(-1);
+  if(n<nd){aviso("Tienes "+nd+" destacadas. Quita algunas antes de bajar el máximo.");$("maxDest").value=MAX;return}
+  MAX=n;guardarLS();pintar();aviso("Máximo de destacadas: "+MAX);
+});
 
-      dots.innerHTML = lista.map((_, i) => `<button class="dot${i === 0 ? " activo" : ""}" data-i="${i}" aria-label="Ir a ${i + 1}"></button>`).join("");
-    }
+const CAMPOS=["op","cat","titulo","precio","meta","desc","ubicacion","video","entorno","img","dorm","banos","m2","m2c","estac","bodega","piso"];
+function limpiar(){
+  CAMPOS.forEach(c=>{$(c).value=c==="op"?"venta":c==="cat"?CATS[0]:""});
+  ["cerca","fotos"].forEach(c=>$(c).value="");
+  $("destacada").checked=false;
+  editando=-1;$("formTitulo").textContent="Nueva propiedad";
+}
+function cargar(i){
+  const p=props[i];editando=i;
+  CAMPOS.forEach(c=>$(c).value=String(p[c]??""));
+  $("destacada").checked=!!p.destacada;
+  $("cerca").value=(p.cerca||[]).map(x=>x.join(" | ")).join("\n");
+  $("fotos").value=(p.fotos||[]).join("\n");
+  $("formTitulo").textContent="Editando: "+p.titulo;
+  $("formTitulo").scrollIntoView({behavior:"smooth"});
+}
 
-    dots.addEventListener("click", (e) => {
-      const i = e.target.dataset.i;
-      if (i !== undefined) grid.scrollTo({ left: i * paso() });
-    });
-    $("prev").addEventListener("click", () => grid.scrollBy({ left: -paso() }));
-    $("next").addEventListener("click", () => grid.scrollBy({ left: paso() }));
-    grid.addEventListener("scroll", actualizarDots);
+$("guardar").addEventListener("click",()=>{
+  const p={};CAMPOS.forEach(c=>p[c]=$(c).value.trim());
+  if(!p.titulo||!p.precio||!p.img){aviso("Faltan título, precio o foto principal");return}
+  if($("destacada").checked){
+    if(contarDest(editando)>=MAX){aviso("Ya tienes "+MAX+" destacadas. Desmarca otra primero.");return}
+    p.destacada=true;
+  }
+  p.cerca=lineas($("cerca").value).map(l=>{const [a,b,c]=l.split("|").map(x=>x.trim());return [a||"📍",b||"",c||""]}).filter(x=>x[1]);
+  const f=lineas($("fotos").value);
+  if(f.length)p.fotos=f;
+  Object.keys(p).forEach(k=>{if(p[k]===""||p[k]===undefined)delete p[k]});
+  if(editando>=0)props[editando]=p;else props.push(p);
+  guardarLS();pintar();limpiar();aviso("Propiedad guardada ✓");
+});
+$("cancelar").addEventListener("click",limpiar);
 
-    document.querySelectorAll(".op-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const val = btn.dataset.op;
-        opActiva = opActiva === val ? "" : val;
-        document.querySelectorAll(".op-btn").forEach((b) => b.classList.toggle("activo", b.dataset.op === opActiva));
-        $("catGrid").classList.toggle("visible", !!opActiva);
-        if (!opActiva) {
-          catActiva = "";
-          document.querySelectorAll(".cat-btn").forEach((b) => b.classList.remove("activo"));
-        }
-        pintarDestacadas();
-      });
-    });
+$("elegir").addEventListener("change",e=>{
+  const nombres=[...e.target.files].map(f=>"fotos/"+f.name);
+  $("fotos").value=(($("fotos").value.trim()?$("fotos").value.trim()+"\n":"")+nombres.join("\n"));
+  if(!$("img").value&&nombres[0])$("img").value=nombres[0];
+  e.target.value="";aviso(nombres.length+" foto(s) agregadas");
+});
 
-    document.querySelectorAll(".cat-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const val = btn.dataset.cat;
-        catActiva = catActiva === val ? "" : val;
-        document.querySelectorAll(".cat-btn").forEach((b) => b.classList.toggle("activo", b.dataset.cat === catActiva));
-        pintarDestacadas();
-      });
-    });
+$("exportar").addEventListener("click",()=>{
+  const txt="// Generado desde admin.html\nconst MAX_DESTACADAS = "+MAX+";\nconst PROPIEDADES = "+JSON.stringify(props,null,2)+";\n";
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([txt],{type:"text/javascript"}));
+  a.download="propiedades.js";a.click();URL.revokeObjectURL(a.href);
+  aviso("Descargado. Reemplaza el archivo en tu sitio");
+});
 
-    // ---------- Ventana de detalle de propiedad ----------
-    const modal = $("modal");
-    const modalPanel = $("modalPanel");
-    const modalBody = $("modalBody");
-    const galeria = $("galeria");
-    let gruposAct = [], pAct = null;
+$("importar").addEventListener("change",e=>{
+  const f=e.target.files[0];if(!f)return;
+  const r=new FileReader();
+  r.onload=()=>{
+    try{
+      const arr=new Function(r.result.replace(/(const|let|var)\s+MAX_DESTACADAS\s*=\s*\d+\s*;?/,"").replace(/(const|let|var)\s+PROPIEDADES\s*=/,"return ")+"")();
+      if(!Array.isArray(arr))throw 0;
+      if(props.length&&!confirm("Esto reemplaza las propiedades actuales del administrador. ¿Continuar?"))return;
+      const mm=r.result.match(/MAX_DESTACADAS\s*=\s*(\d+)/);
+      if(mm&&+mm[1]>0)MAX=+mm[1];
+      props=arr;guardarLS();pintar();limpiar();aviso(arr.length+" propiedades cargadas");
+    }catch(err){aviso("No pude leer ese archivo")}
+  };
+  r.readAsText(f);e.target.value="";
+});
 
-    // "Nombre | ruta" o "Nombre | ruta | Grupo" o solo "ruta"
-    const parseFoto = (f) => { const p = f.split("|").map((s) => s.trim()); return p.length < 2 ? { n: "", u: p[0], g: "" } : { n: p[0], u: p[1], g: p[2] || "" }; };
+$("desdeSitio").addEventListener("click",()=>{
+  const s=delSitio();
+  if(!s){aviso("No encontré un propiedades.js válido junto a admin.html");return}
+  if(props.length&&!confirm("Esto reemplaza lo que tienes aquí por lo que está en el sitio. ¿Continuar?"))return;
+  const ms=maxSitio();if(ms)MAX=ms;
+  props=s;guardarLS();pintar();limpiar();aviso(s.length+" propiedades cargadas desde el sitio");
+});
 
-    // ---------- Galería por categorías (fotos en vertical) ----------
-    function pintarGaleria(gi) {
-      const x = gruposAct[gi];
-      if (!x) return;
-      document.querySelectorAll("#galTabs .tab").forEach((t, j) => {
-        t.classList.toggle("activo", j === gi);
-        if (j === gi) t.scrollIntoView({ inline: "center", block: "nearest" });
-      });
-      $("galLista").innerHTML = `<div class="gal-in">${x.fs.map((f) => `
-        <figure class="gal-foto">
-          <img class="fade" src="${f.u}" alt="${f.n || x.g}" loading="lazy" onload="this.classList.add('ok');this.parentNode.style.minHeight='0'" onerror="this.classList.add('ok')">
-          ${f.n ? `<figcaption class="gal-etq">${f.n}</figcaption>` : ""}
-        </figure>`).join("")}</div>`;
-      $("galLista").scrollTop = 0;
-    }
-
-    function abrirGaleria(gi) {
-      try { history.pushState({ gal: true }, "", location.href); } catch (e) {}
-      $("galTit").textContent = pAct.titulo;
-      $("galTabs").innerHTML = gruposAct.map((x, j) => `<button type="button" class="tab" data-g="${j}">${x.g} (${x.fs.length})</button>`).join("");
-      galeria.classList.add("abierto");
-      pintarGaleria(gi);
-    }
-    function ocultarGaleria() { galeria.classList.remove("abierto"); }
-    function cerrarGaleria() {
-      if (history.state && history.state.gal) history.back();
-      else ocultarGaleria();
-    }
-    $("galTabs").addEventListener("click", (e) => {
-      const t = e.target.closest(".tab");
-      if (t) pintarGaleria(+t.dataset.g);
-    });
-    $("galX").addEventListener("click", cerrarGaleria);
-
-    function mostrar(i) {
-      const p = PROPIEDADES[i];
-      pAct = p;
-      const lista = (p.fotos && p.fotos.length ? p.fotos : [p.img, ...FOTOS_EJEMPLO]).map(parseFoto);
-
-      // Agrupar fotos por nombre (distingue mayúsculas): Cocina 1, Cocina 2 → "Cocina"
-      const grupos = [];
-      lista.forEach((f) => {
-        f.g = f.g || f.n.replace(/\s*\d+$/, "").trim() || "Fotos";
-        let x = grupos.find((y) => y.g === f.g);
-        if (!x) { x = { g: f.g, fs: [] }; grupos.push(x); }
-        f.num = +((f.n.match(/(\d+)$/) || [])[1] || 1);
-        x.fs.push(f);
-      });
-      grupos.forEach((x) => x.fs.sort((a, b) => a.num - b.num));
-      // La pestaña "Todas" va primero; las categorías después
-      gruposAct = [{ g: "Todas", fs: lista }, ...grupos];
-
-      // Una miniatura por categoría, solo con el nombre
-      const tira = grupos.map((x, gi) => `
-        <button type="button" class="cat-mini" data-g="${gi + 1}" aria-label="Ver fotos: ${x.g}">
-          <img class="fade" src="${x.fs[0].u}" alt="" loading="lazy" ${FADE}>
-          <span class="cat-t">${x.g}</span>
-        </button>`).join("");
-
-      const ub = p.ubicacion || "Temuco, Chile";
-      const vid = ytId(p.video);
-      modalBody.innerHTML = `
-        <div class="gal-hero" id="galHero" role="button" tabindex="0" aria-label="Ver todas las fotos">
-          <img class="fade" src="${lista[0].u}" alt="${p.titulo}" ${FADE}><span class="gal-count">📷 Ver todas las fotos (${lista.length})</span>
-        </div>
-        <div class="tira">${tira}</div>
-        <span class="m-badge">${p.op === "venta" ? "Venta" : "Arriendo"} · ${p.cat}</span>
-        <div class="m-precio">${p.precio}</div>
-        <div class="m-titulo">${p.titulo}</div>
-        <div class="chips">${p.meta.split(" · ").map((m) => `<span class="chip">${m}</span>`).join("")}</div>
-        <h3 class="m-h">Información de la propiedad</h3>
-        <p class="m-txt">${p.desc || ""}</p>
-        <ul class="lista-check">${(p.caract || []).map((c) => `<li>${c}</li>`).join("")}</ul>
-        <h3 class="m-h">Ubicación y entorno</h3>
-        <iframe class="mapa" loading="lazy" title="Mapa de ${ub}" allowfullscreen referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=${encodeURIComponent(ub)}&z=15&output=embed"></iframe>
-        <a class="mapa-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(ub)}">📍 Abrir en Google Maps · ${ub}</a>
-        ${vid ? `<button type="button" class="yt" data-yt="${vid}" aria-label="Reproducir video aéreo del sector"><img class="fade" src="https://i.ytimg.com/vi/${vid}/hqdefault.jpg" alt="Vista aérea del sector" loading="lazy" ${FADE}><span class="yt-play">▶</span><span class="yt-tag">🎥 Vista aérea del sector</span></button>` : ""}
-        <p class="m-txt" style="margin-top:12px">${p.entorno || ""}</p>
-        <ul class="cerca">${(p.cerca || []).map(([ico, nom, dist]) => `<li><span class="c-ico">${ico}</span><span class="c-n">${nom}</span><span class="c-d">${dist}</span></li>`).join("")}</ul>
-        <p class="ejemplo" style="margin-top:8px">Distancias aproximadas</p>
-        ${p.fotos ? "" : '<p class="ejemplo">Fotos de ejemplo</p>'}
-        <div class="barra">
-          <button type="button" data-b="contacto">Contactar por WhatsApp</button>
-        </div>`;
-      modal.classList.add("abierto");
-      modal.setAttribute("aria-hidden", "false");
-      document.body.style.overflow = "hidden";
-      modalPanel.scrollTop = 0;
-    }
-
-    modalBody.addEventListener("click", (e) => {
-      const cm = e.target.closest(".cat-mini");
-      if (cm) { abrirGaleria(+cm.dataset.g); return; }
-      if (e.target.closest("#galHero")) { abrirGaleria(0); return; }
-      if (e.target.closest("[data-b]")) {
-        const t = `Hola, quiero más información de: ${pAct.titulo} (${pAct.precio}).`;
-        window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t)}`, "_blank", "noopener");
-        return;
-      }
-      const yt = e.target.closest("[data-yt]");
-      if (yt) {
-        yt.outerHTML = `<div class="video-wrap" style="margin-top:10px"><iframe src="https://www.youtube.com/embed/${yt.dataset.yt}?rel=0&autoplay=1" title="Video del sector" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`;
-      }
-    });
-    modalBody.addEventListener("keydown", (e) => {
-      if ((e.key === "Enter" || e.key === " ") && e.target.id === "galHero") { e.preventDefault(); abrirGaleria(0); }
-    });
-
-    function ocultar() {
-      ocultarGaleria();
-      modal.classList.remove("abierto");
-      modal.setAttribute("aria-hidden", "true");
-      document.body.style.overflow = "";
-    }
-
-    function abrir(i) {
-      try { history.pushState({ modal: true }, "", "#propiedad-" + i); } catch (e) {}
-      mostrar(i);
-    }
-
-    function cerrar() {
-      if (history.state && history.state.modal) {
-        history.back();
-      } else {
-        try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
-        ocultar();
-      }
-    }
-
-    function revisarHash() {
-      const m = location.hash.match(/^#propiedad-(\d+)$/);
-      if (m && PROPIEDADES[+m[1]]) mostrar(+m[1]); else ocultar();
-    }
-
-    grid.addEventListener("click", (e) => {
-      const c = e.target.closest(".prop-card");
-      if (c && c.dataset.i !== undefined) abrir(+c.dataset.i);
-    });
-    grid.addEventListener("keydown", (e) => {
-      if (e.key !== "Enter" && e.key !== " ") return;
-      const c = e.target.closest(".prop-card");
-      if (c && c.dataset.i !== undefined) { e.preventDefault(); abrir(+c.dataset.i); }
-    });
-    $("cerrar").addEventListener("click", cerrar);
-    modal.addEventListener("click", (e) => { if (e.target === modal) cerrar(); });
-    document.addEventListener("keydown", (e) => {
-      if (e.key !== "Escape") return;
-      if (galeria.classList.contains("abierto")) { cerrarGaleria(); return; }
-      if (modal.classList.contains("abierto")) cerrar();
-    });
-    window.addEventListener("popstate", () => {
-      if (galeria.classList.contains("abierto")) { ocultarGaleria(); return; }
-      revisarHash();
-    });
-
-    pintarDestacadas();
-    if (location.hash.startsWith("#propiedad-")) revisarHash();
-  </script>
+pintar();
+</script>
 </body>
 </html>
